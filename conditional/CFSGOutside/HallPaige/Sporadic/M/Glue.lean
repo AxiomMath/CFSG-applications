@@ -33,7 +33,7 @@ def Tri (a c : G) : Prop :=
     IsConj (α * γ) c
 
 theorem mem_cent_iff {a g : G} : g ∈ Subgroup.centralizer ({a} : Set G) ↔ g * a * g⁻¹ = a := by
-  rw [Subgroup.mem_centralizer_singleton_iff]
+  rw [Subgroup.mem_centralizer_singleton_iff, commute_iff_eq]
   constructor
   · intro h; rw [h, mul_inv_cancel_right]
   · intro h; calc g * a = g * a * g⁻¹ * g := by group

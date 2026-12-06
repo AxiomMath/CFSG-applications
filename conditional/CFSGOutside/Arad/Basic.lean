@@ -179,7 +179,7 @@ theorem homP_quotient {π : Set ℕ} (h : HomP π G) (N : Subgroup G) [N.Normal]
   obtain ⟨Q⟩ : Nonempty (Sylow r L) := inferInstance
   set R : Subgroup G := (Q : Subgroup L).map L.subtype with hRdef
   have hRL : R ≤ L := map_subtype_le _
-  have hRr : IsPGroup r R := Q.isPGroup'.map L.subtype
+  have hRr : IsPGroup r R := Q.isPGroup.map L.subtype
   let φ : L →* Hb := (q.comp L.subtype).codRestrict Hb (fun l => l.2)
   have hφ : Function.Surjective φ := by
     rintro ⟨y, hy⟩

@@ -157,7 +157,7 @@ theorem simple_codePerfect_iff [WalterSplit] [CardOfReeTitsModelTwistedG2] [Elem
       obtain ⟨P⟩ : Nonempty (Sylow 2 G) := inferInstance
       have hsq : ∀ y ∈ (P : Subgroup G), y ^ 2 = 1 := by
         intro y hy
-        obtain ⟨k, hk⟩ := (P.isPGroup' ⟨y, hy⟩)
+        obtain ⟨k, hk⟩ := (P.isPGroup ⟨y, hy⟩)
         have hdvd : orderOf y ∣ 2 ^ k := by
           rw [← Subgroup.orderOf_mk y hy]; exact orderOf_dvd_of_pow_eq_one hk
         obtain ⟨i, -, hi⟩ := (Nat.dvd_prime_pow Nat.prime_two).mp hdvd

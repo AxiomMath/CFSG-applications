@@ -38,7 +38,7 @@ variable {H : Type*} [Group H] [Fintype H]
 
 theorem irr_inv {χ : H → ℂ} (hχ : χ ∈ Irr H) (g : H) : χ g⁻¹ = starRingEnd ℂ (χ g) := by
   obtain ⟨n, ρ, -, rfl⟩ := hχ
-  exact (TauCeti.Representation.conj_char ρ g).symm
+  exact (Representation.conj_char ρ g).symm
 
 theorem irr_mul_inv {χ : H → ℂ} (hχ : χ ∈ Irr H) (g : H) :
     χ g * χ g⁻¹ = ((Complex.normSq (χ g) : ℝ) : ℂ) := by

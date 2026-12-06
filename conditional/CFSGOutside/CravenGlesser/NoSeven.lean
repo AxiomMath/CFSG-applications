@@ -121,7 +121,8 @@ theorem isElemAbelian_closure_three {x₀ x₁ x₂ : G} (h₀ : x₀ ^ 2 = 1) (
     show x * y = y * x
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx hy
     rcases hx with rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl <;> simp_all
-  let C := closureCommGroupOfComm hk
+  let C := @IsMulCommutative.instCommGroup (closure ({x₀, x₁, x₂} : Set G)) _
+    (Subgroup.isMulCommutative_closure hk)
   have hcomm : ∀ a ∈ closure ({x₀, x₁, x₂} : Set G), ∀ b ∈ closure ({x₀, x₁, x₂} : Set G),
       a * b = b * a := fun a ha b hb => congrArg Subtype.val (C.mul_comm ⟨a, ha⟩ ⟨b, hb⟩)
   refine ⟨⟨⟨fun a b => Subtype.ext (hcomm a.1 a.2 b.1 b.2)⟩⟩, fun g hg => ?_⟩

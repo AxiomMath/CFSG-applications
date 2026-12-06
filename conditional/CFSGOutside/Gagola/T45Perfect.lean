@@ -151,7 +151,7 @@ theorem eq_top_of_minimal (Z : Subgroup H) [Z.Normal] (K : Subgroup H) [K.Normal
     set y := h ^ p ^ k
     show ∀ b : H, b * y ^ p ^ s * b⁻¹ ∈ M''
     intro b
-    have hgy : b * y * b⁻¹ ∈ K := Subgroup.Normal.conj_mem inferInstance y hk b
+    have hgy : b * y * b⁻¹ ∈ K := Subgroup.Normal.conj_mem y hk b
     have := hpow ⟨b * y * b⁻¹, hgy⟩
     refine ⟨_, this, ?_⟩
     simp [conj_pow]

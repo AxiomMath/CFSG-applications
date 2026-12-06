@@ -219,7 +219,8 @@ open CFSGOutside.Corpus.Th.KC.Th CFSGOutside.Corpus.Th.KC.Th.BigS CFSGOutside.Co
 local notation "𝕄" g:max =>
   ((Subtype.val g : GL (Fin 248) (ZMod 2)) : Matrix (Fin 248) (Fin 248) (ZMod 2))
 
-/-- Corpus: `CFSG.Certificates.ThDemp.DempFacts`, CFSG/Certificates/Kernel/ThDemp/Sound.lean:22. -/
+/-- Corpus: `CFSG.Certificates.ThDemp.DempFacts`, CFSG/Certificates/Kernel/ThDemp/Sound.lean:22
+(AxiomMath/CFSG @ b74053f). -/
 structure DempFacts (D : DempData) : Prop where
   consts : constsOK D.c D.rm D.tm0 D.tm1 D.tm2 D.tm3 D.tm4 D.tm5 D.tm6 D.tm7 D.up D.dg D.ONE = true
   rb1 : D.RB 1 = D.SA
@@ -248,7 +249,8 @@ structure DempFacts (D : DempData) : Prop where
     D.P l i = vecB D.rm (D.P l par) (D.S g)
   inj : ∀ l < D.L, ∀ i j, i < D.oszL l → j < D.oszL l → D.P l i = D.P l j → i = j
   fix : ∀ l < D.L, ∀ g, D.frL (l + 1) ≤ g → g < D.npr → vecB D.rm (D.bvL l) (D.S g) = D.bvL l
-  res : ∀ l < D.L, ∀ i < D.oszL l, ∀ g, D.frL l ≤ g → g < D.npr → ∃ z < D.oszL l, ∃ e : ℕ,
+  res : ∀ l < D.L, ∀ i < D.oszL l, ∀ g, D.frL l ≤ g → g < D.npr → (0 < l ∨ g < 2) →
+    ∃ z < D.oszL l, ∃ e : ℕ,
     (∀ q, l + 1 + q < D.L → bitsN e (8 * (q + 1)) 8 < D.oszL (l + 1 + q)) ∧
     D.mul (D.T l i) (D.S g) = D.sift l e (D.T l z)
 

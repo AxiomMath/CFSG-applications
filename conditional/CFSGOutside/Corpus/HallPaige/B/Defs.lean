@@ -1,4 +1,6 @@
 import Mathlib
+import CFSGOutside.Corpus.HallPaige.BRows1
+import CFSGOutside.Corpus.HallPaige.BRows2
 
 /-!
 # Copied corpus definitions: the Baby Monster model and its strip engine
@@ -6,8 +8,9 @@ import Mathlib
 Definitions copied verbatim from AxiomMath/CFSG @ 69cb972 by
 a generator script (each docstring names the corpus declaration
 and file:line). The corpus namespaces `CFSG.X` are mapped to `CFSGOutside.Corpus.B.X`. The seed strings
-`BSeed1`, `BSeed2` read `Data/BG1-f2r4370B0.m1`, `.m2`, byte-for-byte copies of
-`CFSG/Blueprint/Data/BG1-f2r4370B0.m1`, `.m2`.
+`BSeed1`, `BSeed2` are rendered from the copied rows `CFSGOutside.Corpus.BRows.BRows1`, `BRows2`, as in the
+corpus at AxiomMath/CFSG @ b74053f; the rendered strings are the files `Data/BG1-f2r4370B0.m1`, `.m2`, byte-for-byte
+copies of `CFSG/Blueprint/Data/BG1-f2r4370B0.m1`, `.m2`.
 
 * the model: `NativeSporadic.decode`, `seedMonoid`, `BSeed1`, `BSeed2`, `B`, and the seeds `genA₁`,
   `genA₂`;
@@ -40,10 +43,16 @@ def seedMonoid (p d mode : ℕ) (s₁ s₂ : String) :
     Submonoid (Matrix (Fin d) (Fin d) (ZMod p)) :=
   Submonoid.closure {decode p d mode s₁, decode p d mode s₂}
 
-/-- Corpus: `CFSG.Blueprint.NativeSporadic.BSeed1`, CFSG/Blueprint/NativeSporadic.lean:123. -/
-def BSeed1 : String := include_str "../Data"/"BG1-f2r4370B0.m1"
-/-- Corpus: `CFSG.Blueprint.NativeSporadic.BSeed2`, CFSG/Blueprint/NativeSporadic.lean:124. -/
-def BSeed2 : String := include_str "../Data"/"BG1-f2r4370B0.m2"
+/-- Corpus: `CFSG.Blueprint.NativeSporadic.render`, CFSG/Blueprint/NativeSporadic.lean:125 (AxiomMath/CFSG @ b74053f). -/
+def render (d : ℕ) (rows : List ℕ) : String :=
+  " 1     2  " ++ toString d ++ "  " ++ toString d ++ "\n" ++ String.ofList (rows.flatMap fun r =>
+    (List.range d).flatMap (fun j => (if j ≠ 0 ∧ j % 80 = 0 then ['\n'] else []) ++
+      [if r.testBit j then '1' else '0']) ++ ['\n'])
+
+/-- Corpus: `CFSG.Blueprint.NativeSporadic.BSeed1`, CFSG/Blueprint/NativeSporadic.lean:130 (AxiomMath/CFSG @ b74053f). -/
+def BSeed1 : String := render 4370 CFSGOutside.Corpus.BRows.BRows1
+/-- Corpus: `CFSG.Blueprint.NativeSporadic.BSeed2`, CFSG/Blueprint/NativeSporadic.lean:131 (AxiomMath/CFSG @ b74053f). -/
+def BSeed2 : String := render 4370 CFSGOutside.Corpus.BRows.BRows2
 /-- Corpus: `CFSG.Blueprint.NativeSporadic.B`, CFSG/Blueprint/NativeSporadic.lean:125. -/
 abbrev B : Type := (seedMonoid 2 4370 1 BSeed1 BSeed2)ˣ
 

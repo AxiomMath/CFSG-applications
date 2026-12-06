@@ -312,7 +312,7 @@ lemma D_top_eq_bot_of_isNilpotent (Z : Type*) [Group Z] [Finite Z] [Group.IsNilp
       ((Pi.evalMonoidHom (fun q : (Nat.card Z).primeFactors =>
         ∀ Q : Sylow q Z, ((Q : Subgroup Z) : Type _)) p).comp e.symm.toMonoidHom)
   change φ x = 1
-  have hPp : IsPGroup p (P : Subgroup Z) := P.isPGroup'
+  have hPp : IsPGroup p (P : Subgroup Z) := P.isPGroup
   by_cases h2 : (p : ℕ) = 2
   · have : oddGen (⊤ : Subgroup Z) ≤ φ.ker := by
       rw [oddGen, closure_le]
@@ -379,16 +379,16 @@ lemma map_dA {G' : Type*} [Group G'] (f : G →* G') (k : ℕ) (M : Subgroup G) 
   | succ k ih => rw [dA, map_commutator, ih, dA]
 
 lemma map_subtype_derivedSeries (M : Subgroup G) (k : ℕ) :
-    (derivedSeries M k).map M.subtype = dA k M := by
+    (Subgroup.derivedSeries M k).map M.subtype = dA k M := by
   induction k with
-  | zero => rw [derivedSeries_zero, map_subtype_top]; rfl
-  | succ k ih => rw [derivedSeries_succ, map_commutator, ih, dA]
+  | zero => rw [Subgroup.derivedSeries_zero, map_subtype_top]; rfl
+  | succ k ih => rw [Subgroup.derivedSeries_succ, map_commutator, ih, dA]
 
 lemma isSolvable_quotient_iff {M N : Subgroup G} [(N.subgroupOf M).Normal] :
     Group.IsSolvable (M ⧸ N.subgroupOf M) ↔ ∃ k, dA k M ≤ N := by
   rw [isSolvable_def]
   refine exists_congr fun k => ?_
-  rw [← map_derivedSeries_eq (QuotientGroup.mk'_surjective (N.subgroupOf M)), Subgroup.map_eq_bot_iff,
+  rw [← Subgroup.map_derivedSeries_eq (QuotientGroup.mk'_surjective (N.subgroupOf M)), Subgroup.map_eq_bot_iff,
     QuotientGroup.ker_mk', ← map_subtype_derivedSeries, map_le_iff_le_comap]
   rfl
 
@@ -637,14 +637,14 @@ lemma exists_T [OddOrder.{u}] (hF : FactorFamily 𝒮 V) {H : Subgroup G} (hKH :
   set Pg : Subgroup G := (P0 : Subgroup NK).map NK.subtype
   set T0 : Subgroup G := normalizer (Qg : Set G) ⊓ normalizer (Pg : Set G) ⊓ H
   have hQV : Qg ≤ V := map_subtype_le _
-  have hQp : IsPGroup q Qg := Q0.isPGroup'.map V.subtype
+  have hQp : IsPGroup q Qg := Q0.isPGroup.map V.subtype
   have hT0Q : T0 ≤ normalizer (Qg : Set G) := inf_le_left.trans inf_le_left
   -- solubility of `T0`
   have hT0sol : Group.IsSolvable T0 := by
     set L : Subgroup G := normalizer (Pg : Set G) ⊓ NK
     have hPL : Pg ≤ L := le_inf le_normalizer (map_subtype_le _)
     have hLsol : Group.IsSolvable L := by
-      refine isSolvable_of_normal_two_odd_index hPL (P0.isPGroup'.map NK.subtype) inf_le_left ?_
+      refine isSolvable_of_normal_two_odd_index hPL (P0.isPGroup.map NK.subtype) inf_le_left ?_
       have h1 := relIndex_mul_relIndex Pg L NK hPL inf_le_right
       have h2 : Pg.relIndex NK = (P0 : Subgroup NK).index := by
         show ((P0 : Subgroup NK).map NK.subtype).relIndex NK = _
@@ -811,10 +811,10 @@ lemma solubleFactor_iff {A B : Subgroup X} [A.Normal] :
     SolubleFactor A B ↔ ∃ k, dA k B ≤ A :=
   ⟨fun ⟨_, h⟩ => isSolvable_quotient_iff.1 h, fun h => ⟨inferInstance, isSolvable_quotient_iff.2 h⟩⟩
 
-lemma dA_top (k : ℕ) : dA k (⊤ : Subgroup X) = derivedSeries X k := by
+lemma dA_top (k : ℕ) : dA k (⊤ : Subgroup X) = Subgroup.derivedSeries X k := by
   induction k with
   | zero => rfl
-  | succ k ih => rw [dA, ih, derivedSeries_succ]
+  | succ k ih => rw [dA, ih, Subgroup.derivedSeries_succ]
 
 section Comap
 
@@ -993,11 +993,11 @@ lemma not_isSolvable_of_simple_nonab {S : Type*} [Group S] [IsSimpleGroup S]
     have : ⁅a, b⁆ ∈ ⁅(⊤ : Subgroup S), ⊤⁆ := commutator_mem_commutator (mem_top a) (mem_top b)
     rw [h, mem_bot, commutatorElement_eq_one_iff_mul_comm] at this
     exact this
-  · have hds : ∀ n, derivedSeries S n = ⊤ := by
+  · have hds : ∀ n, Subgroup.derivedSeries S n = ⊤ := by
       intro n
       induction n with
       | zero => rfl
-      | succ n ih => rw [derivedSeries_succ, ih, h]
+      | succ n ih => rw [Subgroup.derivedSeries_succ, ih, h]
     obtain ⟨n, hn⟩ := (isSolvable_def S).1 hs
     rw [hds n] at hn
     have : a = b := by
@@ -1104,7 +1104,7 @@ lemma dA_kernel_le_layer [Schreier] (hCFSG : TauCeti.ClassificationStatement.{0}
   rw [← map_subtype_derivedSeries]
   refine le_trans (map_mono ?_) hker
   rw [← Subgroup.map_eq_bot_iff]
-  exact le_bot_iff.1 ((map_derivedSeries_le_derivedSeries Φ j).trans hj.le)
+  exact le_bot_iff.1 ((Subgroup.map_derivedSeries_le_derivedSeries Φ j).trans hj.le)
 
 end Layer
 
@@ -1428,13 +1428,13 @@ lemma twoLengthLE_mono {l l' : ℕ} (hl : l ≤ l') (H : TwoLengthLE X l) : TwoL
     · rw [min_eq_left (by omega), min_eq_left (by omega)]; exact s.two i hi
     · rw [min_eq_right (by omega), min_eq_right (by omega)]; exact twoGroupFactor_self _
 
-lemma derivedSeries_succ_le (k : ℕ) : derivedSeries X (k + 1) ≤ derivedSeries X k := by
-  rw [derivedSeries_succ]; exact commutator_le_left _ _
+lemma derivedSeries_succ_le (k : ℕ) : Subgroup.derivedSeries X (k + 1) ≤ Subgroup.derivedSeries X k := by
+  rw [Subgroup.derivedSeries_succ]; exact commutator_le_left _ _
 
 lemma nilpotentFactor_derivedSeries (k : ℕ) :
-    NilpotentFactor (derivedSeries X (k + 1)) (derivedSeries X k) := by
-  set B := derivedSeries X k
-  set A := derivedSeries X (k + 1)
+    NilpotentFactor (Subgroup.derivedSeries X (k + 1)) (Subgroup.derivedSeries X k) := by
+  set B := Subgroup.derivedSeries X k
+  set A := Subgroup.derivedSeries X (k + 1)
   have hcomm : ∀ a b : B ⧸ A.subgroupOf B, a * b = b * a := by
     intro a b
     induction a using QuotientGroup.induction_on with | H a => ?_
@@ -1451,16 +1451,16 @@ lemma nilpotentFactor_derivedSeries (k : ℕ) :
 /-- Every finite soluble group has finite Fitting height. -/
 lemma exists_fittingHeightLE [Group.IsSolvable X] : ∃ h, FittingHeightLE X h := by
   obtain ⟨d, hd⟩ := (isSolvable_def X).1 inferInstance
-  refine ⟨d, ⟨{ G := fun i => derivedSeries X (d - i)
-                normal := fun i => derivedSeries_normal X _
+  refine ⟨d, ⟨{ G := fun i => Subgroup.derivedSeries X (d - i)
+                normal := fun i => Subgroup.derivedSeries_normal X _
                 mono := fun i hi => ?_
                 zero := by simpa using hd
                 top := by simp
                 nilpotent := fun i hi => ?_ }⟩⟩
-  · show derivedSeries X (d - i) ≤ derivedSeries X (d - (i + 1))
+  · show Subgroup.derivedSeries X (d - i) ≤ Subgroup.derivedSeries X (d - (i + 1))
     rw [show d - i = d - (i + 1) + 1 by omega]
     exact derivedSeries_succ_le _
-  · show NilpotentFactor (derivedSeries X (d - i)) (derivedSeries X (d - (i + 1)))
+  · show NilpotentFactor (Subgroup.derivedSeries X (d - i)) (Subgroup.derivedSeries X (d - (i + 1)))
     rw [show d - i = d - (i + 1) + 1 by omega]
     exact nilpotentFactor_derivedSeries _
 
@@ -1604,10 +1604,11 @@ noncomputable def maxTwoLength : ℕ :=
 variable {X} [Finite X]
 
 lemma fittingHeightLE_fittingHeight [Group.IsSolvable X] : FittingHeightLE X (fittingHeight X) :=
-  Nat.sInf_mem exists_fittingHeightLE
+  Nat.sInf_mem (s := {h | FittingHeightLE X h}) exists_fittingHeightLE
 
 lemma twoLengthLE_twoLength [Group.IsSolvable X] : TwoLengthLE X (twoLength X) :=
-  Nat.sInf_mem (exists_fittingHeightLE.imp fun _ => twoLengthLE_of_fittingHeightLE)
+  Nat.sInf_mem (s := {h | TwoLengthLE X h})
+    (exists_fittingHeightLE.imp fun _ => twoLengthLE_of_fittingHeightLE)
 
 lemma bddAbove_of_subgroup (f : Subgroup X → ℕ) :
     BddAbove {k | ∃ H : Subgroup X, Group.IsSolvable H ∧ f H = k} :=

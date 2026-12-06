@@ -1231,7 +1231,7 @@ theorem ok_elem3 : ∀ x < cert.n, (cert.elemPt 3) x = true :=
     | 93, _ => b_elem3_93
     | _ + 94, h => absurd h (by omega)
 
-theorem ok_rel0 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 0 []).map code)) x = true :=
+theorem ok_rel0 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 0 []).map PermKit.code)) x = true :=
   forall_of_blocks (K := 94) (B := 16384) (by decide +kernel) fun j hj =>
     match j, hj with
     | 0, _ => b_rel0_0
@@ -1330,7 +1330,7 @@ theorem ok_rel0 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presenta
     | 93, _ => b_rel0_93
     | _ + 94, h => absurd h (by omega)
 
-theorem ok_rel1 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 1 []).map code)) x = true :=
+theorem ok_rel1 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 1 []).map PermKit.code)) x = true :=
   forall_of_blocks (K := 94) (B := 16384) (by decide +kernel) fun j hj =>
     match j, hj with
     | 0, _ => b_rel1_0
@@ -1429,7 +1429,7 @@ theorem ok_rel1 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presenta
     | 93, _ => b_rel1_93
     | _ + 94, h => absurd h (by omega)
 
-theorem ok_rel2 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 2 []).map code)) x = true :=
+theorem ok_rel2 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 2 []).map PermKit.code)) x = true :=
   forall_of_blocks (K := 94) (B := 16384) (by decide +kernel) fun j hj =>
     match j, hj with
     | 0, _ => b_rel2_0
@@ -1528,7 +1528,7 @@ theorem ok_rel2 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presenta
     | 93, _ => b_rel2_93
     | _ + 94, h => absurd h (by omega)
 
-theorem ok_rel3 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 3 []).map code)) x = true :=
+theorem ok_rel3 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 3 []).map PermKit.code)) x = true :=
   forall_of_blocks (K := 94) (B := 16384) (by decide +kernel) fun j hj =>
     match j, hj with
     | 0, _ => b_rel3_0
@@ -1627,7 +1627,7 @@ theorem ok_rel3 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presenta
     | 93, _ => b_rel3_93
     | _ + 94, h => absurd h (by omega)
 
-theorem ok_rel4 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 4 []).map code)) x = true :=
+theorem ok_rel4 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 4 []).map PermKit.code)) x = true :=
   forall_of_blocks (K := 94) (B := 16384) (by decide +kernel) fun j hj =>
     match j, hj with
     | 0, _ => b_rel4_0
@@ -1726,7 +1726,7 @@ theorem ok_rel4 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presenta
     | 93, _ => b_rel4_93
     | _ + 94, h => absurd h (by omega)
 
-theorem ok_rel5 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 5 []).map code)) x = true :=
+theorem ok_rel5 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 5 []).map PermKit.code)) x = true :=
   forall_of_blocks (K := 94) (B := 16384) (by decide +kernel) fun j hj =>
     match j, hj with
     | 0, _ => b_rel5_0
@@ -1825,7 +1825,7 @@ theorem ok_rel5 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presenta
     | 93, _ => b_rel5_93
     | _ + 94, h => absurd h (by omega)
 
-theorem ok_rel6 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 6 []).map code)) x = true :=
+theorem ok_rel6 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 6 []).map PermKit.code)) x = true :=
   forall_of_blocks (K := 94) (B := 16384) (by decide +kernel) fun j hj =>
     match j, hj with
     | 0, _ => b_rel6_0
@@ -1924,7 +1924,7 @@ theorem ok_rel6 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presenta
     | 93, _ => b_rel6_93
     | _ + 94, h => absurd h (by omega)
 
-theorem ok_rel7 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 7 []).map code)) x = true :=
+theorem ok_rel7 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 7 []).map PermKit.code)) x = true :=
   forall_of_blocks (K := 94) (B := 16384) (by decide +kernel) fun j hj =>
     match j, hj with
     | 0, _ => b_rel7_0
@@ -2023,7 +2023,7 @@ theorem ok_rel7 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presenta
     | 93, _ => b_rel7_93
     | _ + 94, h => absurd h (by omega)
 
-theorem ok_rel8 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 8 []).map code)) x = true :=
+theorem ok_rel8 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 8 []).map PermKit.code)) x = true :=
   forall_of_blocks (K := 94) (B := 16384) (by decide +kernel) fun j hj =>
     match j, hj with
     | 0, _ => b_rel8_0
@@ -2122,7 +2122,7 @@ theorem ok_rel8 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presenta
     | 93, _ => b_rel8_93
     | _ + 94, h => absurd h (by omega)
 
-theorem ok_rel9 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 9 []).map code)) x = true :=
+theorem ok_rel9 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 9 []).map PermKit.code)) x = true :=
   forall_of_blocks (K := 94) (B := 16384) (by decide +kernel) fun j hj =>
     match j, hj with
     | 0, _ => b_rel9_0
@@ -2221,7 +2221,7 @@ theorem ok_rel9 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presenta
     | 93, _ => b_rel9_93
     | _ + 94, h => absurd h (by omega)
 
-theorem ok_rel10 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 10 []).map code)) x = true :=
+theorem ok_rel10 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 10 []).map PermKit.code)) x = true :=
   forall_of_blocks (K := 94) (B := 16384) (by decide +kernel) fun j hj =>
     match j, hj with
     | 0, _ => b_rel10_0
@@ -2320,7 +2320,7 @@ theorem ok_rel10 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.present
     | 93, _ => b_rel10_93
     | _ + 94, h => absurd h (by omega)
 
-theorem ok_rel11 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 11 []).map code)) x = true :=
+theorem ok_rel11 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 11 []).map PermKit.code)) x = true :=
   forall_of_blocks (K := 94) (B := 16384) (by decide +kernel) fun j hj =>
     match j, hj with
     | 0, _ => b_rel11_0
@@ -2419,7 +2419,7 @@ theorem ok_rel11 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.present
     | 93, _ => b_rel11_93
     | _ + 94, h => absurd h (by omega)
 
-theorem ok_rel12 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 12 []).map code)) x = true :=
+theorem ok_rel12 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 12 []).map PermKit.code)) x = true :=
   forall_of_blocks (K := 94) (B := 16384) (by decide +kernel) fun j hj =>
     match j, hj with
     | 0, _ => b_rel12_0
@@ -2518,7 +2518,7 @@ theorem ok_rel12 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.present
     | 93, _ => b_rel12_93
     | _ + 94, h => absurd h (by omega)
 
-theorem ok_rel13 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 13 []).map code)) x = true :=
+theorem ok_rel13 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 13 []).map PermKit.code)) x = true :=
   forall_of_blocks (K := 94) (B := 16384) (by decide +kernel) fun j hj =>
     match j, hj with
     | 0, _ => b_rel13_0
@@ -2617,7 +2617,7 @@ theorem ok_rel13 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.present
     | 93, _ => b_rel13_93
     | _ + 94, h => absurd h (by omega)
 
-theorem ok_rel14 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 14 []).map code)) x = true :=
+theorem ok_rel14 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 14 []).map PermKit.code)) x = true :=
   forall_of_blocks (K := 94) (B := 16384) (by decide +kernel) fun j hj =>
     match j, hj with
     | 0, _ => b_rel14_0
@@ -2716,7 +2716,7 @@ theorem ok_rel14 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.present
     | 93, _ => b_rel14_93
     | _ + 94, h => absurd h (by omega)
 
-theorem ok_rel15 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 15 []).map code)) x = true :=
+theorem ok_rel15 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 15 []).map PermKit.code)) x = true :=
   forall_of_blocks (K := 94) (B := 16384) (by decide +kernel) fun j hj =>
     match j, hj with
     | 0, _ => b_rel15_0
@@ -2815,7 +2815,7 @@ theorem ok_rel15 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.present
     | 93, _ => b_rel15_93
     | _ + 94, h => absurd h (by omega)
 
-theorem ok_rel16 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 16 []).map code)) x = true :=
+theorem ok_rel16 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 16 []).map PermKit.code)) x = true :=
   forall_of_blocks (K := 94) (B := 16384) (by decide +kernel) fun j hj =>
     match j, hj with
     | 0, _ => b_rel16_0
@@ -2914,7 +2914,7 @@ theorem ok_rel16 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.present
     | 93, _ => b_rel16_93
     | _ + 94, h => absurd h (by omega)
 
-theorem ok_rel17 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 17 []).map code)) x = true :=
+theorem ok_rel17 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 17 []).map PermKit.code)) x = true :=
   forall_of_blocks (K := 94) (B := 16384) (by decide +kernel) fun j hj =>
     match j, hj with
     | 0, _ => b_rel17_0
@@ -3013,7 +3013,7 @@ theorem ok_rel17 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.present
     | 93, _ => b_rel17_93
     | _ + 94, h => absurd h (by omega)
 
-theorem ok_rel18 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 18 []).map code)) x = true :=
+theorem ok_rel18 : ∀ x < cert.n, (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 18 []).map PermKit.code)) x = true :=
   forall_of_blocks (K := 94) (B := 16384) (by decide +kernel) fun j hj =>
     match j, hj with
     | 0, _ => b_rel18_0

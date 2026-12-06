@@ -94,7 +94,7 @@ theorem IsGood.not_isCyclic_of_isPGroup (hX : IsGood X) (hp : IsPGroup 2 X) [Non
     ¬ IsCyclic X := by
   intro hc
   obtain ⟨P⟩ := (inferInstance : Nonempty (Sylow 2 X))
-  have hP : (P : Subgroup X) = ⊤ := (P.3 (hp.to_subgroup ⊤) le_top).symm
+  have hP : (P : Subgroup X) = ⊤ := (P.maximal_isPGroup.eq_of_ge (hp.to_subgroup ⊤) le_top).symm
   rcases hX P with h | h
   · exact bot_ne_top (h.symm.trans hP)
   · exact h inferInstance
@@ -103,7 +103,7 @@ theorem IsGood.not_isCyclic_of_isPGroup (hX : IsGood X) (hp : IsPGroup 2 X) [Non
 theorem isGood_of_le {N H : Subgroup X} (hle : N ≤ H) (hN : IsGood N) (h2 : 2 ∣ Nat.card N) :
     IsGood H := by
   obtain ⟨P, hP⟩ := hN.exists_sylow_not_isCyclic h2
-  refine isGood_of_injective P.2 hP ((Subgroup.inclusion hle).comp (P : Subgroup N).subtype) ?_
+  refine isGood_of_injective P.isPGroup hP ((Subgroup.inclusion hle).comp (P : Subgroup N).subtype) ?_
   exact (Subgroup.inclusion_injective hle).comp (Subgroup.subtype_injective _)
 
 /-- The quotient of a good group by a normal subgroup of odd order is good. -/
@@ -111,8 +111,8 @@ theorem isGood_quotient_of_odd (hX : IsGood X) (L : Subgroup X) [L.Normal]
     (hL : Odd (Nat.card L)) : IsGood (X ⧸ L) := by
   by_cases h2 : 2 ∣ Nat.card X
   · obtain ⟨P, hP⟩ := hX.exists_sylow_not_isCyclic h2
-    refine isGood_of_injective P.2 hP ((QuotientGroup.mk' L).comp (P : Subgroup X).subtype) ?_
-    obtain ⟨k, hk⟩ := IsPGroup.iff_card.mp P.2
+    refine isGood_of_injective P.isPGroup hP ((QuotientGroup.mk' L).comp (P : Subgroup X).subtype) ?_
+    obtain ⟨k, hk⟩ := IsPGroup.iff_card.mp P.isPGroup
     have hbot : (P : Subgroup X) ⊓ L = ⊥ := by
       apply Disjoint.eq_bot
       apply Subgroup.disjoint_of_coprime_natCard

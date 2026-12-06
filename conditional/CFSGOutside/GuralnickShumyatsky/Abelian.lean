@@ -65,8 +65,8 @@ theorem isSylowOf_normal_of_comm [Finite X] {p : ℕ} [Fact p.Prime] {N S : Subg
   haveI := hQN
   refine ⟨fun x hx g => ?_⟩
   obtain ⟨x', hx', rfl⟩ := mem_map.1 hx
-  have hyN : g * (x' : X) * g⁻¹ ∈ N := Normal.conj_mem inferInstance _ x'.2 g
-  obtain ⟨k, hk⟩ := IsPGroup.iff_orderOf.1 Q.isPGroup' (⟨x', hx'⟩ : Q)
+  have hyN : g * (x' : X) * g⁻¹ ∈ N := Normal.conj_mem _ x'.2 g
+  obtain ⟨k, hk⟩ := IsPGroup.iff_orderOf.1 Q.isPGroup (⟨x', hx'⟩ : Q)
   set yN : N := ⟨g * (x' : X) * g⁻¹, hyN⟩ with hy
   have hord : orderOf yN = p ^ k := by
     have h1 : orderOf (g * (x' : X) * g⁻¹) = orderOf (x' : X) :=
@@ -79,8 +79,8 @@ theorem isSylowOf_normal_of_comm [Finite X] {p : ℕ} [Fact p.Prime] {N S : Subg
   have hpg : IsPGroup p (Subgroup.zpowers yN) :=
     IsPGroup.of_card (n := k) (by rw [Nat.card_zpowers, hord])
   obtain ⟨Q', hQ'⟩ := hpg.exists_le_sylow
-  have hle : (Q : Subgroup N) ≤ Q' := Q.isPGroup'.le_sylow_of_normal Q'
-  have hQ'Q : (Q' : Subgroup N) = Q := Q.is_maximal' Q'.isPGroup' hle
+  have hle : (Q : Subgroup N) ≤ Q' := Q.isPGroup.le_sylow_of_normal Q'
+  have hQ'Q : (Q' : Subgroup N) = Q := Q.maximal_isPGroup.eq_of_ge Q'.isPGroup hle
   exact ⟨yN, hQ'Q ▸ hQ' (Subgroup.mem_zpowers yN), rfl⟩
 
 /-- Subgroups of a subgroup centralized by `G` are normalized by `G`. -/

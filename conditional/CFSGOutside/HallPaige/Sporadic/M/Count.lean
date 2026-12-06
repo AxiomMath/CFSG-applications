@@ -30,7 +30,7 @@ theorem card_class_mul_card_cent (a : G) :
     rfl
   have h1 := (stabilizer (ConjAct G) a).card_mul_index
   rw [index_stabilizer, horb, hstab] at h1
-  have hX : Nat.card {x : G // IsConj a x} = {x : G | IsConj a x}.ncard := Nat.card_coe_set_eq _
+  have hX : Nat.card {x : G // IsConj a x} = {x : G | IsConj a x}.ncard := Nat.card_coe_set_eq {x : G | IsConj a x}
   rw [hX, mul_comm, h1]
   exact Nat.card_congr ConjAct.ofConjAct.toEquiv
 
@@ -72,7 +72,8 @@ theorem card_suborbit_mul_card_cent2 {a β₀ c : G} (horb : OrbitClause a) (hβ
   have h1 := (stabilizer H β₀).card_mul_index
   rw [index_stabilizer, horbit, hstab] at h1
   have hS : Nat.card {γ : G // IsConj a γ ∧ IsConj (a * γ) c} =
-      {γ : G | IsConj a γ ∧ IsConj (a * γ) c}.ncard := Nat.card_coe_set_eq _
+      {γ : G | IsConj a γ ∧ IsConj (a * γ) c}.ncard :=
+        Nat.card_coe_set_eq {γ : G | IsConj a γ ∧ IsConj (a * γ) c}
   rw [hS, mul_comm, h1]
 
 /-- **Counting, with orders.** -/

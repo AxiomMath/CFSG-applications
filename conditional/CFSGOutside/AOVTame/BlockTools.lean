@@ -163,7 +163,7 @@ noncomputable def piSylowD (S : ∀ j, Sylow p (K j)) : Sylow p (∀ j, K j) :=
     (by
       intro x
       have hx : ∀ j, ∃ k : ℕ, (x : ∀ j, K j) j ^ (p ^ k) = 1 := fun j => by
-        obtain ⟨k, hk⟩ := (S j).isPGroup' ⟨(x : ∀ j, K j) j, (mem_pi _).1 x.2 j (Set.mem_univ j)⟩
+        obtain ⟨k, hk⟩ := (S j).isPGroup ⟨(x : ∀ j, K j) j, (mem_pi _).1 x.2 j (Set.mem_univ j)⟩
         exact ⟨k, congrArg Subtype.val hk⟩
       choose k hk using hx
       refine ⟨∑ j, k j, Subtype.ext (funext fun j => ?_)⟩
@@ -175,7 +175,7 @@ noncomputable def piSylowD (S : ∀ j, Sylow p (K j)) : Sylow p (∀ j, K j) :=
     (by
       rw [index_piD]
       intro h
-      obtain ⟨j, -, hj⟩ := (Prime.dvd_finset_prod_iff (Nat.Prime.prime hp.out) _).1 h
+      obtain ⟨j, -, hj⟩ := (Prime.dvd_finsetProd_iff (Nat.Prime.prime hp.out) _).1 h
       exact (S j).not_dvd_index hj)
 
 lemma mem_piSylowD {S : ∀ j, Sylow p (K j)} {x : ∀ j, K j} :

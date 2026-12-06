@@ -13,7 +13,7 @@ variable {X : Type*} [Group X] {Z : Type*} [Group Z]
 theorem map_cen_of_injective (f : X →* Z) (hf : Function.Injective f) (H : Subgroup X) (a : X) :
     (cen H a).map f = cen (H.map f) (f a) := by
   ext z
-  simp only [cen, mem_map, mem_inf, mem_centralizer_singleton_iff]
+  simp only [cen, mem_map, mem_inf, mem_centralizer_singleton_iff, commute_iff_eq]
   constructor
   · rintro ⟨x, ⟨hxH, hxc⟩, rfl⟩
     exact ⟨⟨x, hxH, rfl⟩, by rw [← map_mul, ← map_mul, hxc]⟩

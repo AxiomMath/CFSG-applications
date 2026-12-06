@@ -55,49 +55,49 @@ theorem ok_elem_15 : cert.elemOK 15 = true := by decide +kernel
 
 theorem ok_elem_16 : cert.elemOK 16 = true := by decide +kernel
 
-theorem ok_rel_0 : cert.relOK ((TauCeti.SporadicName.McL.presentation.relators.getD 0 []).map code) = true := by
+theorem ok_rel_0 : cert.relOK ((TauCeti.SporadicName.McL.presentation.relators.getD 0 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_1 : cert.relOK ((TauCeti.SporadicName.McL.presentation.relators.getD 1 []).map code) = true := by
+theorem ok_rel_1 : cert.relOK ((TauCeti.SporadicName.McL.presentation.relators.getD 1 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_2 : cert.relOK ((TauCeti.SporadicName.McL.presentation.relators.getD 2 []).map code) = true := by
+theorem ok_rel_2 : cert.relOK ((TauCeti.SporadicName.McL.presentation.relators.getD 2 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_3 : cert.relOK ((TauCeti.SporadicName.McL.presentation.relators.getD 3 []).map code) = true := by
+theorem ok_rel_3 : cert.relOK ((TauCeti.SporadicName.McL.presentation.relators.getD 3 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_4 : cert.relOK ((TauCeti.SporadicName.McL.presentation.relators.getD 4 []).map code) = true := by
+theorem ok_rel_4 : cert.relOK ((TauCeti.SporadicName.McL.presentation.relators.getD 4 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_5 : cert.relOK ((TauCeti.SporadicName.McL.presentation.relators.getD 5 []).map code) = true := by
+theorem ok_rel_5 : cert.relOK ((TauCeti.SporadicName.McL.presentation.relators.getD 5 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_6 : cert.relOK ((TauCeti.SporadicName.McL.presentation.relators.getD 6 []).map code) = true := by
+theorem ok_rel_6 : cert.relOK ((TauCeti.SporadicName.McL.presentation.relators.getD 6 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_7 : cert.relOK ((TauCeti.SporadicName.McL.presentation.relators.getD 7 []).map code) = true := by
+theorem ok_rel_7 : cert.relOK ((TauCeti.SporadicName.McL.presentation.relators.getD 7 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_8 : cert.relOK ((TauCeti.SporadicName.McL.presentation.relators.getD 8 []).map code) = true := by
+theorem ok_rel_8 : cert.relOK ((TauCeti.SporadicName.McL.presentation.relators.getD 8 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_9 : cert.relOK ((TauCeti.SporadicName.McL.presentation.relators.getD 9 []).map code) = true := by
+theorem ok_rel_9 : cert.relOK ((TauCeti.SporadicName.McL.presentation.relators.getD 9 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_10 : cert.relOK ((TauCeti.SporadicName.McL.presentation.relators.getD 10 []).map code) = true := by
+theorem ok_rel_10 : cert.relOK ((TauCeti.SporadicName.McL.presentation.relators.getD 10 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_11 : cert.relOK ((TauCeti.SporadicName.McL.presentation.relators.getD 11 []).map code) = true := by
+theorem ok_rel_11 : cert.relOK ((TauCeti.SporadicName.McL.presentation.relators.getD 11 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_12 : cert.relOK ((TauCeti.SporadicName.McL.presentation.relators.getD 12 []).map code) = true := by
+theorem ok_rel_12 : cert.relOK ((TauCeti.SporadicName.McL.presentation.relators.getD 12 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_13 : cert.relOK ((TauCeti.SporadicName.McL.presentation.relators.getD 13 []).map code) = true := by
+theorem ok_rel_13 : cert.relOK ((TauCeti.SporadicName.McL.presentation.relators.getD 13 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_14 : cert.relOK ((TauCeti.SporadicName.McL.presentation.relators.getD 14 []).map code) = true := by
+theorem ok_rel_14 : cert.relOK ((TauCeti.SporadicName.McL.presentation.relators.getD 14 []).map PermKit.code) = true := by
   decide +kernel
 
 theorem ok_trans : cert.transOK TauCeti.SporadicName.McL.presentation.generatorCount = true := by decide +kernel

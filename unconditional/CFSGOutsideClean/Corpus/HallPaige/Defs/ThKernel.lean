@@ -417,11 +417,11 @@ theorem KC_ThDemp_levelChk : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData),
   try rw [KC_ThDemp_DempData_mul]
   all_goals rfl
 
-theorem KC_ThDemp_resChk : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData),
-    @CFSGOutside.Corpus.Th.KC.ThDemp.resChk D =
-      @CFSG.KC.ThDemp.resChk (dempTo D) := by
+theorem KC_ThDemp_resEnt : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData),
+    @CFSGOutside.Corpus.Th.KC.ThDemp.resEnt D =
+      @CFSG.KC.ThDemp.resEnt (dempTo D) := by
   intro D
-  delta CFSGOutside.Corpus.Th.KC.ThDemp.resChk CFSG.KC.ThDemp.resChk
+  delta CFSGOutside.Corpus.Th.KC.ThDemp.resEnt CFSG.KC.ThDemp.resEnt
   try rw [KC_Loop_allBelow]
   try rw [KC_Th_andB]
   try rw [KC_Th_BigS_bitsN]
@@ -433,6 +433,25 @@ theorem KC_ThDemp_resChk : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData),
   try rw [KC_ThDemp_DempData_oszL]
   try rw [KC_ThDemp_DempData_mul]
   try rw [KC_ThDemp_DempData_sift]
+  all_goals rfl
+
+theorem KC_ThDemp_resChkR : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData),
+    @CFSGOutside.Corpus.Th.KC.ThDemp.resChkR D =
+      @CFSG.KC.ThDemp.resChkR (dempTo D) := by
+  intro D
+  delta CFSGOutside.Corpus.Th.KC.ThDemp.resChkR CFSG.KC.ThDemp.resChkR
+  try rw [KC_Loop_allBelow]
+  try rw [KC_ThDemp_DempData_oszL]
+  try rw [KC_ThDemp_resEnt]
+  all_goals rfl
+
+theorem KC_ThDemp_resChk : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData),
+    @CFSGOutside.Corpus.Th.KC.ThDemp.resChk D =
+      @CFSG.KC.ThDemp.resChk (dempTo D) := by
+  intro D
+  delta CFSGOutside.Corpus.Th.KC.ThDemp.resChk CFSG.KC.ThDemp.resChk
+  try rw [KC_ThDemp_DempData_frL]
+  try rw [KC_ThDemp_resChkR]
   all_goals rfl
 
 theorem KC_ThDemp_shapeChk : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData),
@@ -462,6 +481,7 @@ theorem KC_ThDemp_dempChk : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData),
   delta CFSGOutside.Corpus.Th.KC.ThDemp.dempChk CFSG.KC.ThDemp.dempChk
   try rw [KC_Th_andB]
   try rw [KC_ThDemp_slpChk]
+  try rw [KC_ThDemp_resChkR]
   try rw [KC_ThDemp_resChk]
   try rw [KC_ThDemp_shapeChk]
   try rw [KC_ThDemp_levelsChk]
@@ -726,6 +746,12 @@ theorem KC_ThDemp_invChk : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData) (O
   try rw [KC_ThDemp_OrbData_TI]
   all_goals rfl
 
+theorem KC_ThDemp_mulCol :
+    @CFSGOutside.Corpus.Th.KC.ThDemp.mulCol =
+      @CFSG.KC.ThDemp.mulCol := by
+  delta CFSGOutside.Corpus.Th.KC.ThDemp.mulCol CFSG.KC.ThDemp.mulCol
+  rfl
+
 theorem KC_ThDemp_xS4 : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData),
     @CFSGOutside.Corpus.Th.KC.ThDemp.xS4 D =
       @CFSG.KC.ThDemp.xS4 (dempTo D) := by
@@ -737,6 +763,7 @@ theorem KC_ThDemp_xS4 : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData),
   try rw [KC_ThDemp_DempData_P]
   try rw [KC_ThDemp_stackN]
   try rw [KC_ThDemp_cR]
+  try rw [KC_ThDemp_mulCol]
   all_goals rfl
 
 theorem KC_ThDemp_xBat : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData),
@@ -750,6 +777,7 @@ theorem KC_ThDemp_xBat : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData),
   try rw [KC_ThDemp_strictL]
   try rw [KC_ThDemp_cR]
   try rw [KC_ThDemp_xS4]
+  try rw [KC_ThDemp_mulCol]
   all_goals rfl
 
 theorem KC_ThDemp_yBat : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData) (O : CFSGOutside.Corpus.Th.KC.ThDemp.OrbData),
@@ -763,20 +791,54 @@ theorem KC_ThDemp_yBat : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData) (O :
   try rw [KC_ThDemp_stackN]
   try rw [KC_ThDemp_OrbData_TI]
   try rw [KC_ThDemp_cR]
+  try rw [KC_ThDemp_mulCol]
   all_goals rfl
 
-theorem KC_ThDemp_yKeys : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData),
-    @CFSGOutside.Corpus.Th.KC.ThDemp.yKeys D =
-      @CFSG.KC.ThDemp.yKeys (dempTo D) := by
-  intro D
-  delta CFSGOutside.Corpus.Th.KC.ThDemp.yKeys CFSG.KC.ThDemp.yKeys
+theorem KC_ThDemp_yS1 : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData) (O : CFSGOutside.Corpus.Th.KC.ThDemp.OrbData),
+    @CFSGOutside.Corpus.Th.KC.ThDemp.yS1 D O =
+      @CFSG.KC.ThDemp.yS1 (dempTo D) (orbTo O) := by
+  intro D O
+  delta CFSGOutside.Corpus.Th.KC.ThDemp.yS1 CFSG.KC.ThDemp.yS1
   try rw [KC_Loop_strictN]
-  try rw [KC_ThDemp_lget]
+  try rw [KC_ThDemp_stackN]
+  try rw [KC_ThDemp_mulCol]
+  try rw [KC_ThDemp_cR]
+  try rw [KC_ThDemp_OrbData_TI]
+  all_goals rfl
+
+theorem KC_ThDemp_yRowK : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData) (O : CFSGOutside.Corpus.Th.KC.ThDemp.OrbData),
+    @CFSGOutside.Corpus.Th.KC.ThDemp.yRowK D O =
+      @CFSG.KC.ThDemp.yRowK (dempTo D) (orbTo O) := by
+  intro D O
+  delta CFSGOutside.Corpus.Th.KC.ThDemp.yRowK CFSG.KC.ThDemp.yRowK
+  try rw [KC_Loop_strictN]
+  try rw [KC_ThDemp_stackN]
+  try rw [KC_ThDemp_yS1]
+  all_goals rfl
+
+theorem KC_ThDemp_packE :
+    @CFSGOutside.Corpus.Th.KC.ThDemp.packE =
+      @CFSG.KC.ThDemp.packE := by
+  delta CFSGOutside.Corpus.Th.KC.ThDemp.packE CFSG.KC.ThDemp.packE
+  try rw [KC_ThDemp_m64]
+  all_goals rfl
+
+theorem KC_ThDemp_yKeysD : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData) (O : CFSGOutside.Corpus.Th.KC.ThDemp.OrbData),
+    @CFSGOutside.Corpus.Th.KC.ThDemp.yKeysD D O =
+      @CFSG.KC.ThDemp.yKeysD (dempTo D) (orbTo O) := by
+  intro D O
+  delta CFSGOutside.Corpus.Th.KC.ThDemp.yKeysD CFSG.KC.ThDemp.yKeysD
+  try rw [KC_Loop_strictN]
+  try rw [KC_ThDemp_cR]
   try rw [KC_ThDemp_repN]
   try rw [KC_ThDemp_m63]
-  try rw [KC_ThDemp_keyB]
-  try rw [KC_ThDemp_packD]
+  try rw [KC_ThDemp_yRowK]
   try rw [KC_ThDemp_stackN]
+  try rw [KC_ThDemp_OrbData_TI]
+  try rw [KC_ThDemp_mulCol]
+  try rw [KC_ThDemp_packE]
+  try rw [KC_ThDemp_fold64]
+  try rw [KC_ThDemp_subX]
   all_goals rfl
 
 theorem KC_ThDemp_kyChk : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData) (O : CFSGOutside.Corpus.Th.KC.ThDemp.OrbData),
@@ -786,8 +848,7 @@ theorem KC_ThDemp_kyChk : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData) (O 
   delta CFSGOutside.Corpus.Th.KC.ThDemp.kyChk CFSG.KC.ThDemp.kyChk
   try rw [KC_ThDemp_lget]
   try rw [KC_ThDemp_pt]
-  try rw [KC_ThDemp_yBat]
-  try rw [KC_ThDemp_yKeys]
+  try rw [KC_ThDemp_yKeysD]
   all_goals rfl
 
 theorem KC_ThDemp_xKeys : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData),
@@ -870,6 +931,96 @@ theorem KC_ThDemp_yPt :
   try rw [KC_ThDemp_ptAt]
   all_goals rfl
 
+theorem KC_ThDemp_mul5L : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData),
+    @CFSGOutside.Corpus.Th.KC.ThDemp.mul5L D =
+      @CFSG.KC.ThDemp.mul5L (dempTo D) := by
+  intro D
+  delta CFSGOutside.Corpus.Th.KC.ThDemp.mul5L CFSG.KC.ThDemp.mul5L
+  try rw [KC_Loop_strictN]
+  try rw [KC_ThDemp_mulCol]
+  try rw [KC_ThDemp_cR]
+  all_goals rfl
+
+theorem KC_ThDemp_xD1 : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData),
+    @CFSGOutside.Corpus.Th.KC.ThDemp.xD1 D =
+      @CFSG.KC.ThDemp.xD1 (dempTo D) := by
+  intro D
+  delta CFSGOutside.Corpus.Th.KC.ThDemp.xD1 CFSG.KC.ThDemp.xD1
+  try rw [KC_ThDemp_DempData_T]
+  try rw [KC_ThDemp_mul5L]
+  all_goals rfl
+
+theorem KC_ThDemp_xD2 : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData),
+    @CFSGOutside.Corpus.Th.KC.ThDemp.xD2 D =
+      @CFSG.KC.ThDemp.xD2 (dempTo D) := by
+  intro D
+  delta CFSGOutside.Corpus.Th.KC.ThDemp.xD2 CFSG.KC.ThDemp.xD2
+  try rw [KC_Loop_strictN]
+  try rw [KC_ThDemp_DempData_T]
+  try rw [KC_ThDemp_mul5L]
+  try rw [KC_ThDemp_xD1]
+  all_goals rfl
+
+theorem KC_ThDemp_xD3 : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData),
+    @CFSGOutside.Corpus.Th.KC.ThDemp.xD3 D =
+      @CFSG.KC.ThDemp.xD3 (dempTo D) := by
+  intro D
+  delta CFSGOutside.Corpus.Th.KC.ThDemp.xD3 CFSG.KC.ThDemp.xD3
+  try rw [KC_Loop_strictN]
+  try rw [KC_ThDemp_DempData_T]
+  try rw [KC_ThDemp_mul5L]
+  try rw [KC_ThDemp_xD2]
+  all_goals rfl
+
+theorem KC_ThDemp_xD : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData),
+    @CFSGOutside.Corpus.Th.KC.ThDemp.xD D =
+      @CFSG.KC.ThDemp.xD (dempTo D) := by
+  intro D
+  delta CFSGOutside.Corpus.Th.KC.ThDemp.xD CFSG.KC.ThDemp.xD
+  try rw [KC_Loop_strictN]
+  try rw [KC_ThDemp_xD3]
+  all_goals rfl
+
+theorem KC_ThDemp_yD1 : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData) (O : CFSGOutside.Corpus.Th.KC.ThDemp.OrbData),
+    @CFSGOutside.Corpus.Th.KC.ThDemp.yD1 D O =
+      @CFSG.KC.ThDemp.yD1 (dempTo D) (orbTo O) := by
+  intro D O
+  delta CFSGOutside.Corpus.Th.KC.ThDemp.yD1 CFSG.KC.ThDemp.yD1
+  try rw [KC_ThDemp_OrbData_TI]
+  try rw [KC_ThDemp_mul5L]
+  all_goals rfl
+
+theorem KC_ThDemp_yD2 : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData) (O : CFSGOutside.Corpus.Th.KC.ThDemp.OrbData),
+    @CFSGOutside.Corpus.Th.KC.ThDemp.yD2 D O =
+      @CFSG.KC.ThDemp.yD2 (dempTo D) (orbTo O) := by
+  intro D O
+  delta CFSGOutside.Corpus.Th.KC.ThDemp.yD2 CFSG.KC.ThDemp.yD2
+  try rw [KC_Loop_strictN]
+  try rw [KC_ThDemp_OrbData_TI]
+  try rw [KC_ThDemp_mul5L]
+  try rw [KC_ThDemp_yD1]
+  all_goals rfl
+
+theorem KC_ThDemp_yD3 : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData) (O : CFSGOutside.Corpus.Th.KC.ThDemp.OrbData),
+    @CFSGOutside.Corpus.Th.KC.ThDemp.yD3 D O =
+      @CFSG.KC.ThDemp.yD3 (dempTo D) (orbTo O) := by
+  intro D O
+  delta CFSGOutside.Corpus.Th.KC.ThDemp.yD3 CFSG.KC.ThDemp.yD3
+  try rw [KC_Loop_strictN]
+  try rw [KC_ThDemp_OrbData_TI]
+  try rw [KC_ThDemp_mul5L]
+  try rw [KC_ThDemp_yD2]
+  all_goals rfl
+
+theorem KC_ThDemp_yD : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData) (O : CFSGOutside.Corpus.Th.KC.ThDemp.OrbData),
+    @CFSGOutside.Corpus.Th.KC.ThDemp.yD D O =
+      @CFSG.KC.ThDemp.yD (dempTo D) (orbTo O) := by
+  intro D O
+  delta CFSGOutside.Corpus.Th.KC.ThDemp.yD CFSG.KC.ThDemp.yD
+  try rw [KC_Loop_strictN]
+  try rw [KC_ThDemp_yD3]
+  all_goals rfl
+
 theorem KC_ThDemp_pairOK : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData),
     @CFSGOutside.Corpus.Th.KC.ThDemp.pairOK D =
       @CFSG.KC.ThDemp.pairOK (dempTo D) := by
@@ -878,8 +1029,6 @@ theorem KC_ThDemp_pairOK : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData),
   try rw [KC_Th_andB]
   try rw [KC_Th_BigS_bitsN]
   try rw [KC_ThDemp_combChk]
-  try rw [KC_ThDemp_xPt]
-  try rw [KC_ThDemp_yPt]
   all_goals rfl
 
 theorem KC_ThDemp_groupRun : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData),
@@ -926,7 +1075,9 @@ theorem KC_ThDemp_lowChk : ∀ (D : CFSGOutside.Corpus.Th.KC.ThDemp.DempData) (O
   try rw [KC_ThDemp_lgetL3]
   try rw [KC_ThDemp_pt]
   try rw [KC_ThDemp_xBat]
-  try rw [KC_ThDemp_yBat]
+  try rw [KC_ThDemp_xPt]
+  try rw [KC_ThDemp_xD]
+  try rw [KC_ThDemp_yD]
   try rw [KC_ThDemp_batchesRun]
   try rw [KC_ThDemp_pairsLen]
   all_goals rfl

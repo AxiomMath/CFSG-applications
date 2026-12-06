@@ -387,9 +387,7 @@ theorem clifford_corr (hζ : ζ ∈ Irr A) (hσ : σ ∈ Irr N) (h : mult (pull 
       Finset.sum_eq_zero fun χ hχ => by rw [hrest χ hχ]; simp]
     simp
   refine ⟨ψ₀, hψ₀', ?_, hindζ⟩
-  rw [hψ₀N]
-  congr 2
-  rw [← hindζ, hmultind]
+  rw [hψ₀N, ← hindζ, hmultind]
 
 end Correspondence
 

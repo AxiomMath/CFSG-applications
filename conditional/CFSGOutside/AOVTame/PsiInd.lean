@@ -237,7 +237,7 @@ lemma pure_pprime {P : Obj p (SA : Subgroup A)} {g : A} (hg : g ∈ transporter 
     rw [this]; exact mul_mem (inv_mem (pow_mem hk m)) h1'
   have hzm1 : z ^ m = 1 := eq_one_of_mem_opCent SB (isCentric_self SB) hzm (pow_mem hzS m)
   have hz1 : z = 1 := by
-    obtain ⟨j, hj⟩ := (IsPGroup.iff_orderOf.1 SB.isPGroup') ⟨z, hzS⟩
+    obtain ⟨j, hj⟩ := (IsPGroup.iff_orderOf.1 SB.isPGroup) ⟨z, hzS⟩
     rw [orderOf_mk] at hj
     have hdvd : orderOf z ∣ m := orderOf_dvd_of_pow_eq_one hzm1
     rw [hj] at hdvd

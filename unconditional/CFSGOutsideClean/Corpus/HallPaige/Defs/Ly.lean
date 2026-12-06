@@ -217,25 +217,26 @@ section Seed
 
 variable [CFSGOutside.Corpus.Ly.LySeed]
 
-theorem J_eq : (CFSGOutside.Corpus.Ly.J : Subgroup GLM) = CFSG.Sporadic.Ly.J :=
+theorem J_eq : (CFSGOutside.Corpus.Ly.J : Subgroup GLM) = CFSG.Sporadic.Ly.J inferInstance :=
   rfl
 
 theorem a_eq : ((CFSGOutside.Corpus.Ly.a : CFSGOutside.Corpus.Ly.J) : GLM) =
-    ((CFSG.Sporadic.Ly.a : CFSG.Sporadic.Ly.J) : GLM) :=
+    ((CFSG.Sporadic.Ly.a inferInstance : CFSG.Sporadic.Ly.J inferInstance) : GLM) :=
   rfl
 
 theorem b_eq : ((CFSGOutside.Corpus.Ly.b : CFSGOutside.Corpus.Ly.J) : GLM) =
-    ((CFSG.Sporadic.Ly.b : CFSG.Sporadic.Ly.J) : GLM) :=
+    ((CFSG.Sporadic.Ly.b inferInstance : CFSG.Sporadic.Ly.J inferInstance) : GLM) :=
   rfl
 
 /-- The corpus `F1_all`, as an instance of the abstract statement. -/
 theorem corpus_gStmt :
-    gStmt CFSG.Sporadic.Ly.J CFSG.Sporadic.Ly.a CFSG.Sporadic.Ly.b
+    gStmt (CFSG.Sporadic.Ly.J inferInstance) (CFSG.Sporadic.Ly.a inferInstance)
+      (CFSG.Sporadic.Ly.b inferInstance)
       CFSG.Sporadic.LySchreier.LyOperator.mk CFSG.Sporadic.LySchreier.LyOperator.val
       (fun _ => rfl) (fun _ => rfl) CFSG.Sporadic.LySchreier.strongWord
       [CFSG.KD.LyOm.WG1, CFSG.KD.LyOm.WG2, CFSG.KD.LyOm.WG3, CFSG.KD.LyOm.WG4]
       CFSG.Sporadic.LySchreier.lyE :=
-  CertificateChecks.KernelLy.Omega.F1_all
+  CertificateChecks.KernelLy.Omega.F1_all inferInstance
 
 /-- The abstract statement over the copied data, obtained by rewriting along the equalities. -/
 theorem copied_gStmt :

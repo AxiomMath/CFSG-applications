@@ -62,7 +62,7 @@ omit hR in
 include hG₀ in
 /-- The Sylow subgroup `T ∩ G₀` of `G₀`. -/
 noncomputable def Tp : Sylow p G₀ :=
-  IsPGroup.toSylow (P := (T : Subgroup G).subgroupOf G₀) (T.isPGroup'.comap_subtype)
+  IsPGroup.toSylow (P := (T : Subgroup G).subgroupOf G₀) (T.isPGroup.comap_subtype)
     (not_dvd_relIndex_p hE hr G₀)
 
 omit hR in
@@ -243,11 +243,11 @@ include hE hr hR
 
 /-- **`foc(F) = S`**: for a reduced `F` realized by `G`, `E(S) ≤ [G, G]`. -/
 theorem le_commutator (hred : F.Reduced p) : (T : Subgroup G) ≤ commutator G := by
-  set A := Abelianization G
+  set A := Group.Abelianization G
   have hn : Nat.card A ≠ 0 := Nat.card_pos.ne'
   obtain ⟨k, m, hm, hkm⟩ := Nat.exists_eq_pow_mul_and_not_dvd hn p (Fact.out : p.Prime).ne_one
   let K : Subgroup A := (powMonoidHom m : A →* A).ker
-  let G₀ : Subgroup G := K.comap Abelianization.of
+  let G₀ : Subgroup G := K.comap Group.Abelianization.of
   haveI : G₀.Normal := Subgroup.Normal.comap inferInstance _
   have hidx : ∃ j : ℕ, G₀.index = p ^ j := by
     rw [index_comap_of_surjective _ (QuotientGroup.mk_surjective)]
@@ -262,17 +262,17 @@ theorem le_commutator (hred : F.Reduced p) : (T : Subgroup G) ≤ commutator G :
     exact ⟨j, by rw [index]; exact hj⟩
   have hTG₀ := le_of_ppower_index hE hr hR G₀ hred hidx
   intro t ht
-  have h1 : (Abelianization.of t) ^ m = 1 := hTG₀ ht
-  obtain ⟨j, hj⟩ := (IsPGroup.iff_orderOf.1 T.isPGroup') ⟨t, ht⟩
+  have h1 : (Group.Abelianization.of t) ^ m = 1 := hTG₀ ht
+  obtain ⟨j, hj⟩ := (IsPGroup.iff_orderOf.1 T.isPGroup) ⟨t, ht⟩
   rw [orderOf_mk] at hj
-  have h2 : (Abelianization.of t) ^ (p ^ j) = 1 := by
+  have h2 : (Group.Abelianization.of t) ^ (p ^ j) = 1 := by
     rw [← map_pow, ← hj, pow_orderOf_eq_one, map_one]
   have hcop : Nat.Coprime (p ^ j) m :=
     Nat.Coprime.pow_left j ((Nat.Prime.coprime_iff_not_dvd (Fact.out : p.Prime)).2 hm)
-  have h3 : orderOf (Abelianization.of t) ∣ Nat.gcd (p ^ j) m :=
+  have h3 : orderOf (Group.Abelianization.of t) ∣ Nat.gcd (p ^ j) m :=
     Nat.dvd_gcd (orderOf_dvd_of_pow_eq_one h2) (orderOf_dvd_of_pow_eq_one h1)
   rw [hcop.gcd_eq_one, Nat.dvd_one, orderOf_eq_one_iff] at h3
-  rw [← Abelianization.ker_of]
+  rw [← Group.Abelianization.ker_of]
   exact h3
 
 end Foc

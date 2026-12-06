@@ -89,7 +89,7 @@ lemma preservesIncl_mapFunctor (β : MulAut G) (hβ : S.map β.toMonoidHom = S) 
     rw [Mor.map_mk]; exact mk_congr p (map_one β) _ _⟩
 
 lemma mapIso_mem (β : MulAut G) (hβ : S.map β.toMonoidHom = S) :
-    (mapIso p β hβ : LAut p S) ∈ autTypI p S :=
+    (.of (mapIso p β hβ) : LAut p S) ∈ autTypI p S :=
   ⟨isIsotypical_mapFunctor p β hβ, preservesIncl_mapFunctor p β hβ⟩
 
 end Map
@@ -114,7 +114,7 @@ lemma bwd_map_incl {P Q : Obj p (SK : Subgroup K)} (h : P.1 ≤ Q.1) :
 
 /-- Transport of an automorphism of `L^c_{SH}(H)` to `L^c_{SK}(K)` along `f`. -/
 noncomputable def conjAut (α : LAut p (SH : Subgroup H)) : LAut p (SK : Subgroup K) :=
-  hf.iso.symm ≪≫ α ≪≫ hf.iso
+  .of (hf.iso.symm ≪≫ α.asIso ≪≫ hf.iso)
 
 lemma conjAut_fn (α : LAut p (SH : Subgroup H)) : (hf.conjAut α).fn = hf.bwd ⋙ α.fn ⋙ hf.fwd :=
   rfl

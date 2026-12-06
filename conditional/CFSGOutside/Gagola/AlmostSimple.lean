@@ -87,7 +87,7 @@ theorem sylow_data
   obtain ⟨M, hM⟩ := hex r R hAcyc
   have hM' : M.index = Nat.card P := by rw [hM]; exact hAc
   refine ⟨M, A, ?_, hM', hAcyc, hAc⟩
-  obtain ⟨a, ha⟩ := P.isPGroup'.exists_card_eq
+  obtain ⟨a, ha⟩ := P.isPGroup.exists_card_eq
   have ha0 : 0 < a := Nat.pos_of_ne_zero (fun h => h1 (by rw [ha, h, pow_zero]))
   have hNn : (M.normalCore).Normal := M.normalCore_normal
   rcases (inferInstance : ((M.normalCore).subgroupOf S).Normal).eq_bot_or_eq_top with hb | ht
@@ -98,9 +98,9 @@ theorem sylow_data
     have hcS : s * n * s⁻¹ * n⁻¹ ∈ S := by
       have : s * n * s⁻¹ * n⁻¹ = s * (n * s⁻¹ * n⁻¹) := by group
       rw [this]
-      exact S.mul_mem hs (Subgroup.Normal.conj_mem inferInstance _ (S.inv_mem hs) n)
+      exact S.mul_mem hs (Subgroup.Normal.conj_mem _ (S.inv_mem hs) n)
     have hcN : s * n * s⁻¹ * n⁻¹ ∈ M.normalCore :=
-      M.normalCore.mul_mem (Subgroup.Normal.conj_mem hNn n hn s) (M.normalCore.inv_mem hn)
+      M.normalCore.mul_mem (hNn.conj_mem n hn s) (M.normalCore.inv_mem hn)
     have : (⟨_, hcS⟩ : S) ∈ (M.normalCore).subgroupOf S := hcN
     rw [hb, Subgroup.mem_bot] at this
     have h2 : s * n * s⁻¹ * n⁻¹ = 1 := congrArg Subtype.val this
@@ -136,8 +136,8 @@ theorem almost_simple_false_aux
     obtain ⟨P₂⟩ := (inferInstance : Nonempty (Sylow r₂ S))
     obtain ⟨M₁, A₁, hM₁, hI₁, hA₁, hc₁⟩ := sylow_data S hC hex hi₁ P₁ (h₁ P₁).1 (h₁ P₁).2
     obtain ⟨M₂, A₂, hM₂, hI₂, hA₂, hc₂⟩ := sylow_data S hC hex hi₂ P₂ (h₂ P₂).1 (h₂ P₂).2
-    obtain ⟨a, ha⟩ := P₁.isPGroup'.exists_card_eq
-    obtain ⟨b, hb⟩ := P₂.isPGroup'.exists_card_eq
+    obtain ⟨a, ha⟩ := P₁.isPGroup.exists_card_eq
+    obtain ⟨b, hb⟩ := P₂.isPGroup.exists_card_eq
     have ha0 : 0 < a := Nat.pos_of_ne_zero (fun h => (h₁ P₁).2 (by rw [ha, h, pow_zero]))
     have hb0 : 0 < b := Nat.pos_of_ne_zero (fun h => (h₂ P₂).2 (by rw [hb, h, pow_zero]))
     have e1 := card_le_index_of_coreFree hM₁ (Q := A₂) hr₂.out hb0 (hc₂.trans hb)

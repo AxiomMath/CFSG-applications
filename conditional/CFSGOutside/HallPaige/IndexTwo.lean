@@ -317,7 +317,7 @@ theorem exists_noOddConj [Finite G] (hG : IsGood G) {N : Subgroup G} (hidx : N.i
   have hPN : ¬ (P : Subgroup G) ≤ N := fun h => P.not_dvd_index (by
     rw [← relIndex_mul_index h, hidx]; exact dvd_mul_left 2 _)
   obtain ⟨x, hxP, hxN⟩ := IsConcreteLE.not_le_iff_exists.1 hPN
-  obtain ⟨k, hk⟩ := P.isPGroup' ⟨x, hxP⟩
+  obtain ⟨k, hk⟩ := P.isPGroup ⟨x, hxP⟩
   have hx : x ^ 2 ^ k = 1 := by simpa using congrArg Subtype.val hk
   by_contra hcon
   have key : ∀ y, y ∉ N → ∃ n ∈ N, ∃ i j : ℤ, Odd i ∧ Odd j ∧ n * y ^ i * n⁻¹ = x ^ j := by
@@ -482,7 +482,7 @@ theorem exists_noOddConj [Finite G] (hG : IsGood G) {N : Subgroup G} (hidx : N.i
     rw [hr] at hK1 ⊢
     exact Nat.le_of_dvd Nat.card_pos (hcop.dvd_of_dvd_mul_left (hK1.trans hdvd))
   -- the normalizer condition in the `2`-group `P` gives `H = P`
-  have : Group.IsNilpotent P := IsPGroup.isNilpotent P.isPGroup'
+  have : Group.IsNilpotent P := IsPGroup.isNilpotent P.isPGroup
   have hHP : H ≤ P := zpowers_le.2 hxP
   have htop : H.subgroupOf P = ⊤ := by
     by_contra hne

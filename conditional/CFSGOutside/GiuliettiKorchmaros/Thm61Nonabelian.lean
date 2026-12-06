@@ -36,7 +36,7 @@ theorem sylow_dihedral_or_semidihedral (hP : CyclicIndexTwo G) (N : Subgroup G) 
   · exact Or.inl h
   · exact Or.inr h
   · exfalso
-    obtain ⟨g, hgS, hcard⟩ := exists_large_order hP N S₀ S₀.isPGroup'
+    obtain ⟨g, hgS, hcard⟩ := exists_large_order hP N S₀ S₀.isPGroup
     have hS : Nat.card (S₀ : Subgroup N) = 2 ^ (2 * n + 1) := by
       rw [Nat.card_congr e.toEquiv, card_wreathed]
     have hord : orderOf g ∣ 2 ^ (n + 1) := by
@@ -53,7 +53,7 @@ theorem sylow_dihedral_or_semidihedral (hP : CyclicIndexTwo G) (N : Subgroup G) 
     omega
   · exfalso
     obtain ⟨h64, -, hsq1, hsqZ, -⟩ := UnitaryFourSylowStructure.unitary_four_sylow_structure hH S₀ U hSU
-    obtain ⟨g, hgS, hcard⟩ := exists_large_order hP N S₀ S₀.isPGroup'
+    obtain ⟨g, hgS, hcard⟩ := exists_large_order hP N S₀ S₀.isPGroup
     have h4 : (⟨g, hgS⟩ : (S₀ : Subgroup N)) ^ 4 = 1 := by
       have := (hsq1 (⟨g, hgS⟩ ^ 2)).mpr (hsqZ _)
       rw [← pow_mul] at this

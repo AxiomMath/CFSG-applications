@@ -301,7 +301,7 @@ theorem sylow16_rank_le_two [RankTwoSylowShapes] [HoltAtMostOneInvolution.{0}]
   haveI : Nontrivial (S : Subgroup X) := Finite.one_lt_card_iff_nontrivial.1 (by rw [hS]; norm_num)
   rcases Nat.lt_or_ge (Open.twoRank X) 2 with h1 | h2
   · -- 2-rank at most one
-    have hP : IsPGroup 2 (S : Subgroup X) := S.isPGroup'
+    have hP : IsPGroup 2 (S : Subgroup X) := S.isPGroup
     have hone := atMostOne_of_rank (by omega) (S : Subgroup X) hP
     rcases HoltAtMostOneInvolution.isCyclic_or_quaternion_of_atMostOneInvolution hP hone with
       hcyc | ⟨n, hn, ⟨e⟩⟩

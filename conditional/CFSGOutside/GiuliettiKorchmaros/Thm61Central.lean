@@ -115,7 +115,7 @@ theorem central_cases (n : ℕ) : ∀ (G : Type) [Group G] [Finite G], Nat.card 
   obtain ⟨x0, hx0, y0, hy0, hxy0⟩ := hcomm
   have hnab : ∃ x y : (S : Subgroup G), x * y ≠ y * x :=
     ⟨⟨x0, hx0⟩, ⟨y0, hy0⟩, fun h => hxy0 (congrArg Subtype.val h)⟩
-  obtain ⟨C, hCS, hC, hCidx⟩ := hP S S.isPGroup'
+  obtain ⟨C, hCS, hC, hCidx⟩ := hP S S.isPGroup
   -- `C` has index exactly 2 in `S`
   have hCidx2 : C.relIndex (S : Subgroup G) = 2 := by
     rcases Nat.lt_or_ge (C.relIndex (S : Subgroup G)) 2 with h | h
@@ -151,7 +151,7 @@ theorem central_cases (n : ℕ) : ∀ (G : Type) [Group G] [Finite G], Nat.card 
   have hidxa : (Subgroup.zpowers a).index = 2 := by rw [← hCa, ← Subgroup.relIndex]; exact hCidx2
   -- `orderOf a` is a power of 2
   obtain ⟨k, hk⟩ : ∃ k : ℕ, orderOf a = 2 ^ k := by
-    obtain ⟨m, hm⟩ := S.isPGroup'.exists_card_eq
+    obtain ⟨m, hm⟩ := S.isPGroup.exists_card_eq
     have hdvd : orderOf a ∣ 2 ^ m := hm ▸ orderOf_dvd_natCard a
     obtain ⟨k, -, hk⟩ := (Nat.dvd_prime_pow Nat.prime_two).mp hdvd
     exact ⟨k, hk⟩

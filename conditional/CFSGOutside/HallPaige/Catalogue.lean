@@ -21,7 +21,7 @@ cases. -/
 theorem simple_case_of_catalogue (hCFSG : ClassificationStatement.{0})
     (hcat : ∀ i, CatalogueCase i) (G : Type u) [Group G] [Finite G] (hs : IsSimpleGroup G)
     (hG : IsGood G) (hP : ProperSubgroupsAdmissible G) : HasCompleteMapping G := by
-  obtain ⟨i, ⟨e⟩⟩ := classificationStatement_of_zero.{u} hCFSG G
+  obtain ⟨i, ⟨e⟩⟩ := ClassificationStatement.of_universe hCFSG G
   exact HasCompleteMapping.of_mulEquiv e.symm
     (hcat i (IsGood.of_mulEquiv e hG) (ProperSubgroupsAdmissible.of_mulEquiv e hP))
 

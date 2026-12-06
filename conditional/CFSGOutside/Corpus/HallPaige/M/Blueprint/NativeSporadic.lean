@@ -1,4 +1,6 @@
 import Mathlib
+import CFSGOutside.Corpus.HallPaige.BRows1
+import CFSGOutside.Corpus.HallPaige.BRows2
 import TauCeti.GroupTheory.SpecificGroups.CFSG.Index
 
 /-!
@@ -195,10 +197,16 @@ def ThSeed2 : String := include_str "../../Data"/"ThG1-f2r248B0.m2"
 /-- Corpus: `CFSG.Blueprint.NativeSporadic.Th`, CFSG/Blueprint/NativeSporadic.lean:121. -/
 abbrev Th : Type := (seedMonoid 2 248 1 ThSeed1 ThSeed2)ˣ
 
-/-- Corpus: `CFSG.Blueprint.NativeSporadic.BSeed1`, CFSG/Blueprint/NativeSporadic.lean:123. -/
-def BSeed1 : String := include_str "../../Data"/"BG1-f2r4370B0.m1"
-/-- Corpus: `CFSG.Blueprint.NativeSporadic.BSeed2`, CFSG/Blueprint/NativeSporadic.lean:124. -/
-def BSeed2 : String := include_str "../../Data"/"BG1-f2r4370B0.m2"
+/-- Corpus: `CFSG.Blueprint.NativeSporadic.render`, CFSG/Blueprint/NativeSporadic.lean:125 (AxiomMath/CFSG @ b74053f). -/
+def render (d : ℕ) (rows : List ℕ) : String :=
+  " 1     2  " ++ toString d ++ "  " ++ toString d ++ "\n" ++ String.ofList (rows.flatMap fun r =>
+    (List.range d).flatMap (fun j => (if j ≠ 0 ∧ j % 80 = 0 then ['\n'] else []) ++
+      [if r.testBit j then '1' else '0']) ++ ['\n'])
+
+/-- Corpus: `CFSG.Blueprint.NativeSporadic.BSeed1`, CFSG/Blueprint/NativeSporadic.lean:130 (AxiomMath/CFSG @ b74053f). -/
+def BSeed1 : String := render 4370 CFSGOutside.Corpus.BRows.BRows1
+/-- Corpus: `CFSG.Blueprint.NativeSporadic.BSeed2`, CFSG/Blueprint/NativeSporadic.lean:131 (AxiomMath/CFSG @ b74053f). -/
+def BSeed2 : String := render 4370 CFSGOutside.Corpus.BRows.BRows2
 /-- Corpus: `CFSG.Blueprint.NativeSporadic.B`, CFSG/Blueprint/NativeSporadic.lean:125. -/
 abbrev B : Type := (seedMonoid 2 4370 1 BSeed1 BSeed2)ˣ
 

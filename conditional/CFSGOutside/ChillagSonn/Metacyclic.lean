@@ -81,7 +81,7 @@ theorem SylowMetacyclic.isMetacyclic_of_isPGroup {G : Type*} [Group G] [Finite G
 theorem SylowMetacyclic.subgroup {G : Type*} [Group G] [Finite G] (hG : SylowMetacyclic G) (H : Subgroup G) :
     SylowMetacyclic H := by
   intro p _ P
-  have := hG.isMetacyclic_of_isPGroup (P.1.map H.subtype) (P.2.map H.subtype)
+  have := hG.isMetacyclic_of_isPGroup (P.1.map H.subtype) (P.isPGroup.map H.subtype)
   exact this.of_mulEquiv (P.1.equivMapOfInjective H.subtype H.subtype_injective).symm
 
 /-- A `p`-subgroup of exponent dividing `e` of a Sylow-metacyclic group has order dividing `e²`. -/

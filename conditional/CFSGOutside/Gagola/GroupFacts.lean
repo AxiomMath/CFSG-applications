@@ -84,7 +84,7 @@ theorem exists_pQuotient_of_not_mem_commutator {c : X} (hc : ∃ k : ℕ, c ^ p 
     (hcX : c ∉ commutator X) :
     ∃ M : Subgroup X, ∃ _ : M.Normal, M ≠ ⊤ ∧ IsPGroup p (X ⧸ M) := by
   set m := ordCompl[p] (Nat.card X) with hm
-  set f : X →* Abelianization X := (powMonoidHom m).comp Abelianization.of with hf
+  set f : X →* Group.Abelianization X := (powMonoidHom m).comp Group.Abelianization.of with hf
   have hX0 : Nat.card X ≠ 0 := Nat.card_pos.ne'
   refine ⟨f.ker, inferInstance, ?_, ?_⟩
   · intro htop
@@ -93,13 +93,13 @@ theorem exists_pQuotient_of_not_mem_commutator {c : X} (hc : ∃ k : ℕ, c ^ p 
     simp only [hf, MonoidHom.coe_comp, Function.comp_apply, powMonoidHom_apply] at hc'
     -- `of c` has `p`-power order and `m` is prime to `p`
     obtain ⟨k, hk⟩ := hc
-    have h1 : Abelianization.of c ^ p ^ k = 1 := by rw [← map_pow, hk, map_one]
+    have h1 : Group.Abelianization.of c ^ p ^ k = 1 := by rw [← map_pow, hk, map_one]
     have hcop : Nat.Coprime (p ^ k) m := Nat.Coprime.pow_left k (Nat.coprime_ordCompl hp.out hX0)
-    have hone : Abelianization.of c = 1 := by
-      have := (pow_gcd_eq_one (a := Abelianization.of c)).mpr ⟨h1, hc'⟩
+    have hone : Group.Abelianization.of c = 1 := by
+      have := (pow_gcd_eq_one (a := Group.Abelianization.of c)).mpr ⟨h1, hc'⟩
       rwa [hcop.gcd_eq_one, pow_one] at this
     apply hcX
-    rw [← Abelianization.ker_of]
+    rw [← Group.Abelianization.ker_of]
     exact hone
   · -- every element of the quotient has `p`-power order
     intro y
@@ -111,7 +111,7 @@ theorem exists_pQuotient_of_not_mem_commutator {c : X} (hc : ∃ k : ℕ, c ^ p 
       Nat.ordProj_mul_ordCompl_eq_self _ _, pow_card_eq_one', map_one]
 
 theorem pow_eq_one_of_mem_sylow {P : Sylow p X} {c : X} (hc : c ∈ P) : ∃ k : ℕ, c ^ p ^ k = 1 := by
-  obtain ⟨k, hk⟩ := P.isPGroup' ⟨c, hc⟩
+  obtain ⟨k, hk⟩ := P.isPGroup ⟨c, hc⟩
   exact ⟨k, congrArg Subtype.val hk⟩
 
 theorem eq_one_of_pow_index_eq_one {P : Sylow p X} {c : X} (hc : c ∈ P)
@@ -140,13 +140,13 @@ theorem exists_pQuotient_of_central (P : Sylow p X) (hab : IsMulCommutative (P :
     rw [hn']
     have hnc : n * c ^ k = c ^ k * n := (Commute.pow_right (hcN n hn) k).eq
     rw [mul_assoc, ← hnc, ← mul_assoc, inv_mul_cancel, one_mul]
-  set ϕ : (P : Subgroup X) →* Abelianization (P : Subgroup X) := Abelianization.of
+  set ϕ : (P : Subgroup X) →* Group.Abelianization (P : Subgroup X) := Group.Abelianization.of
   have hV := MonoidHom.transfer_eq_pow ϕ c key
-  have h1 : (ϕ.transfer c) = 1 := Abelianization.commutator_subset_ker _ hcX
+  have h1 : (ϕ.transfer c) = 1 := Group.Abelianization.commutator_le_ker _ hcX
   rw [h1] at hV
   have h2 : (⟨c ^ (P : Subgroup X).index, MonoidHom.transfer_eq_pow_aux c key⟩ :
       (P : Subgroup X)) ∈ commutator (P : Subgroup X) := by
-    rw [← Abelianization.ker_of]; exact hV.symm
+    rw [← Group.Abelianization.ker_of]; exact hV.symm
   have hbot : commutator (P : Subgroup X) = ⊥ := by
     rw [commutator_def, Subgroup.commutator_eq_bot_iff_le_centralizer]
     intro x _ y _

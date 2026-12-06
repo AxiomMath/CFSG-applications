@@ -45,8 +45,8 @@ theorem realizable_product {p : ℕ} [Fact p.Prime] {S₁ : Type u} {S₂ : Type
   let T₀ : Subgroup (G₁ × G₂) := (T₁ : Subgroup G₁).prod T₂
   have hT₀ : IsPGroup p T₀ := by
     rintro ⟨⟨a, b⟩, ha, hb⟩
-    obtain ⟨i, hi⟩ := T₁.isPGroup' ⟨a, ha⟩
-    obtain ⟨j, hj⟩ := T₂.isPGroup' ⟨b, hb⟩
+    obtain ⟨i, hi⟩ := T₁.isPGroup ⟨a, ha⟩
+    obtain ⟨j, hj⟩ := T₂.isPGroup ⟨b, hb⟩
     refine ⟨i + j, Subtype.ext (Prod.ext ?_ ?_)⟩
     · have := congrArg Subtype.val hi
       simp only [SubmonoidClass.coe_pow, OneMemClass.coe_one] at this ⊢

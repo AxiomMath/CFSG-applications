@@ -93,7 +93,7 @@ theorem not_hasCompleteMapping_of_sylow_cyclic (P : Sylow 2 G) (hne : (P : Subgr
   have := Fintype.ofFinite G
   classical
   have hPeven : 2 ∣ Nat.card P := by
-    rcases P.isPGroup'.card_eq_or_dvd with h | h
+    rcases P.isPGroup.card_eq_or_dvd with h | h
     · exact absurd (Subgroup.card_eq_one.mp h) hne
     · exact h
   have hGeven : 2 ∣ Nat.card G := hPeven.trans (Subgroup.card_subgroup_dvd_card _)

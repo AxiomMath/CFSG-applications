@@ -59,7 +59,7 @@ lemma fusionHom_quotient (T : Sylow 2 G) :
       (QuotientGroup.mk' (goldschmidtOddCore G)) := by
   haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   set N := goldschmidtOddCore G
-  have hT : (T : Subgroup G) ⊓ N = ⊥ := inf_goldschmidtOddCore_eq_bot T.isPGroup'
+  have hT : (T : Subgroup G) ⊓ N = ⊥ := inf_goldschmidtOddCore_eq_bot T.isPGroup
   refine ⟨Sylow.coe_mapSurjective _ _ |>.symm, ?_, ?_⟩
   · intro x hx y hy hxy
     have h1 : x⁻¹ * y ∈ N := QuotientGroup.eq.1 hxy
@@ -71,7 +71,7 @@ lemma fusionHom_quotient (T : Sylow 2 G) :
     have hidx : ¬ 2 ∣ (T : Subgroup G).relIndex N := by
       rw [← inf_relIndex_right, hT, relIndex_bot_left]
       exact (odd_card_goldschmidtOddCore (G := G)).not_two_dvd_nat
-    obtain ⟨g', hg', hconj⟩ := exists_lift N T.isPGroup' (T.isPGroup'.to_le hP) hidx g (by
+    obtain ⟨g', hg', hconj⟩ := exists_lift N T.isPGroup (T.isPGroup.to_le hP) hidx g (by
       intro r hr
       have := hk r hr
       rw [Sylow.coe_mapSurjective] at this

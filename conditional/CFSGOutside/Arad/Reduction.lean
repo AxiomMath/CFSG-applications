@@ -79,7 +79,7 @@ theorem mem_centralizer_of_sElement [CFSGOutside.Corpus.ExistsIsSylowOfNormalize
         rw [hR, mem_bot] at this
         have : z = 1 := Subtype.ext this
         rw [this]; exact one_mem _
-      · have hRr : IsPGroup r R := hQ ▸ Q.isPGroup'.map H.subtype
+      · have hRr : IsPGroup r R := hQ ▸ Q.isPGroup.map H.subtype
         have hrπ : r ∈ π := by
           obtain ⟨z, hz⟩ := (Subgroup.ne_bot_iff_exists_ne_one).mp hR
           obtain ⟨n, hn⟩ := hRr z

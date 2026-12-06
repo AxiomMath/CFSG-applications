@@ -35,23 +35,23 @@ instance solvableRadical_characteristic : (solvableRadical G).Characteristic := 
 theorem isSolvable_pi_of_finite {ι : Type*} [Finite ι] {H : ι → Type*} [∀ i, Group (H i)]
     [∀ i, Group.IsSolvable (H i)] : Group.IsSolvable (∀ i, H i) := by
   cases nonempty_fintype ι
-  have hle : ∀ k : ℕ, derivedSeries (∀ i, H i) k ≤
-      Subgroup.pi Set.univ (fun i => derivedSeries (H i) k) := by
+  have hle : ∀ k : ℕ, Subgroup.derivedSeries (∀ i, H i) k ≤
+      Subgroup.pi Set.univ (fun i => Subgroup.derivedSeries (H i) k) := by
     intro k
     induction k with
     | zero =>
-      simp only [derivedSeries_zero]
+      simp only [Subgroup.derivedSeries_zero]
       rw [Subgroup.pi_top]
     | succ k ih =>
-      rw [derivedSeries_succ]
-      calc ⁅derivedSeries (∀ i, H i) k, derivedSeries (∀ i, H i) k⁆
-          ≤ ⁅Subgroup.pi Set.univ (fun i => derivedSeries (H i) k),
-              Subgroup.pi Set.univ (fun i => derivedSeries (H i) k)⁆ :=
+      rw [Subgroup.derivedSeries_succ]
+      calc ⁅Subgroup.derivedSeries (∀ i, H i) k, Subgroup.derivedSeries (∀ i, H i) k⁆
+          ≤ ⁅Subgroup.pi Set.univ (fun i => Subgroup.derivedSeries (H i) k),
+              Subgroup.pi Set.univ (fun i => Subgroup.derivedSeries (H i) k)⁆ :=
             Subgroup.commutator_mono ih ih
-        _ ≤ Subgroup.pi Set.univ (fun i => ⁅derivedSeries (H i) k, derivedSeries (H i) k⁆) :=
+        _ ≤ Subgroup.pi Set.univ (fun i => ⁅Subgroup.derivedSeries (H i) k, Subgroup.derivedSeries (H i) k⁆) :=
             Subgroup.commutator_pi_pi_le _ _
-        _ = Subgroup.pi Set.univ (fun i => derivedSeries (H i) (k + 1)) := by
-            simp_rw [derivedSeries_succ]
+        _ = Subgroup.pi Set.univ (fun i => Subgroup.derivedSeries (H i) (k + 1)) := by
+            simp_rw [Subgroup.derivedSeries_succ]
   choose n hn using fun i => (inferInstance : Group.IsSolvable (H i)).solvable
   refine ⟨⟨Finset.univ.sup n, ?_⟩⟩
   rw [eq_bot_iff]
@@ -59,7 +59,7 @@ theorem isSolvable_pi_of_finite {ι : Type*} [Finite ι] {H : ι → Type*} [∀
   rw [le_bot_iff, Subgroup.pi_eq_bot_iff]
   intro i
   rw [eq_bot_iff, ← hn i]
-  exact derivedSeries_antitone (H i) (Finset.le_sup (f := n) (Finset.mem_univ i))
+  exact Subgroup.derivedSeries_antitone (H i) (Finset.le_sup (f := n) (Finset.mem_univ i))
 
 /-- `F(G) = 1` forces `R(G) = 1`: the last nontrivial derived subgroup of `R(G)` is abelian and normal. -/
 theorem solvableRadical_eq_bot_of_fittingSubgroup_eq_bot (hF : fittingSubgroup G = ⊥) :
@@ -67,12 +67,12 @@ theorem solvableRadical_eq_bot_of_fittingSubgroup_eq_bot (hF : fittingSubgroup G
   classical
   set R := solvableRadical G
   haveI hRs := isSolvable_solvableRadical (G := G)
-  have hex : ∃ k, derivedSeries R k = ⊥ := (isSolvable_def R).1 hRs
+  have hex : ∃ k, Subgroup.derivedSeries R k = ⊥ := (isSolvable_def R).1 hRs
   by_contra hne
   have hm0 : Nat.find hex ≠ 0 := by
     intro h0
     have h := Nat.find_spec hex
-    rw [h0, derivedSeries_zero] at h
+    rw [h0, Subgroup.derivedSeries_zero] at h
     apply hne
     rw [eq_bot_iff]
     intro x hx
@@ -80,11 +80,11 @@ theorem solvableRadical_eq_bot_of_fittingSubgroup_eq_bot (hF : fittingSubgroup G
     rw [h, mem_bot] at this
     exact mem_bot.2 (congrArg Subtype.val this)
   obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero hm0
-  set A := derivedSeries R k
+  set A := Subgroup.derivedSeries R k
   have hA : A ≠ ⊥ := Nat.find_min hex (by omega)
   have hA' : ⁅A, A⁆ = ⊥ := by
     have h := Nat.find_spec hex
-    rwa [hk, Nat.succ_eq_add_one, derivedSeries_succ] at h
+    rwa [hk, Nat.succ_eq_add_one, Subgroup.derivedSeries_succ] at h
   set B := A.map R.subtype
   have hBn : B.Normal := ConjAct.normal_of_characteristic_of_normal
   have hcomm : ∀ a b : B, a * b = b * a := by

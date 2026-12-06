@@ -96,7 +96,7 @@ theorem tame_of_retract [GoldschmidtTheoremA] (hP : Good TP) (hodd : goldschmidt
   have hd := Decomp.comap_retract ι π hπι hιS hπT h hZ
   have hyp : Hyp (ofGroup A (SA : Subgroup A)) (ofGroup A (Z.comap ι)) (ofGroup A (C.comap ι))
       hd.prodData SA (SA : Subgroup A).subtype :=
-    ⟨SA.isPGroup', hd.isProdVia hA, realizedBy_subtype' _, subtype_injective _, range_subtype _,
+    ⟨SA.isPGroup, hd.isProdVia hA, realizedBy_subtype' _, subtype_injective _, range_subtype _,
       hodd, hA.two, hA.hnorm⟩
   have ht := hyp.tamelyRealizes₁ hs
   have hR := realizedBy_retract ι π hπι hconj (Z.comap ι)

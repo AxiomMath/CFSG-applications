@@ -69,8 +69,29 @@ lemma decomp (f : ℝ → ℝ) : ∑ i, f (e i) = mult 3 * f 3 + mult (-3) * f (
       (if e i = Real.sqrt 2 then 1 else 0) * f (Real.sqrt 2) +
       (if e i = -Real.sqrt 2 then 1 else 0) * f (-Real.sqrt 2) := by
     intro i
+    have n0 : (-3:ℝ) < -Real.sqrt 6 := by linarith
+    have n1 : (-3:ℝ) < -Real.sqrt 2 := by linarith
+    have n2 : (-3:ℝ) < (0:ℝ) := by linarith
+    have n3 : (-3:ℝ) < Real.sqrt 2 := by linarith
+    have n4 : (-3:ℝ) < Real.sqrt 6 := by linarith
+    have n5 : (-3:ℝ) < (3:ℝ) := by linarith
+    have n6 : -Real.sqrt 6 < -Real.sqrt 2 := by linarith
+    have n7 : -Real.sqrt 6 < (0:ℝ) := by linarith
+    have n8 : -Real.sqrt 6 < Real.sqrt 2 := by linarith
+    have n9 : -Real.sqrt 6 < Real.sqrt 6 := by linarith
+    have n10 : -Real.sqrt 6 < (3:ℝ) := by linarith
+    have n11 : -Real.sqrt 2 < (0:ℝ) := by linarith
+    have n12 : -Real.sqrt 2 < Real.sqrt 2 := by linarith
+    have n13 : -Real.sqrt 2 < Real.sqrt 6 := by linarith
+    have n14 : -Real.sqrt 2 < (3:ℝ) := by linarith
+    have n15 : (0:ℝ) < Real.sqrt 2 := by linarith
+    have n16 : (0:ℝ) < Real.sqrt 6 := by linarith
+    have n17 : (0:ℝ) < (3:ℝ) := by linarith
+    have n18 : Real.sqrt 2 < Real.sqrt 6 := by linarith
+    have n19 : Real.sqrt 2 < (3:ℝ) := by linarith
+    have n20 : Real.sqrt 6 < (3:ℝ) := by linarith
     rcases eig_cases i with h | h | h | h | h | h | h <;> rw [h] <;>
-      split_ifs <;> first | contradiction | (exfalso; linarith) | ring
+      simp only [n0.ne, n0.ne', n1.ne, n1.ne', n2.ne, n2.ne', n3.ne, n3.ne', n4.ne, n4.ne', n5.ne, n5.ne', n6.ne, n6.ne', n7.ne, n7.ne', n8.ne, n8.ne', n9.ne, n9.ne', n10.ne, n10.ne', n11.ne, n11.ne', n12.ne, n12.ne', n13.ne, n13.ne', n14.ne, n14.ne', n15.ne, n15.ne', n16.ne, n16.ne', n17.ne, n17.ne', n18.ne, n18.ne', n19.ne, n19.ne', n20.ne, n20.ne', ite_true, ite_false, one_mul, zero_mul, add_zero, zero_add]
   simp only [pt, Finset.sum_add_distrib, ← Finset.sum_mul, mult]
 
 lemma mult_eqs : mult 3 = 1 ∧ mult (-3) = 1 ∧ mult 0 = 28 ∧ mult (Real.sqrt 6) = 21 ∧

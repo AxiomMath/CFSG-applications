@@ -18,7 +18,7 @@ theorem isSylowOf_eq_of_le {p : ℕ} {P K : Subgroup X}
   obtain ⟨Q0, rfl⟩ := h
   have h1 : IsPGroup p (Q.subgroupOf K) := hQ.comap_subtype
   have h2 : (Q0 : Subgroup K) ≤ Q.subgroupOf K := map_le_iff_le_comap.mp hPQ
-  have h3 : Q.subgroupOf K = Q0 := Q0.is_maximal' h1 h2
+  have h3 : Q.subgroupOf K = Q0 := Q0.maximal_isPGroup.eq_of_ge h1 h2
   calc Q = (Q.subgroupOf K).map K.subtype := (map_subgroupOf_eq_of_le hQK).symm
     _ = _ := by rw [h3]
 

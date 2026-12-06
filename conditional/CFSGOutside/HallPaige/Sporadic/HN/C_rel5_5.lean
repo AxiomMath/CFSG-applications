@@ -9,40 +9,40 @@ open CFSGOutside.HallPaige.PermKit CFSGOutside.HallPaige.PermKitF
 
 set_option maxHeartbeats 0
 
-theorem b_rel5_60 : allBlock (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 5 []).map code)) cert.n 16384 60 = true := by
+theorem b_rel5_60 : allBlock (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 5 []).map PermKit.code)) cert.n 16384 60 = true := by
   decide +kernel
 
-theorem b_rel5_61 : allBlock (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 5 []).map code)) cert.n 16384 61 = true := by
+theorem b_rel5_61 : allBlock (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 5 []).map PermKit.code)) cert.n 16384 61 = true := by
   decide +kernel
 
-theorem b_rel5_62 : allBlock (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 5 []).map code)) cert.n 16384 62 = true := by
+theorem b_rel5_62 : allBlock (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 5 []).map PermKit.code)) cert.n 16384 62 = true := by
   decide +kernel
 
-theorem b_rel5_63 : allBlock (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 5 []).map code)) cert.n 16384 63 = true := by
+theorem b_rel5_63 : allBlock (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 5 []).map PermKit.code)) cert.n 16384 63 = true := by
   decide +kernel
 
-theorem b_rel5_64 : allBlock (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 5 []).map code)) cert.n 16384 64 = true := by
+theorem b_rel5_64 : allBlock (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 5 []).map PermKit.code)) cert.n 16384 64 = true := by
   decide +kernel
 
-theorem b_rel5_65 : allBlock (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 5 []).map code)) cert.n 16384 65 = true := by
+theorem b_rel5_65 : allBlock (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 5 []).map PermKit.code)) cert.n 16384 65 = true := by
   decide +kernel
 
-theorem b_rel5_66 : allBlock (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 5 []).map code)) cert.n 16384 66 = true := by
+theorem b_rel5_66 : allBlock (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 5 []).map PermKit.code)) cert.n 16384 66 = true := by
   decide +kernel
 
-theorem b_rel5_67 : allBlock (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 5 []).map code)) cert.n 16384 67 = true := by
+theorem b_rel5_67 : allBlock (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 5 []).map PermKit.code)) cert.n 16384 67 = true := by
   decide +kernel
 
-theorem b_rel5_68 : allBlock (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 5 []).map code)) cert.n 16384 68 = true := by
+theorem b_rel5_68 : allBlock (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 5 []).map PermKit.code)) cert.n 16384 68 = true := by
   decide +kernel
 
-theorem b_rel5_69 : allBlock (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 5 []).map code)) cert.n 16384 69 = true := by
+theorem b_rel5_69 : allBlock (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 5 []).map PermKit.code)) cert.n 16384 69 = true := by
   decide +kernel
 
-theorem b_rel5_70 : allBlock (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 5 []).map code)) cert.n 16384 70 = true := by
+theorem b_rel5_70 : allBlock (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 5 []).map PermKit.code)) cert.n 16384 70 = true := by
   decide +kernel
 
-theorem b_rel5_71 : allBlock (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 5 []).map code)) cert.n 16384 71 = true := by
+theorem b_rel5_71 : allBlock (cert.relPt ((TauCeti.SporadicName.HN.presentation.relators.getD 5 []).map PermKit.code)) cert.n 16384 71 = true := by
   decide +kernel
 
 end CFSGOutside.HallPaige.Sporadic.HNData

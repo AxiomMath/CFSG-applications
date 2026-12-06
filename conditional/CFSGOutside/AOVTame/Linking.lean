@@ -206,14 +206,14 @@ instance [Finite G] (P Q : Obj p S) : Finite (P ⟶ Q) := inferInstanceAs (Finit
 abbrev LAut := Aut (Cat.of (Obj p S))
 
 /-- The underlying functor of an automorphism. -/
-abbrev LAut.fn (α : LAut p S) : Obj p S ⥤ Obj p S := α.hom.toFunctor
+abbrev LAut.fn (α : LAut p S) : Obj p S ⥤ Obj p S := α.asIso.hom.toFunctor
 
 lemma LAut.fn_mul (α β : LAut p S) : (α * β).fn = β.fn ⋙ α.fn := rfl
 
 lemma LAut.fn_one : (1 : LAut p S).fn = 𝟭 _ := rfl
 
 lemma LAut.ext_fn {α β : LAut p S} (h : α.fn = β.fn) : α = β := by
-  apply Iso.ext; exact Cat.ext h
+  apply Aut.ext; apply Iso.ext; exact Cat.ext h
 
 instance [Finite G] : Finite (LAut p S) := by
   let M := Σ PQ : Obj p S × Obj p S, PQ.1 ⟶ PQ.2

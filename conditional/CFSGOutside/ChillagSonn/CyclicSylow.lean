@@ -102,7 +102,7 @@ theorem exists_normalTwoComplement_of_isCyclic {G : Type} [Group G] [Finite G] (
     (Nat.minFac_eq_two_iff _).mpr (even_iff_two_dvd.mp (Nat.not_odd_iff_even.mp hodd))
   have hPc := IsCyclic.normalizer_le_centralizer hp hP
   have hc : (MonoidHom.transferSylow P hPc).ker.IsComplement' P := MonoidHom.ker_transferSylow_isComplement' P hPc
-  obtain ⟨k, hk⟩ := P.2.exists_card_eq
+  obtain ⟨k, hk⟩ := P.isPGroup.exists_card_eq
   refine ⟨_, MonoidHom.normal_ker _, ?_, k, hc.symm.index_eq_card.trans hk⟩
   exact ((Nat.Prime.coprime_iff_not_dvd Nat.prime_two).mpr
     (MonoidHom.not_dvd_card_ker_transferSylow P hPc)).symm

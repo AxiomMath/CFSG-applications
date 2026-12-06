@@ -78,7 +78,7 @@ theorem modelBad_J1 [CFSGOutside.Corpus.J2Inverted] : ModelBad CFSGOutside.Corpu
   obtain ⟨P⟩ : Nonempty (Sylow p CFSGOutside.Corpus.Open.walterJ1) := inferInstance
   obtain ⟨x, hx, hinv⟩ := CFSGOutside.Corpus.J2Inverted.J2_inverted hp2 P
   refine ⟨p, 2, hp, hpπ, Nat.prime_two, h2, bad_of_inverts hp2 (P.ne_bot_of_dvd_card hpd)
-    P.isPGroup' (hx ▸ pow_orderOf_eq_one x) hinv⟩
+    P.isPGroup (hx ▸ pow_orderOf_eq_one x) hinv⟩
 
 end J1
 
@@ -183,7 +183,7 @@ theorem bad_three_ree [WardTwoThree] (h : ReeTypeHyp G) (hq : 1 < h.q) (hqe : 2 
     intro h0
     rw [h0, card_bot] at hZ
     omega
-  refine ⟨P, fun h0 => hZne (eq_bot_iff.mpr (h0 ▸ (hZP₁.trans hP₁))), P.isPGroup', t, ?_, ?_, 1, ?_⟩
+  refine ⟨P, fun h0 => hZne (eq_bot_iff.mpr (h0 ▸ (hZP₁.trans hP₁))), P.isPGroup, t, ?_, ?_, 1, ?_⟩
   · rw [hN]; exact mem_sup_right htW
   · intro htc
     obtain ⟨z0, hz0⟩ := (Subgroup.ne_bot_iff_exists_ne_one).mp hZne
@@ -233,7 +233,7 @@ theorem bad_hall_ree {p : ℕ} [Fact p.Prime] {M W : Subgroup G} (hMc : IsMulCom
   have hHne : H ≠ ⊥ := by
     rw [Ne, map_eq_bot_iff_of_injective _ M.subtype_injective]
     exact Q.ne_bot_of_dvd_card hpM
-  refine ⟨H, hHne, Q.isPGroup'.map M.subtype, w, hwH, fun hwc => ?_, 1, ?_⟩
+  refine ⟨H, hHne, Q.isPGroup.map M.subtype, w, hwH, fun hwc => ?_, 1, ?_⟩
   · obtain ⟨z, hz⟩ := (Subgroup.ne_bot_iff_exists_ne_one).mp hHne
     have hzM : (z : G) ∈ M := hHM z.2
     have : (z : G) ∈ M ⊓ centralizer ({w} : Set G) := by

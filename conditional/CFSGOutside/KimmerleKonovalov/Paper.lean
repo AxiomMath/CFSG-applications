@@ -465,7 +465,7 @@ theorem berman_higman (u : MonoidAlgebra ℤ G) (hu : 0 < orderOf u) (haug : aug
   let ι : MonoidAlgebra ℤ G →+* MonoidAlgebra ℂ G :=
     MonoidAlgebra.mapRingHom G (Int.castRingHom ℂ)
   have hι : ∀ x g, (ι x).coeff g = (x.coeff g : ℂ) := fun x g =>
-    MonoidAlgebra.mapRangeRingHom_apply _ _ _
+    MonoidAlgebra.coeff_mapRingHom _ _ _
   let T : Module.End ℂ (MonoidAlgebra ℂ G) := Algebra.lmul ℂ (MonoidAlgebra ℂ G) (ι u)
   have hT : ∀ x, T x = ι u * x := fun x => rfl
   have hTn : T ^ orderOf u = 1 := by
@@ -1104,17 +1104,17 @@ theorem complete_of_comm {H : Type*} [Group H] (hc : ∀ a b : H, a * b = b * a)
 
 theorem exists_abelian_normal {G : Type*} [Group G] [Nontrivial G] [Group.IsSolvable G] :
     ∃ A : Subgroup G, A.Normal ∧ A ≠ ⊥ ∧ ∀ a b : A, a * b = b * a := by
-  have hex : ∃ n, derivedSeries G n = ⊥ := (isSolvable_def G).1 inferInstance
-  have hk : derivedSeries G (Nat.find hex) = ⊥ := Nat.find_spec hex
+  have hex : ∃ n, Subgroup.derivedSeries G n = ⊥ := (isSolvable_def G).1 inferInstance
+  have hk : Subgroup.derivedSeries G (Nat.find hex) = ⊥ := Nat.find_spec hex
   have hk0 : Nat.find hex ≠ 0 := by
     intro h0
-    rw [h0, derivedSeries_zero] at hk
+    rw [h0, Subgroup.derivedSeries_zero] at hk
     exact top_ne_bot hk
-  refine ⟨derivedSeries G (Nat.find hex - 1), derivedSeries_normal G _,
+  refine ⟨Subgroup.derivedSeries G (Nat.find hex - 1), Subgroup.derivedSeries_normal G _,
     Nat.find_min hex (by omega), ?_⟩
   intro a b
   have hmem := Subgroup.commutator_mem_commutator a.2 b.2
-  rw [← derivedSeries_succ, Nat.sub_add_cancel (Nat.pos_of_ne_zero hk0), hk] at hmem
+  rw [← Subgroup.derivedSeries_succ, Nat.sub_add_cancel (Nat.pos_of_ne_zero hk0), hk] at hmem
   exact Subtype.ext ((commutatorElement_eq_one_iff_mul_comm).1 ((Subgroup.mem_bot).1 hmem))
 
 theorem pq_of_solvable_aux (n : ℕ) : ∀ (G : Type u) [Group G] [Finite G] [Group.IsSolvable G],

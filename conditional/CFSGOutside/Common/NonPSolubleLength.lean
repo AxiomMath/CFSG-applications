@@ -264,7 +264,7 @@ lemma Dp_top_eq_bot_of_isNilpotent (Z : Type*) [Group Z] [Finite Z] [Group.IsNil
       ((Pi.evalMonoidHom (fun r : (Nat.card Z).primeFactors =>
         ∀ R : Sylow r Z, ((R : Subgroup Z) : Type _)) q).comp e.symm.toMonoidHom)
   change φ x = 1
-  have hQq : IsPGroup q (Q : Subgroup Z) := Q.isPGroup'
+  have hQq : IsPGroup q (Q : Subgroup Z) := Q.isPGroup
   by_cases hqp : (q : ℕ) = p
   · have : pPrimeGen p (⊤ : Subgroup Z) ≤ φ.ker := by
       rw [pPrimeGen, closure_le]
@@ -302,8 +302,8 @@ lemma Dp_le_commutator (M : Subgroup G) : Dp p M ≤ ⁅M, M⁆ := by
     exact comap_map_eq_self_of_injective M.subtype_injective _
   haveI : (⁅M, M⁆.subgroupOf M).Normal := by rw [heq]; infer_instance
   apply Dp_le_of_isNilpotent
-  haveI : Group.IsNilpotent (Abelianization M) := inferInstance
-  exact nilpotent_of_mulEquiv (QuotientGroup.quotientMulEquivOfEq heq).symm
+  haveI : Group.IsNilpotent (Group.Abelianization M) := inferInstance
+  exact Group.nilpotent_of_mulEquiv (QuotientGroup.quotientMulEquivOfEq heq).symm
 
 /-- The iterates of `Dp` lie below the derived series. -/
 lemma Dp_iterate_le_dA (k : ℕ) (M : Subgroup G) : (Dp p)^[k] M ≤ dA k M := by

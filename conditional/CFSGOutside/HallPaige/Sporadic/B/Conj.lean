@@ -26,7 +26,7 @@ theorem card_centralizer_conj (g x : G) :
     Nat.card (Subgroup.centralizer ({g * x * g⁻¹} : Set G)) =
       Nat.card (Subgroup.centralizer ({x} : Set G)) := by
   refine (Nat.card_congr ((MulAut.conj g).toEquiv.subtypeEquiv fun c => ?_)).symm
-  simp only [Subgroup.mem_centralizer_singleton_iff, MulEquiv.toEquiv_eq_coe, MulEquiv.coe_toEquiv,
+  simp only [Subgroup.mem_centralizer_singleton_iff, commute_iff_eq, MulEquiv.toEquiv_eq_coe, MulEquiv.coe_toEquiv,
     MulAut.conj_apply]
   rw [show g * x * g⁻¹ * (g * c * g⁻¹) = g * (x * c) * g⁻¹ by group,
     show g * c * g⁻¹ * (g * x * g⁻¹) = g * (c * x) * g⁻¹ by group]

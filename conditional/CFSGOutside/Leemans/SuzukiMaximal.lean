@@ -330,8 +330,8 @@ theorem exists_commuting_involution (h : SuzukiTorusData X q) (hq : 3 ≤ q) {w 
   haveI hSnt : Nontrivial S := by
     rw [← Finite.one_lt_card_iff_nontrivial, h.card_sylow S]
     nlinarith
-  have hZp : IsPGroup 2 (center S) := S.isPGroup'.to_subgroup _
-  have hZnt := S.isPGroup'.center_nontrivial
+  have hZp : IsPGroup 2 (center S) := S.isPGroup.to_subgroup _
+  have hZnt := S.isPGroup.center_nontrivial
   obtain ⟨c, hc⟩ := exists_prime_orderOf_dvd_card' (G := center S) 2 (by
     rcases hZp.card_eq_or_dvd with h1 | h1
     · exact absurd h1 (Finite.one_lt_card_iff_nontrivial.mpr hZnt).ne'

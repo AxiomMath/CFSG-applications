@@ -204,15 +204,15 @@ variable {α : LAut p ((prodSylow SA SB : Sylow p (A × B)) : Subgroup (A × B))
 
 variable (SB) in
 /-- `α_A ∈ Aut(L(A))`. -/
-noncomputable def lautA : LAut p (SA : Subgroup A) where
-  hom := (fnA SB (α := α)).toCatHom
-  inv := (fnA SB (α := α⁻¹)).toCatHom
-  hom_inv_id := Cat.ext (by
-    change fnA SB (α := α) ⋙ fnA SB (α := α⁻¹) = 𝟭 _
-    rw [← fnA_mul (α := α⁻¹) hα hf, fnA_congr (inv_mul_cancel α), fnA_one])
-  inv_hom_id := Cat.ext (by
-    change fnA SB (α := α⁻¹) ⋙ fnA SB (α := α) = 𝟭 _
-    rw [← fnA_mul (α := α) (inv_mem hα) (presFactors_inv hα hf), fnA_congr (mul_inv_cancel α), fnA_one])
+noncomputable def lautA : LAut p (SA : Subgroup A) := .of
+  { hom := (fnA SB (α := α)).toCatHom
+    inv := (fnA SB (α := α⁻¹)).toCatHom
+    hom_inv_id := Cat.ext (by
+      change fnA SB (α := α) ⋙ fnA SB (α := α⁻¹) = 𝟭 _
+      rw [← fnA_mul (α := α⁻¹) hα hf, fnA_congr (inv_mul_cancel α), fnA_one])
+    inv_hom_id := Cat.ext (by
+      change fnA SB (α := α⁻¹) ⋙ fnA SB (α := α) = 𝟭 _
+      rw [← fnA_mul (α := α) (inv_mem hα) (presFactors_inv hα hf), fnA_congr (mul_inv_cancel α), fnA_one]) }
 
 lemma lautA_fn : (lautA SB hα hf).fn = fnA SB (α := α) := rfl
 

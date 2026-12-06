@@ -39,6 +39,7 @@ lemma outTyp_kappaElt (β : MulAut H) (hβ : (SH : Subgroup H).map β.toMonoidHo
   rw [kappaElt, TypIso.outTyp_mk, kappaElt]
   congr 1
   apply Subtype.ext
+  apply End.ext
   apply Cat.ext
   change hf.bwd ⋙ mapFunctor p β hβ ⋙ hf.fwd = mapFunctor p β' hβ'
   rw [hf.mapFunctor_fwd β hβ β' hβ' hc, ← Functor.assoc, hf.bwd_fwd]

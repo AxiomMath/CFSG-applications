@@ -216,7 +216,7 @@ theorem loeffler_simple_section [DicksonPsl2SubgroupClassification.{0}] [Burnsid
     exact not_nonab_of_solvable π hπ
       (isSolvable_of_card_dvd Y (by rw [Nat.card_congr e.toEquiv, hc]; norm_num)) hnonab
   · left
-    haveI : IsSimpleGroup (alternatingGroup (Fin 5)) := alternatingGroup.isSimpleGroup_five
+    haveI : IsSimpleGroup (alternatingGroup (Fin 5)) := alternatingGroup.isSimpleGroup (by simp)
     obtain ⟨e'⟩ := simple_quot (π.comp e.symm.toMonoidHom) (hπ.comp e.symm.surjective) hnonab
     exact ⟨e'.symm⟩
   · exfalso

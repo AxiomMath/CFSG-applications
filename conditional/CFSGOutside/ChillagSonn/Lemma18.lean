@@ -356,7 +356,7 @@ theorem lemma_1_8_aux (n : ℕ) : ∀ (G : Type) [Group G] [Finite G], Nat.card 
     obtain ⟨P⟩ : Nonempty (Sylow 2 S) := inferInstance
     set T : Subgroup G := (P : Subgroup S).map S.subtype
     have hTn : T.Normal := hSylNormal 2 P
-    have hT2 : IsPGroup 2 T := (P.isPGroup').map S.subtype
+    have hT2 : IsPGroup 2 T := (P.isPGroup).map S.subtype
     have hT1 : T ≠ ⊥ := by
       intro h
       have hP1 : Nat.card (P : Subgroup S) = 1 := by
@@ -413,11 +413,11 @@ theorem lemma_1_8_aux (n : ℕ) : ∀ (G : Type) [Group G] [Finite G], Nat.card 
       have hc : commutator S = ⊤ := by
         apply Subgroup.map_injective S.subtype_injective
         rw [commutator_def, Subgroup.map_commutator, ← MonoidHom.range_eq_map, Subgroup.range_subtype, h]
-      have hD : ∀ k, derivedSeries S k = ⊤ := by
+      have hD : ∀ k, Subgroup.derivedSeries S k = ⊤ := by
         intro k
         induction k with
         | zero => rfl
-        | succ k ih => rw [derivedSeries_succ, ih, ← commutator_def, hc]
+        | succ k ih => rw [Subgroup.derivedSeries_succ, ih, ← commutator_def, hc]
       obtain ⟨k, hk⟩ := (isSolvable_def S).mp hSs
       rw [hD k] at hk
       apply hR1

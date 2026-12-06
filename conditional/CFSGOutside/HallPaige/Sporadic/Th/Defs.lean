@@ -34,7 +34,7 @@ noncomputable def cubeMats (i : ℕ) (y : List ℕ) : List ℕ :=
 
 /-- Chain coordinates of the witnesses. -/
 def wY : ℕ → List ℕ
-  | 0 => [6, 25, 9, 20, 14, 7]
+  | 0 => [8, 12, 5, 23, 10, 0]
   | 1 => [3, 18, 19, 6, 10, 19]
   | 2 => [27, 26, 2, 4, 3, 2]
   | 3 => [20, 13, 27, 17, 9, 11]
@@ -47,7 +47,7 @@ def wY : ℕ → List ℕ
 
 /-- Coefficient codes of the witnesses. -/
 def wC : ℕ → ℕ
-  | 0 => 28916143
+  | 0 => 16514961
   | 1 => 32021673
   | 2 => 22362653
   | 3 => 33173802

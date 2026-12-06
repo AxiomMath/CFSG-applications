@@ -592,10 +592,31 @@ def coroot (A : Matrix I I ℤ) (i : I) : (I → ℤ) →ₗ[ℤ] ℤ :=
 def reflection (A : Matrix I I ℤ) (i : I) : Module.End ℤ (I → ℤ) :=
   LinearMap.id - (coroot A i).smulRight (Pi.single i 1)
 
+/-- Corpus: `CFSG.LieType.RootSystem.coxeterMatrixOfCartanMatrix`, CFSG/LieType/RootSystem/Basic.lean:152
+(AxiomMath/CFSG @ b74053f), the corpus copy of `TauCeti.coxeterMatrixOfCartanMatrix` of TauCeti 6e0c6ac, which
+TauCeti d91980b removed. -/
+def coxeterMatrixOfCartanMatrix {B : Type*} (A : Matrix B B ℤ) (hdiag : ∀ i, A i i = 2)
+    (hmem : ∀ i j, i ≠ j → A i j * A j i ∈ ({0, 1, 2, 3} : Set ℤ)) : CoxeterMatrix B where
+  M := .of fun i j ↦ TauCeti.coxeterOrder (A i j * A j i)
+  isSymm := by
+    ext i j
+    simp [Matrix.transpose_apply, mul_comm]
+  diagonal i := by simp [hdiag i]
+  off_diagonal i j hij := by
+    have := TauCeti.two_le_coxeterOrder (hmem i j hij)
+    simp only [Matrix.of_apply]
+    omega
+
+/-- Corpus: `CFSG.LieType.RootSystem.coxeterMatrixOfCartanMatrix_apply`, CFSG/LieType/RootSystem/Basic.lean:169
+(AxiomMath/CFSG @ b74053f). -/
+theorem coxeterMatrixOfCartanMatrix_apply {B : Type*} (A : Matrix B B ℤ) (hdiag : ∀ i, A i i = 2)
+    (hmem : ∀ i j, i ≠ j → A i j * A j i ∈ ({0, 1, 2, 3} : Set ℤ)) (i j : B) :
+    (coxeterMatrixOfCartanMatrix A hdiag hmem).M i j = TauCeti.coxeterOrder (A i j * A j i) := rfl
+
 variable {A : Matrix I I ℤ} (hA : TauCeti.IsFiniteType A)
 
 abbrev coxeterMatrix : CoxeterMatrix I :=
-  TauCeti.coxeterMatrixOfCartanMatrix A hA.apply_self fun _ _ h => hA.apply_mul_apply_mem_of_ne h
+  coxeterMatrixOfCartanMatrix A hA.apply_self fun _ _ h => hA.apply_mul_apply_mem_of_ne h
 
 /-- Liftability of the Weyl group action. -/
 class Liftable : Prop where

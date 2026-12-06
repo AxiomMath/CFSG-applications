@@ -59,7 +59,7 @@ theorem linWeyl_card_false (h2 : (2 : ZMod p) ≠ 0) (hQ : (polarBilin Q).Nondeg
   have hAle : A ≤ Subgroup.closure (Set.range fun i => reflect Q (a i)) := by
     intro g hg
     have hw : f.symm ⟨g, hg⟩ ∈ Subgroup.closure (Set.range M.simple) := by
-      rw [← CoxeterMatrix.toCoxeterSystem_simple, CoxeterSystem.subgroup_closure_range_simple]
+      rw [← CoxeterMatrix.toCoxeterSystem_simple, CoxeterSystem.subgroupClosure_range_simple]
       trivial
     have hmap := Subgroup.mem_map_of_mem (A.subtype.comp f.toMonoidHom) hw
     rw [MonoidHom.map_closure] at hmap

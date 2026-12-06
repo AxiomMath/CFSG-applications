@@ -390,7 +390,7 @@ theorem coxeterMatrix_apply_perm (hπ : ∀ i j, τ.cartan (π i) (π j) = τ.ca
     (i j : Fin τ.rank) :
     (coxeterMatrix (isFiniteType_cartan τ)).M (π i) (π j) =
       (coxeterMatrix (isFiniteType_cartan τ)).M i j := by
-  simp only [coxeterMatrix, TauCeti.coxeterMatrixOfCartanMatrix_apply, hπ]
+  simp only [coxeterMatrix, coxeterMatrixOfCartanMatrix_apply, hπ]
 
 /-- Corpus: CFSG/LieType/Chevalley/TwistMap.lean:401 (same proof). -/
 theorem isLiftable_simple_comp_perm (hπ : ∀ i j, τ.cartan (π i) (π j) = τ.cartan i j) :

@@ -331,7 +331,7 @@ theorem four_cases (hP : CyclicIndexTwo G) (hO : OddCoreFree G) {N : Subgroup G}
       rw [this, hN4]; norm_num
     have hNTV : NT ≤ V := hNT2.le_sylow_of_normal V
     let V' : Subgroup G := (V : Subgroup T).map T.subtype
-    have hV'2 : IsPGroup 2 V' := V.isPGroup'.map _
+    have hV'2 : IsPGroup 2 V' := V.isPGroup.map _
     have hNV' : N ≤ V' := fun n hn => ⟨⟨n, hNT hn⟩, hNTV (show (⟨n, hNT hn⟩ : T) ∈ NT from hn), rfl⟩
     have hcen' : ∀ n ∈ N, ∀ v ∈ V', n * v = v * n := by
       rintro n hn _ ⟨t, -, rfl⟩

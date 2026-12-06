@@ -90,7 +90,7 @@ theorem exists_sylow_map_eq_inf {p : ℕ} [Fact p.Prime] (P : Sylow p G) (N : Su
     rw [hr]
     exact fun h => P.not_dvd_index (h.trans (relIndex_dvd_index_of_le le_sup_left))
   exact ⟨IsPGroup.toSylow (P := (P : Subgroup G).subgroupOf N)
-    (P.2.comap_of_injective N.subtype N.subtype_injective) hnd, subgroupOf_map_subtype _ _⟩
+    (P.isPGroup.comap_of_injective N.subtype N.subtype_injective) hnd, subgroupOf_map_subtype _ _⟩
 
 /-- Lemma (1.2)(a) inside `N ⊔ B`: if `B` normalizes `N`, `N ∩ B = 1`, `N ⊔ B` is a metacyclic `p`-group and `B` is
 not cyclic, then `N = 1`. -/
@@ -161,13 +161,13 @@ theorem inf_le_of_sylow [FrattiniElementaryQuotient.{0}] (hG : SylowMetacyclic G
       have h2 : 1 < Nat.card (Z ⊓ B : Subgroup G) := (one_lt_card_iff_ne_bot _).2 hne
       have heq : Z ⊓ B = D := eq_of_le_of_card_ge hle (by omega)
       exact hDZ (heq ▸ inf_le_left.trans inf_le_right)
-    have hZp : IsPGroup 2 (Z ⊔ B : Subgroup G) := G₂.2.to_le (sup_le (inf_le_left.trans inf_le_left) hBG)
+    have hZp : IsPGroup 2 (Z ⊔ B : Subgroup G) := G₂.isPGroup.to_le (sup_le (inf_le_left.trans inf_le_left) hBG)
     have hZbot := eq_bot_of_not_isCyclic hZp (hG.isMetacyclic_of_isPGroup _ hZp) (hBG.trans hPZ) hZB hcB
     have : Nontrivial S₂ := by
       rw [nontrivial_iff_ne_bot]
       intro h
       exact hDZ ((le_bot_iff.1 (h ▸ hDS₂)) ▸ bot_le)
-    have := (G₂.2.to_le (inf_le_left : S₂ ≤ P)).center_nontrivial
+    have := (G₂.isPGroup.to_le (inf_le_left : S₂ ≤ P)).center_nontrivial
     obtain ⟨x, hx⟩ := exists_ne (1 : center S₂)
     have hxZ : ((x : S₂) : G) ∈ Z := mem_inf.2 ⟨(x : S₂).2, mem_centralizer_iff.2 fun s hs =>
       congrArg Subtype.val (mem_center_iff.1 x.2 ⟨s, hs⟩)⟩
@@ -188,7 +188,7 @@ theorem inf_le_of_sylow [FrattiniElementaryQuotient.{0}] (hG : SylowMetacyclic G
       ← map_map, subgroupOf_map_subtype, inf_of_le_left hBG]
   have : ((S.subgroupOf P).map μ).Normal := Normal.map inferInstance μ (QuotientGroup.mk'_surjective _)
   have hP₁ : (S.subgroupOf P).map μ = ⊥ := by
-    refine eq_bot_of_not_isCyclic (B := (B.subgroupOf P).map μ) ((G₂.2.to_quotient _).to_subgroup _)
+    refine eq_bot_of_not_isCyclic (B := (B.subgroupOf P).map μ) ((G₂.isPGroup.to_quotient _).to_subgroup _)
       (((hG 2 G₂).of_surjective μ (QuotientGroup.mk'_surjective _)).subgroup _)
       (le_top.trans_eq (normalizer_eq_top _).symm) ?_ ?_
     · rw [eq_bot_iff]
@@ -218,7 +218,7 @@ theorem split_of_supplement [FrattiniElementaryQuotient.{0}] [FrobeniusNormalPCo
   have hsurj := surjective_mk_comp_subtype hsup
   obtain ⟨B, hB⟩ : ∃ B : Subgroup G, B = ((default : Sylow 2 A) : Subgroup A).map A.subtype := ⟨_, rfl⟩
   have hBA : B ≤ A := hB ▸ map_subtype_le _
-  have hBp : IsPGroup 2 B := hB ▸ (default : Sylow 2 A).2.map A.subtype
+  have hBp : IsPGroup 2 B := hB ▸ (default : Sylow 2 A).isPGroup.map A.subtype
   obtain ⟨G₂, hBG⟩ := hBp.exists_le_sylow
   have hDcard : Nat.card (S.subgroupOf A) = Nat.card (S ⊓ A : Subgroup G) := by
     rw [← subgroupOf_map_subtype, card_map_of_injective A.subtype_injective]

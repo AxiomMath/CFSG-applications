@@ -40,7 +40,7 @@ variable (e : G ≃* G') {T : Sylow p G} {T' : Sylow p G'}
 
 /-- `e α e⁻¹` on `L^c_{T'}(G')`. -/
 def conjIso (α : LAut p (T : Subgroup G)) : LAut p (T' : Subgroup G') :=
-  (mapIso p e hT).symm ≪≫ α ≪≫ mapIso p e hT
+  .of ((mapIso p e hT).symm ≪≫ α.asIso ≪≫ mapIso p e hT)
 
 lemma conjIso_fn (α : LAut p (T : Subgroup G)) :
     (conjIso e hT α).fn = mapFunctor p e.symm (map_symm_map e hT) ⋙ α.fn ⋙ mapFunctor p e hT := rfl

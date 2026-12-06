@@ -146,7 +146,7 @@ theorem mem_centralizer_of_automizer {p r : ℕ} [Fact p.Prime] [Fact r.Prime] {
   have hR1 : MulAut.conj h • R0 ≤ (S1 : Subgroup G) := by
     rw [← hh, hcoe]
     exact (Subgroup.pointwise_smul_le_pointwise_smul_iff).2 hS0
-  haveI : IsCyclic (S1 : Subgroup G) := isCyclic_of_isPGroup hcyc _ S1.2
+  haveI : IsCyclic (S1 : Subgroup G) := isCyclic_of_isPGroup hcyc _ S1.isPGroup
   have hcard1 : Nat.card (MulAut.conj h • R0 : Subgroup G) = r := by
     rw [← hR0c]
     exact Nat.card_congr (Subgroup.equivSMul (MulAut.conj h) R0).symm.toEquiv

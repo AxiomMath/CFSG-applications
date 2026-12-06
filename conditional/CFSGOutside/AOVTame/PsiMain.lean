@@ -22,7 +22,7 @@ lemma isSylowIn_top_normalizer (T : Sylow p A) :
     IsSylowIn p (normalizer ((T : Subgroup A) : Set A) ⊓ T) (normalizer ((T : Subgroup A) : Set A)) := by
   have he : normalizer ((T : Subgroup A) : Set A) ⊓ T = T := inf_eq_right.2 le_normalizer
   rw [he]
-  refine ⟨le_normalizer, T.isPGroup', fun h => T.not_dvd_index ?_⟩
+  refine ⟨le_normalizer, T.isPGroup, fun h => T.not_dvd_index ?_⟩
   exact h.trans (relIndex_dvd_index_of_le le_normalizer)
 
 section

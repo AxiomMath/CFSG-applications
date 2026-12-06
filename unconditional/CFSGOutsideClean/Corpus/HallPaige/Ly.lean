@@ -16,10 +16,10 @@ instance CFSGOutsideClean.Corpus.hpLyTheorems : CFSGOutside.Corpus.Ly.Theorems w
   fmul hX hY := by
     rw [CFSGOutsideClean.Corpus.Ly.fMul_eq]
     exact CertificateChecks.KernelLy.Omega.fmul hX hY
-  aStar_zero := CertificateChecks.KernelLy.Omega.aStar_zero
-  aStar_one := CertificateChecks.KernelLy.Omega.aStar_one
+  aStar_zero := CertificateChecks.KernelLy.Omega.aStar_zero inferInstance
+  aStar_one := CertificateChecks.KernelLy.Omega.aStar_one inferInstance
   af_facts hj := by
     rw [CFSGOutsideClean.Corpus.Ly.AF_eq, CFSGOutsideClean.Corpus.Ly.AI_eq]
-    exact CertificateChecks.KernelLy.Omega.af_facts hj
+    exact CertificateChecks.KernelLy.Omega.af_facts inferInstance hj
   bridge_hom := Certificates.certificate3085.bridge_hom
   finite_card_le := CFSG.Sporadic.Presentation.Ly.finite_card_le

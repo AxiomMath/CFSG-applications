@@ -102,7 +102,7 @@ theorem mem_sylow_of_central {z : G} (hz : z ∈ Subgroup.center G) (hz2 : order
   have hp : IsPGroup 2 (Subgroup.zpowers z) :=
     IsPGroup.of_card (n := 1) (by rw [Nat.card_zpowers, hz2, pow_one])
   have hzS : (Subgroup.zpowers z ⊔ (S : Subgroup G) : Subgroup G) = S :=
-    S.3 (IsPGroup.to_sup_of_normal_left hp S.2) le_sup_right
+    S.maximal_isPGroup.eq_of_ge (IsPGroup.to_sup_of_normal_left hp S.isPGroup) le_sup_right
   rw [← hzS]
   exact Subgroup.mem_sup_left (Subgroup.mem_zpowers z)
 

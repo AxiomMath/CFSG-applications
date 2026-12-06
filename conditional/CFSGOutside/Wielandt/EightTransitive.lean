@@ -433,8 +433,9 @@ theorem burnside_minimal_normal (h2 : IsMultiplyPretransitive G Ω 2)
   have hA1 : Subgroup.normalClosure (K : Set G) ≠ ⊥ := fun h =>
     hK1 (eq_bot_iff.mpr (fun k hk => h ▸ Subgroup.subset_normalClosure hk))
   have hAeq := (hmin _ inferInstance hAN).resolve_left hA1
-  letI := Subgroup.closureCommGroupOfComm (k := Group.conjugatesOfSet (K : Set G))
-    fun x hx y hy _ => hgen x hx y hy
+  letI := @IsMulCommutative.instCommGroup (Subgroup.closure (Group.conjugatesOfSet (K : Set G))) _
+    (Subgroup.isMulCommutative_closure (k := Group.conjugatesOfSet (K : Set G))
+      fun x hx y hy _ => hgen x hx y hy)
   have ha' : a ∈ Subgroup.closure (Group.conjugatesOfSet (K : Set G)) := by
     rw [← hAeq] at ha; exact ha
   have hb' : b ∈ Subgroup.closure (Group.conjugatesOfSet (K : Set G)) := by
@@ -779,7 +780,7 @@ theorem prime_eq_two_of_three_transitive [Fintype X] [DecidableEq X] (H : Subgro
     obtain ⟨h, hH, hhx, hhy, hhz⟩ := h3 x y z x y w (Ne.symm hy) (Ne.symm hzx) (Ne.symm hzy)
       (Ne.symm hy) (Ne.symm hw.1) (Ne.symm hw.2.1)
     have hconj : h * n * h⁻¹ = n := by
-      apply eq_of_smul_eq N hcomm htr (Subgroup.Normal.conj_mem ‹_› n hn h) hn (x := x)
+      apply eq_of_smul_eq N hcomm htr (Subgroup.Normal.conj_mem n hn h) hn (x := x)
       have : h⁻¹ • x = x := by rw [inv_smul_eq_iff, hhx]
       rw [← smul_smul, ← smul_smul, this, hnx, hhy]
     have : h • z = z := by

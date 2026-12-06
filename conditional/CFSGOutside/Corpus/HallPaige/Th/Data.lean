@@ -9,8 +9,9 @@ readers of `Th/Gz.lean` under the same pinned sizes and hashes as in the corpus:
 
 * `Data/ThDemp-demp.json.gz` is `Certificates/Kernel/ThDemp/data/demp.json.gz`
   (`#kc_json_gz CFSG.KD.ThDemp`, Certificates/Kernel/ThDemp/Data.lean:8);
-* `Data/ThDemp-orb.json.gz` is `Certificates/Kernel/ThDemp/data/orb.json.gz`
-  (`#kc_json_gz CFSG.KD.ThDempO`, Certificates/Kernel/ThDemp/OrbData.lean:8);
+* `Data/ThDemp-orb.json.gz` is the gzip of `Certificates/Kernel/ThDemp/data/orb.json` at AxiomMath/CFSG @ b74053f
+  (`#kc_json CFSG.KD.ThDempO`, Certificates/Kernel/ThDemp/OrbData.lean:8), which there replaced the
+  representative word of the first suborbit by a shorter one;
 * `Data/ThSeed_const.items.gz` is `CFSG/Certificates/Kernel/Th/S/Data/data/Seed_const.items.gz`
   (`#kc_nat_items_gz CFSG.KD.ThSeed`, CFSG/Certificates/Kernel/Th/S/Data/Seed_const.lean:13).
 -/
@@ -24,8 +25,8 @@ readers of `Th/Gz.lean` under the same pinned sizes and hashes as in the corpus:
   (tr : List (List Nat)) (tree : List (List Nat)) (ord : List (List Nat))
   (res : List (List Nat))
 
-#th_json_gz CFSGOutside.Corpus.Th.KD.ThDempO "../Data/ThDemp-orb.json.gz" 6338015
-  2327803327457774673
+#th_json_gz CFSGOutside.Corpus.Th.KD.ThDempO "../Data/ThDemp-orb.json.gz" 6334034
+  16364636257470454802
   (Ti : List (List Nat)) (words : List (List Nat)) (sb : List Nat)
   (grp : List (List (List (List Nat)))) (ky : List Nat) (par : List Nat) (edges : List Nat)
   (ord : List Nat) (fx5 : List Nat) (x5 : Nat) (x31 : Nat) (yb : Nat) (dm : Nat) (f5 : Nat)

@@ -39,7 +39,7 @@ lemma isSylowIn_of_card_le {A H : Subgroup G} (hAH : A ≤ H) (hA : IsPGroup p A
   obtain ⟨V, hV⟩ := (hA.comap_subtype (K := H)).exists_le_sylow
   have hVA : (V : Subgroup H).map H.subtype ≤ A := by
     have hle : A ≤ (V : Subgroup H).map H.subtype := fun x hx => ⟨⟨x, hAH hx⟩, hV hx, rfl⟩
-    have hc := h _ (map_subtype_le _) (V.isPGroup'.map _) hle
+    have hc := h _ (map_subtype_le _) (V.isPGroup.map _) hle
     have : (V : Subgroup H).map H.subtype = A := by
       apply le_antisymm _ hle
       intro x hx
@@ -126,7 +126,7 @@ lemma isSylowIn_normalizer (T : Sylow p G) {R : Subgroup G} (hR : R ≤ T)
       Nat.card (normalizer (conjSub g R : Set G) ⊓ (T : Subgroup G) : Subgroup G) ≤
         Nat.card (normalizer (R : Set G) ⊓ (T : Subgroup G) : Subgroup G)) :
     IsSylowIn p (normalizer (R : Set G) ⊓ T) (normalizer (R : Set G)) := by
-  apply isSylowIn_of_card_le inf_le_left (T.isPGroup'.to_le inf_le_right)
+  apply isSylowIn_of_card_le inf_le_left (T.isPGroup.to_le inf_le_right)
   intro U hUN hU hAU
   obtain ⟨g, hg⟩ := exists_conjSub_le T hU
   have hRU : R ≤ U := fun x hx => hAU (mem_inf.2 ⟨le_normalizer hx, hR hx⟩)
@@ -142,9 +142,9 @@ lemma isSylowIn_centralizer (T : Sylow p G) {R : Subgroup G} (hR : R ≤ T)
       Nat.card (centralizer (conjSub g R : Set G) ⊓ (T : Subgroup G) : Subgroup G) ≤
         Nat.card (centralizer (R : Set G) ⊓ (T : Subgroup G) : Subgroup G)) :
     IsSylowIn p (centralizer (R : Set G) ⊓ T) (centralizer (R : Set G)) := by
-  apply isSylowIn_of_card_le inf_le_left (T.isPGroup'.to_le inf_le_right)
+  apply isSylowIn_of_card_le inf_le_left (T.isPGroup.to_le inf_le_right)
   intro U hUC hU hAU
-  have hRp : IsPGroup p R := T.isPGroup'.to_le hR
+  have hRp : IsPGroup p R := T.isPGroup.to_le hR
   have hRU : IsPGroup p (R ⊔ U : Subgroup G) :=
     IsPGroup.to_sup_of_normal_right' hRp hU (fun x hx => by
       rw [mem_normalizer_iff]
@@ -199,7 +199,7 @@ lemma isSylowIn_centralizer_of_normalizer (T : Sylow p G) {R : Subgroup G}
     IsSylowIn p (centralizer (R : Set G) ⊓ T) (centralizer (R : Set G)) := by
   set A := normalizer (R : Set G) ⊓ (T : Subgroup G)
   set C := centralizer (R : Set G)
-  refine ⟨inf_le_left, T.isPGroup'.to_le inf_le_right, ?_⟩
+  refine ⟨inf_le_left, T.isPGroup.to_le inf_le_right, ?_⟩
   have hCN : C ≤ normalizer (R : Set G) := centralizer_le_normalizer _
   have e1 : C ⊓ (T : Subgroup G) = A ⊓ C := by
     apply le_antisymm
@@ -221,7 +221,7 @@ lemma card_centralizer_le_of_isSylowIn (T : Sylow p G) {R : Subgroup G}
     have : conjSub g⁻¹ (centralizer (conjSub g R : Set G)) = centralizer (R : Set G) := by
       rw [conjSub_centralizer, conjSub_inv_conjSub]
     rw [← this]; exact conjSub_mono inf_le_left
-  have hUp : IsPGroup p U := (T.isPGroup'.to_le inf_le_right).map _
+  have hUp : IsPGroup p U := (T.isPGroup.to_le inf_le_right).map _
   rw [← card_conjSub g⁻¹]
   exact card_le_of_isSylowIn hC hU hUp
 
@@ -242,8 +242,8 @@ lemma exists_extension (T : Sylow p G) {R : Subgroup G} (g : G)
   set Q := M ⊓ (T : Subgroup G)
   have hNM : N ≤ M := centralizer_le_normalizer _
   have hR₀ : conjSub g X ≤ M := conjSub_le_normalizer hXN
-  have hQ : IsPGroup p Q := T.isPGroup'.to_le inf_le_right
-  have hR₀p : IsPGroup p (conjSub g X) := (T.isPGroup'.to_le hXT).map _
+  have hQ : IsPGroup p Q := T.isPGroup.to_le inf_le_right
+  have hR₀p : IsPGroup p (conjSub g X) := (T.isPGroup.to_le hXT).map _
   have hidx : ¬ p ∣ Q.relIndex N := by
     rw [← inf_relIndex_right]
     have : Q ⊓ N = N ⊓ (T : Subgroup G) :=

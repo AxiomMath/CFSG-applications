@@ -288,7 +288,7 @@ lemma DihOrAb.of_surjective' {P K : Type*} [Group P] [Group K] [Finite P] [Finit
 theorem sylowTwoDihedralOrAbelian_subgroup {G : Type*} [Group G] [Finite G]
     (h : SylowTwoDihedralOrAbelian G) (H : Subgroup G) : SylowTwoDihedralOrAbelian H := by
   intro Q
-  have hQ' : IsPGroup 2 (Q.map H.subtype) := (Q.isPGroup').map H.subtype
+  have hQ' : IsPGroup 2 (Q.map H.subtype) := (Q.isPGroup).map H.subtype
   obtain ⟨P, hle⟩ := hQ'.exists_le_sylow
   have h1 : DihOrAb (Q.map H.subtype) :=
     DihOrAb.of_equiv (Subgroup.subgroupOfEquivOfLe hle).symm (DihOrAb.subgroup (h P) _)

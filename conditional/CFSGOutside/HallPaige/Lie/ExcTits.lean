@@ -59,7 +59,7 @@ noncomputable def titsSystemOfSplitBN (h : SplitBN B N U n) : TauCeti.TitsSystem
         exact ⟨_, ⟨i, rfl⟩, rfl⟩
       · rintro ⟨_, ⟨i, rfl⟩, rfl⟩
         exact ⟨i, rfl⟩
-    exists_simpleRep_sq_mem := by
+    exists_simpleRep_mul_self_mem := by
       rintro _ ⟨i, rfl⟩
       refine ⟨n i, rfl, ?_⟩
       have ho := h.2.2.2.1 i

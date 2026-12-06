@@ -39,30 +39,33 @@ structure TypIso (E : Cat.of (Obj p S) ≅ Cat.of (Obj p S')) : Prop where
 variable {E : Cat.of (Obj p S) ≅ Cat.of (Obj p S')}
 
 lemma TypIso.conj_mem (hE : TypIso E) {x : End (Cat.of (Obj p S))} (hx : x ∈ typEquivs p S) :
-    (E.inv ≫ x ≫ E.hom : End (Cat.of (Obj p S'))) ∈ typEquivs p S' := by
+    (End.of (E.inv ≫ x.asHom ≫ E.hom) : End (Cat.of (Obj p S'))) ∈ typEquivs p S' := by
   obtain ⟨h₁, h₂⟩ := hx
   have eE : E.hom.toFunctor.IsEquivalence := (Cat.equivOfIso E).isEquivalence_functor
   have eE' : E.inv.toFunctor.IsEquivalence := (Cat.equivOfIso E.symm).isEquivalence_functor
   refine ⟨?_, ?_⟩
-  · change (E.inv.toFunctor ⋙ x.toFunctor ⋙ E.hom.toFunctor).IsEquivalence
+  · change (E.inv.toFunctor ⋙ x.asHom.toFunctor ⋙ E.hom.toFunctor).IsEquivalence
     exact inferInstance
-  · change IsoTyp p (E.inv.toFunctor ⋙ x.toFunctor ⋙ E.hom.toFunctor)
-    exact IsoTyp.comp p hE.inv (IsoTyp.comp p (show IsoTyp p x.toFunctor from h₂) hE.hom)
+  · change IsoTyp p (E.inv.toFunctor ⋙ x.asHom.toFunctor ⋙ E.hom.toFunctor)
+    exact IsoTyp.comp p hE.inv (IsoTyp.comp p (show IsoTyp p x.asHom.toFunctor from h₂) hE.hom)
 
 /-- Conjugation by `E` on isotypical self-equivalences, followed by the quotient map. -/
 def TypIso.conjHom (hE : TypIso E) : typEquivs p S →* OutTyp p S' where
-  toFun x := (natIsoCon p S').mk' ⟨E.inv ≫ x.1 ≫ E.hom, hE.conj_mem x.2⟩
+  toFun x := (natIsoCon p S').mk' ⟨End.of (E.inv ≫ x.1.asHom ≫ E.hom), hE.conj_mem x.2⟩
   map_one' := by
     rw [← map_one (natIsoCon p S').mk']
     congr 1
     apply Subtype.ext
+    apply End.ext
     change E.inv ≫ 𝟙 _ ≫ E.hom = 𝟙 _
     simp
   map_mul' x y := by
     rw [← map_mul]
     congr 1
     apply Subtype.ext
-    change E.inv ≫ (y.1 ≫ x.1) ≫ E.hom = (E.inv ≫ y.1 ≫ E.hom) ≫ (E.inv ≫ x.1 ≫ E.hom)
+    apply End.ext
+    change E.inv ≫ (y.1.asHom ≫ x.1.asHom) ≫ E.hom =
+      (E.inv ≫ y.1.asHom ≫ E.hom) ≫ (E.inv ≫ x.1.asHom ≫ E.hom)
     simp
 
 /-- `Out_typ(L) → Out_typ(L')`, `[α] ↦ [E α E⁻¹]`. -/
@@ -74,7 +77,7 @@ def TypIso.outTyp (hE : TypIso E) : OutTyp p S →* OutTyp p S' :=
 
 lemma TypIso.outTyp_mk (hE : TypIso E) (x : typEquivs p S) :
     hE.outTyp ((natIsoCon p S).mk' x) =
-      (natIsoCon p S').mk' ⟨E.inv ≫ x.1 ≫ E.hom, hE.conj_mem x.2⟩ := rfl
+      (natIsoCon p S').mk' ⟨End.of (E.inv ≫ x.1.asHom ≫ E.hom), hE.conj_mem x.2⟩ := rfl
 
 lemma TypIso.symm (hE : TypIso E) : TypIso E.symm := ⟨hE.inv, hE.hom⟩
 
@@ -84,7 +87,8 @@ lemma TypIso.outTyp_outTyp_symm (hE : TypIso E) (y : OutTyp p S') :
   rw [hE.symm.outTyp_mk, hE.outTyp_mk]
   congr 1
   apply Subtype.ext
-  change E.inv ≫ (E.hom ≫ x.1 ≫ E.inv) ≫ E.hom = x.1
+  apply End.ext
+  change E.inv ≫ (E.hom ≫ x.1.asHom ≫ E.inv) ≫ E.hom = x.1.asHom
   simp
 
 end AndersenOliverVentura.Tame

@@ -26,7 +26,7 @@ variable {A B : Type u} [Group A] [Group B] [Finite A] [Finite B] {p : ℕ} [Fac
 
 /-- The automorphism `c_n` of `L(A)` for `n ∈ N_A(S_A)`. -/
 noncomputable def conjAut (n : A) (hn : (SA : Subgroup A).map (MulAut.conj n).toMonoidHom = SA) :
-    LAut p (SA : Subgroup A) := mapIso p (MulAut.conj n) hn
+    LAut p (SA : Subgroup A) := .of (mapIso p (MulAut.conj n) hn)
 
 lemma conjAut_mem (n : A) (hn : (SA : Subgroup A).map (MulAut.conj n).toMonoidHom = SA) :
     conjAut n hn ∈ autTypI p (SA : Subgroup A) := by
@@ -188,7 +188,7 @@ variable (SB) in
 /-- The class of `Φ(α, Id)` in `Out_typ(L(A × B))`. -/
 noncomputable def phiClass {α : LAut p (SA : Subgroup A)} (hα : α ∈ autTypI p (SA : Subgroup A)) :
     OutTyp p ((prodSylow SA SB : Sylow p (A × B)) : Subgroup (A × B)) :=
-  (natIsoCon p _).mk' ⟨(phiAut SB hα).hom, by
+  (natIsoCon p _).mk' ⟨End.of (phiAut SB hα).asIso.hom, by
     haveI := phiFunctor_isIso (SB := SB) hα
     exact ⟨(inferInstance : (phiFunctor SB hα).IsEquivalence), phiFunctor_isIsotypical hα⟩⟩
 
@@ -198,6 +198,7 @@ lemma phiClass_mul {α α' : LAut p (SA : Subgroup A)} (hα : α ∈ autTypI p (
   rw [phiClass, phiClass, phiClass, ← map_mul]
   congr 1
   apply Subtype.ext
+  apply End.ext
   apply Cat.ext
   exact phiFunctor_mul hα hα'
 
@@ -205,6 +206,7 @@ lemma phiClass_one : phiClass SB (one_mem (autTypI p (SA : Subgroup A))) = 1 := 
   rw [phiClass, ← map_one ((natIsoCon p _).mk')]
   congr 1
   apply Subtype.ext
+  apply End.ext
   apply Cat.ext
   exact phiFunctor_one
 
@@ -216,6 +218,7 @@ lemma phiClass_eq_of_iso {α α' : LAut p (SA : Subgroup A)} (hα : α ∈ autTy
   have h1 : phiClass SB hα' = phiClass SB (mul_mem (conjAut_mem n hn) hα) := by
     rw [phiClass, phiClass]
     congr 2
+    apply End.ext
     apply Cat.ext
     exact phiFunctor_congr he hα' _
   rw [h1, phiClass_mul (conjAut_mem n hn) hα]
@@ -229,15 +232,15 @@ lemma phiClass_eq_of_iso {α α' : LAut p (SA : Subgroup A)} (hα : α ∈ autTy
 /-- An element of `Aut_typ^I` naturally isomorphic to a given isotypical self-equivalence. -/
 noncomputable def repAut (x : typEquivs p (SA : Subgroup A)) : LAut p (SA : Subgroup A) :=
   haveI := x.2.1
-  (exists_autTypI_iso x.1.toFunctor x.2.2).choose
+  (exists_autTypI_iso x.1.asHom.toFunctor x.2.2).choose
 
 lemma repAut_mem (x : typEquivs p (SA : Subgroup A)) : repAut x ∈ autTypI p (SA : Subgroup A) :=
   haveI := x.2.1
-  (exists_autTypI_iso x.1.toFunctor x.2.2).choose_spec.1
+  (exists_autTypI_iso x.1.asHom.toFunctor x.2.2).choose_spec.1
 
-lemma repAut_iso (x : typEquivs p (SA : Subgroup A)) : Nonempty (x.1.toFunctor ≅ (repAut x).fn) :=
+lemma repAut_iso (x : typEquivs p (SA : Subgroup A)) : Nonempty (x.1.asHom.toFunctor ≅ (repAut x).fn) :=
   haveI := x.2.1
-  (exists_autTypI_iso x.1.toFunctor x.2.2).choose_spec.2
+  (exists_autTypI_iso x.1.asHom.toFunctor x.2.2).choose_spec.2
 
 variable (SB) in
 /-- `Φ(-, Id)` on isotypical self-equivalences, landing in `Out_typ(L(A × B))`. -/
@@ -252,7 +255,7 @@ noncomputable def phiBarAux : typEquivs p (SA : Subgroup A) →*
     obtain ⟨ωy⟩ := repAut_iso y
     obtain ⟨ωxy⟩ := repAut_iso (x * y)
     have ω : (repAut (x * y)).fn ≅ (repAut x * repAut y).fn :=
-      ωxy.symm ≪≫ Functor.isoWhiskerLeft y.1.toFunctor ωx ≪≫
+      ωxy.symm ≪≫ Functor.isoWhiskerLeft y.1.asHom.toFunctor ωx ≪≫
         Functor.isoWhiskerRight ωy (repAut x).fn
     rw [phiClass_eq_of_iso (repAut_mem (x * y)) (mul_mem (repAut_mem x) (repAut_mem y)) ω,
       phiClass_mul]
@@ -268,7 +271,7 @@ noncomputable def phiBar : OutTyp p (SA : Subgroup A) →*
     exact phiClass_eq_of_iso (repAut_mem x) (repAut_mem y) (ωx.symm ≪≫ e ≪≫ ωy))
 
 lemma phiBar_mk {α : LAut p (SA : Subgroup A)} (hα : α ∈ autTypI p (SA : Subgroup A))
-    (x : typEquivs p (SA : Subgroup A)) (ω : x.1.toFunctor ≅ α.fn) :
+    (x : typEquivs p (SA : Subgroup A)) (ω : x.1.asHom.toFunctor ≅ α.fn) :
     phiBar SB ((natIsoCon p (SA : Subgroup A)).mk' x) = phiClass SB hα := by
   change phiClass SB (repAut_mem x) = _
   obtain ⟨ωx⟩ := repAut_iso x

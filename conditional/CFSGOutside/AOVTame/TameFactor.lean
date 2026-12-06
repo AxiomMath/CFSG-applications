@@ -106,8 +106,8 @@ lemma Hyp.core (α : OutTyp 2 (Tbar d E T : Subgroup (H d E))) :
   set α₁ := repAut x
   have hα₁ := repAut_mem x
   obtain ⟨ω₁⟩ := repAut_iso x
-  have hΘ : h.Θ α = (natIsoCon 2 _).mk' ⟨(h.fusionHom_μ.conjAut (phiAut h.SB hα₁)).hom, by
-      have := h.fusionHom_μ.typIso.conj_mem (x := (phiAut h.SB hα₁).hom) (by
+  have hΘ : h.Θ α = (natIsoCon 2 _).mk' ⟨End.of (h.fusionHom_μ.conjAut (phiAut h.SB hα₁)).asIso.hom, by
+      have := h.fusionHom_μ.typIso.conj_mem (x := End.of (phiAut h.SB hα₁).asIso.hom) (by
         haveI := phiFunctor_isIso (SB := h.SB) hα₁
         exact ⟨(inferInstance : (phiFunctor h.SB hα₁).IsEquivalence), phiFunctor_isIsotypical hα₁⟩)
       exact this⟩ := by

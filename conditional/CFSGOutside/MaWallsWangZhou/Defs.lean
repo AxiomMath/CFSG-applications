@@ -10,6 +10,8 @@ code-perfect groups, as used in Theorem 1.1 and Corollary 1.4.
 
 namespace CFSGOutside.MaWallsWangZhou
 
+open scoped Pointwise
+
 /-- The Cayley graph `Cay(G, S)`: distinct `x, y` are adjacent when `y x⁻¹ ∈ S`
 (symmetrized; for inverse-closed `S` this is the usual definition). -/
 def cayleyGraph {G : Type*} [Group G] (S : Set G) : SimpleGraph G where

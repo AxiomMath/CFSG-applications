@@ -27,7 +27,7 @@ lemma isSylow_center_of_centric (S : Sylow p G) {P : Subgroup G} (hP : IsCentric
   apply le_antisymm _ hle
   set R' : Subgroup G := R.map (centralizer (P : Set G)).subtype
   have hR' : IsPGroup p R' := hR.map _
-  have hPp : IsPGroup p P := S.isPGroup'.to_le hP.1
+  have hPp : IsPGroup p P := S.isPGroup.to_le hP.1
   have hRP : R' ≤ centralizer (P : Set G) := map_subtype_le R
   have hpg : IsPGroup p (P ⊔ R' : Subgroup G) :=
     IsPGroup.to_sup_of_normal_right' hPp hR' (fun x hx => by
@@ -80,8 +80,8 @@ lemma centralizer_decomp (S : Sylow p G) {P : Subgroup G} (hP : IsCentric (S : S
   set C := centralizer (P : Set G)
   let Z : Sylow p C :=
     { toSubgroup := (P ⊓ C).subgroupOf C
-      isPGroup' := (S.isPGroup'.to_le (inf_le_left.trans hP.1)).comap_subtype
-      is_maximal' := fun {R} hR hle => isSylow_center_of_centric S hP R hR hle }
+      maximal_isPGroup.left := (S.isPGroup.to_le (inf_le_left.trans hP.1)).comap_subtype
+      maximal_isPGroup.right R hR hle := (isSylow_center_of_centric S hP R hR hle).le }
   have hZ : (Z : Subgroup C) ≤ center C := by
     intro z hz
     rw [mem_center_iff]
@@ -104,7 +104,7 @@ lemma eq_one_of_mem_opCent {G : Type*} [Group G] [Finite G] (S : Sylow p G) {R :
     (hR : IsCentric (S : Subgroup G) R) {x : G} (hx : x ∈ opCent p R) (hxS : x ∈ (S : Subgroup G)) :
     x = 1 := by
   have hcop := (centralizer_decomp S hR).2
-  obtain ⟨n, hn⟩ := (IsPGroup.iff_orderOf.1 S.isPGroup') ⟨x, hxS⟩
+  obtain ⟨n, hn⟩ := (IsPGroup.iff_orderOf.1 S.isPGroup) ⟨x, hxS⟩
   rw [orderOf_mk] at hn
   have hd : orderOf x ∣ Nat.card (opCent p R) := by
     have := orderOf_dvd_natCard (⟨x, hx⟩ : opCent p R)

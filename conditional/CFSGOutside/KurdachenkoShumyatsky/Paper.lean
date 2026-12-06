@@ -106,8 +106,8 @@ theorem commute_of_normal_of_inf_eq_bot {N N' : Subgroup G} [N.Normal] [N'.Norma
     refine Subgroup.mem_inf.mpr ⟨?_, ?_⟩
     · have : x * y * x⁻¹ * y⁻¹ = x * (y * x⁻¹ * y⁻¹) := by group
       rw [this]
-      exact mul_mem hx (Normal.conj_mem inferInstance _ (inv_mem hx) y)
-    · exact mul_mem (Normal.conj_mem inferInstance _ hy x) (inv_mem hy)
+      exact mul_mem hx (Normal.conj_mem _ (inv_mem hx) y)
+    · exact mul_mem (Normal.conj_mem _ hy x) (inv_mem hy)
   rw [h, mem_bot] at h1
   calc x * y = (x * y * x⁻¹ * y⁻¹) * (y * x) := by group
     _ = y * x := by rw [h1, one_mul]
@@ -321,7 +321,7 @@ theorem centralizer_bigM_eq_bot [MinimalNormalSimpleFactors.{0}]
         rwa [hfix k (hSN i0 hk)]
       · intro hk
         have hkN : k ∈ N := by
-          have := Normal.conj_mem hNn _ (hSN i0 hk) a⁻¹
+          have := hNn.conj_mem _ (hSN i0 hk) a⁻¹
           simpa [mul_assoc] using this
         rwa [hfix k hkN] at hk
   have hS0 : S i0 ∈ factors G := ⟨⟨hSs i0, hnab⟩, (hSN i0).trans (le_sSup hNmn),
@@ -488,9 +488,9 @@ theorem isSolvable_pi {ι : Type*} [Finite ι] (A : ι → Type*) [∀ i, Group 
   intro x hx
   rw [mem_bot]
   funext i
-  have h1 : x i ∈ derivedSeries (A i) (∑ j, n j) :=
-    map_derivedSeries_le_derivedSeries (Pi.evalMonoidHom A i) _ ⟨x, hx, rfl⟩
-  have h2 := derivedSeries_antitone (A i)
+  have h1 : x i ∈ Subgroup.derivedSeries (A i) (∑ j, n j) :=
+    Subgroup.map_derivedSeries_le_derivedSeries (Pi.evalMonoidHom A i) _ ⟨x, hx, rfl⟩
+  have h2 := Subgroup.derivedSeries_antitone (A i)
     (Finset.single_le_sum (fun j _ => Nat.zero_le (n j)) (Finset.mem_univ i)) h1
   rw [hn i, mem_bot] at h2
   exact h2

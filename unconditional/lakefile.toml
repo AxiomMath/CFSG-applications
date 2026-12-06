@@ -12,7 +12,7 @@ path = "../conditional"
 [[require]]
 name = "cfsg"
 git = "https://github.com/AxiomMath/CFSG"
-rev = "69cb972f587a3ecc035e092253167ff2e303c962"
+rev = "b74053fde8c09f763d5537cedc5270ef8a8676b0"
 
 [[lean_lib]]
 name = "CFSGOutsideClean"

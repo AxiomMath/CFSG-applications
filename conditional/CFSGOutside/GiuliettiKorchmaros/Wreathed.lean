@@ -30,7 +30,7 @@ theorem wreathed_pow_eq_one (n : ℕ) (x : Open.WreathedTwoGroup n) : x ^ (2 ^ (
     | succ k ih =>
       refine ⟨?_, ?_⟩
       · rw [pow_succ, RegularWreathProduct.mul_right, ih.1, hy, one_mul]
-      · rw [pow_succ, RegularWreathProduct.mul_left, ih.2, ih.1]; simp [pow_succ]; funext q; show y.left (1⁻¹ * q) = y.left q; congr 1; revert q; decide
+      · rw [pow_succ, RegularWreathProduct.mul_left, ih.2, ih.1]; simp [pow_succ]
   have hy : (x ^ 2).right = 1 := by
     rw [pow_two, RegularWreathProduct.mul_right, ← pow_two]; exact hq _
   rw [pow_succ, mul_comm, pow_mul]

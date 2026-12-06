@@ -43,9 +43,9 @@ theorem nonempty_mulEquiv_alternatingGroup_five_of_card_sixty (hG : Nat.card G =
   haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   obtain ⟨P⟩ : Nonempty (Sylow 2 G) := inferInstance
   have hP : Nat.card (P : Subgroup G) = 4 := by
-    have h2 : padicValNat 2 60 = 2 := by
-      rw [show (60 : ℕ) = 2 ^ 2 * 15 by norm_num, padicValNat.mul (by norm_num) (by norm_num),
-        padicValNat.prime_pow, padicValNat.eq_zero_of_not_dvd (by norm_num)]
+    have h2 : multiplicity 2 60 = 2 := by
+      rw [show (60 : ℕ) = 2 ^ 2 * 15 by norm_num, Nat.multiplicity_mul (by norm_num) (by norm_num),
+        Nat.multiplicity_prime_pow, multiplicity_eq_zero_of_not_dvd (by norm_num)]
     rw [Sylow.card_eq_multiplicity, hG, Nat.factorization_def _ Nat.prime_two, h2]
     norm_num
   have hPindex : (P : Subgroup G).index = 15 := by

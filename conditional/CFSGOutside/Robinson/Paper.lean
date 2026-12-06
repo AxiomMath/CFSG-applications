@@ -153,16 +153,16 @@ lemma eq_bot_of_perfect_of_solvable {P : Subgroup G} (hP : ⁅P, P⁆ = P) (hs :
   have htop : ⁅(⊤ : Subgroup P), (⊤ : Subgroup P)⁆ = (⊤ : Subgroup P) := by
     apply map_injective P.subtype_injective
     rw [map_commutator, ← MonoidHom.range_eq_map, range_subtype, hP]
-  have hd : ∀ n, derivedSeries P n = ⊤ := by
+  have hd : ∀ n, Subgroup.derivedSeries P n = ⊤ := by
     intro n
     induction n with
     | zero => rfl
-    | succ n ih => rw [derivedSeries_succ, ih, htop]
+    | succ n ih => rw [Subgroup.derivedSeries_succ, ih, htop]
   obtain ⟨n, hn⟩ := (isSolvable_def P).mp hs
   rw [hd n] at hn
   rw [eq_bot_iff]
   intro x hx
-  have : (⟨x, hx⟩ : P) ∈ derivedSeries P n := by rw [hd n]; exact mem_top _
+  have : (⟨x, hx⟩ : P) ∈ Subgroup.derivedSeries P n := by rw [hd n]; exact mem_top _
   rw [hd n, hn] at this
   simpa using congrArg Subtype.val (mem_bot.mp this)
 
@@ -599,15 +599,15 @@ lemma le_sup_of_solvable_quotient {H K : Subgroup G} [K.Normal] (hc : IsChiefFac
     apply hnab
     apply commutator_le_of_solvable_factor hc
     obtain ⟨n, hn⟩ := (isSolvable_def _).mp hX
-    have hGX : derivedSeries G n ≤ X := by
-      rw [← map_derivedSeries_eq (QuotientGroup.mk'_surjective X), Subgroup.map_eq_bot_iff,
+    have hGX : Subgroup.derivedSeries G n ≤ X := by
+      rw [← Subgroup.map_derivedSeries_eq (QuotientGroup.mk'_surjective X), Subgroup.map_eq_bot_iff,
         QuotientGroup.ker_mk'] at hn
       exact hn
     rw [isSolvable_def]
     refine ⟨n, eq_bot_iff.mpr fun y hy => ?_⟩
-    have hy1 : (y : G ⧸ K) ∈ derivedSeries (G ⧸ K) n :=
-      map_derivedSeries_le_derivedSeries (factor H K).subtype n (mem_map_of_mem _ hy)
-    rw [← map_derivedSeries_eq (QuotientGroup.mk'_surjective K)] at hy1
+    have hy1 : (y : G ⧸ K) ∈ Subgroup.derivedSeries (G ⧸ K) n :=
+      Subgroup.map_derivedSeries_le_derivedSeries (factor H K).subtype n (mem_map_of_mem _ hy)
+    rw [← Subgroup.map_derivedSeries_eq (QuotientGroup.mk'_surjective K)] at hy1
     obtain ⟨g, hg, hgy⟩ := hy1
     obtain ⟨k, hk, hky⟩ := mem_factor.mp y.2
     have hkg : g⁻¹ * k ∈ K := by
@@ -1020,13 +1020,13 @@ lemma exists_normalCyclicSeries [Finite G] {A B₀ : Subgroup G} [A.Normal]
 lemma isSolvable_of_normalCyclicSeries {Q : Type*} [Group Q]
     (h : NormalCyclicSeries (⊥ : Subgroup Q) ⊤) : Group.IsSolvable Q := by
   obtain ⟨n, f, hf0, hfn, hfnorm, hfcyc⟩ := h
-  have key : ∀ j ≤ n, derivedSeries Q j ≤ f (n - j) := by
+  have key : ∀ j ≤ n, Subgroup.derivedSeries Q j ≤ f (n - j) := by
     intro j
     induction j with
     | zero => intro _; simp [hfn]
     | succ j ih =>
       intro hj
-      rw [derivedSeries_succ]
+      rw [Subgroup.derivedSeries_succ]
       have h1 := ih (by omega)
       haveI := hfnorm (n - (j + 1))
       have h2 := commutator_le_of_cyclicFactor (hfcyc (n - (j + 1)) (by omega))
@@ -1227,21 +1227,21 @@ section Main
 variable {G : Type} [Group G] [Finite G]
 
 lemma exists_derivedSeries_perfect (G : Type*) [Group G] [Finite G] :
-    ∃ n, ⁅derivedSeries G n, derivedSeries G n⁆ = derivedSeries G n := by
-  obtain ⟨m, k, hmk, heq⟩ := Finite.exists_ne_map_eq_of_infinite (fun n => derivedSeries G n)
+    ∃ n, ⁅Subgroup.derivedSeries G n, Subgroup.derivedSeries G n⁆ = Subgroup.derivedSeries G n := by
+  obtain ⟨m, k, hmk, heq⟩ := Finite.exists_ne_map_eq_of_infinite (fun n => Subgroup.derivedSeries G n)
   wlog h : m < k generalizing m k
   · exact this k m hmk.symm heq.symm (lt_of_le_of_ne (not_lt.mp h) hmk.symm)
   refine ⟨m, ?_⟩
-  rw [← derivedSeries_succ]
-  apply le_antisymm (derivedSeries_antitone G (Nat.le_succ m))
+  rw [← Subgroup.derivedSeries_succ]
+  apply le_antisymm (Subgroup.derivedSeries_antitone G (Nat.le_succ m))
   rw [heq]
-  exact derivedSeries_antitone G (by omega)
+  exact Subgroup.derivedSeries_antitone G (by omega)
 
 lemma isSolvable_quotient_derivedSeries (G : Type*) [Group G] (n : ℕ) :
-    Group.IsSolvable (G ⧸ derivedSeries G n) := by
+    Group.IsSolvable (G ⧸ Subgroup.derivedSeries G n) := by
   rw [isSolvable_def]
   refine ⟨n, ?_⟩
-  rw [← map_derivedSeries_eq (QuotientGroup.mk'_surjective _), Subgroup.map_eq_bot_iff,
+  rw [← Subgroup.map_derivedSeries_eq (QuotientGroup.mk'_surjective _), Subgroup.map_eq_bot_iff,
     QuotientGroup.ker_mk']
 
 /-- The decomposition of `D/S`, for an SNAC-group (proof of Propositions 2.3 and 2.4, "⇒"). -/
@@ -1299,10 +1299,10 @@ theorem proposition_2_3 [CFSGOutside.Corpus.Schreier]
   · intro hG
     obtain ⟨n, hn⟩ := exists_derivedSeries_perfect G
     obtain ⟨S, -, hSmax⟩ := Finite.exists_le_maximal
-      (p := fun A : Subgroup G => A.Normal ∧ Group.IsSolvable A ∧ A ≤ derivedSeries G n) (a := ⊥)
+      (p := fun A : Subgroup G => A.Normal ∧ Group.IsSolvable A ∧ A ≤ Subgroup.derivedSeries G n) (a := ⊥)
       ⟨normal_bot, inferInstance, bot_le⟩
     obtain ⟨hSn, hSs, hSD⟩ := hSmax.1
-    refine ⟨S, derivedSeries G n, hSn, inferInstance, hSD, hSs,
+    refine ⟨S, Subgroup.derivedSeries G n, hSn, inferInstance, hSD, hSs,
       isSolvable_quotient_derivedSeries G n, ?_⟩
     exact isDirectProduct_quotient hCFSG hG hSs hSD hn
       (fun A hA hSA hAD hAs => hSmax.2 ⟨hA, hAs, hAD⟩ hSA)
@@ -1372,7 +1372,7 @@ theorem proposition_2_4 [CFSGOutside.Corpus.Schreier]
   constructor
   · intro hG
     obtain ⟨n, hn⟩ := exists_derivedSeries_perfect G
-    exact ⟨derivedSeries G n, inferInstance, hn,
+    exact ⟨Subgroup.derivedSeries G n, inferInstance, hn,
       sc_structure_of hCFSG hG hn (isSolvable_quotient_derivedSeries G n)⟩
   · rintro ⟨D, hDn, hperf, hsup, hT, hZ⟩ H K _ hc
     haveI : Group.IsSolvable (centerIn D) := isSolvable_of_comm (centerIn_comm _)
@@ -1436,17 +1436,17 @@ theorem proposition_2_4 [CFSGOutside.Corpus.Schreier]
 
 
 lemma derivedLimit_eq (G : Type*) [Group G] [Finite G] :
-    ∃ n, derivedLimit G = derivedSeries G n ∧
-      ⁅derivedSeries G n, derivedSeries G n⁆ = derivedSeries G n := by
+    ∃ n, derivedLimit G = Subgroup.derivedSeries G n ∧
+      ⁅Subgroup.derivedSeries G n, Subgroup.derivedSeries G n⁆ = Subgroup.derivedSeries G n := by
   obtain ⟨n, hn⟩ := exists_derivedSeries_perfect G
-  have hconst : ∀ k, derivedSeries G (n + k) = derivedSeries G n := by
+  have hconst : ∀ k, Subgroup.derivedSeries G (n + k) = Subgroup.derivedSeries G n := by
     intro k
     induction k with
     | zero => rfl
-    | succ k ih => rw [← add_assoc, derivedSeries_succ, ih, hn]
+    | succ k ih => rw [← add_assoc, Subgroup.derivedSeries_succ, ih, hn]
   refine ⟨n, le_antisymm (iInf_le _ n) (le_iInf fun m => ?_), hn⟩
   rcases le_total m n with h | h
-  · exact derivedSeries_antitone G h
+  · exact Subgroup.derivedSeries_antitone G h
   · obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le h
     rw [hconst k]
 
@@ -1470,7 +1470,7 @@ theorem lemma_2_6_i [CFSGOutside.Corpus.Schreier]
   have hsolD : Group.IsSolvable (G ⧸ D) := by
     rw [isSolvable_def]
     refine ⟨n, ?_⟩
-    rw [← map_derivedSeries_eq (QuotientGroup.mk'_surjective D), ← hDn, Subgroup.map_eq_bot_iff,
+    rw [← Subgroup.map_derivedSeries_eq (QuotientGroup.mk'_surjective D), ← hDn, Subgroup.map_eq_bot_iff,
       QuotientGroup.ker_mk']
   set Z := centerIn D
   have hsurj := QuotientGroup.mk'_surjective Z
@@ -1543,7 +1543,7 @@ lemma isSolvable_quotient_derivedLimit (G : Type*) [Group G] [Finite G] :
   obtain ⟨n, hDn, -⟩ := derivedLimit_eq G
   rw [isSolvable_def]
   refine ⟨n, ?_⟩
-  rw [← map_derivedSeries_eq (QuotientGroup.mk'_surjective (derivedLimit G)), ← hDn,
+  rw [← Subgroup.map_derivedSeries_eq (QuotientGroup.mk'_surjective (derivedLimit G)), ← hDn,
     Subgroup.map_eq_bot_iff, QuotientGroup.ker_mk']
 
 /-- **Proposition 2.3, "⇒", with `D = G^(∞)`** (as in Robinson's proof). -/

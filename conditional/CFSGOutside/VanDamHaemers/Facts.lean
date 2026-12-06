@@ -85,7 +85,7 @@ theorem degree_eq_three (v : V) : G.degree v = 3 := by
 /-- A graph with the spectrum of the Tutte 12-cage is bipartite. -/
 theorem nonempty_coloring : Nonempty (G.Coloring Bool) := by
   have hcol : G.Colorable 2 := by
-    rw [SimpleGraph.two_colorable_iff_forall_loop_even]
+    refine SimpleGraph.isBipartite_iff_forall_walk_even_length.2 ?_
     intro u w
     by_contra hodd
     rw [Nat.not_even_iff_odd] at hodd

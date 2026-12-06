@@ -54,7 +54,8 @@ theorem closure_comm_sq {G : Type*} [Group G] {S : Set G} (hc : ∀ x ∈ S, ∀
     (hs : ∀ x ∈ S, x ^ 2 = 1) :
     (∀ x ∈ Subgroup.closure S, ∀ y ∈ Subgroup.closure S, x * y = y * x) ∧
       ∀ x ∈ Subgroup.closure S, x ^ 2 = 1 := by
-  let := Subgroup.closureCommGroupOfComm (k := S) fun x hx y hy _ => hc x hx y hy
+  let := @IsMulCommutative.instCommGroup (Subgroup.closure S) _
+    (Subgroup.isMulCommutative_closure (k := S) fun x hx y hy _ => hc x hx y hy)
   have hcomm : ∀ x ∈ Subgroup.closure S, ∀ y ∈ Subgroup.closure S, x * y = y * x := fun x hx y hy =>
     congrArg Subtype.val (mul_comm (⟨x, hx⟩ : Subgroup.closure S) ⟨y, hy⟩)
   refine ⟨hcomm, fun x hx => ?_⟩

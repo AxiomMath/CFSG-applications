@@ -104,10 +104,10 @@ theorem lemma_2_3_sylow [hZ : Z.Normal] (hχ : χ ∈ Irr H) (hθ : θ ∈ Irr Z
       exact ⟨hQk ⟨x, hx, rfl⟩, x.2⟩
     have hpg : IsPGroup p (((Q : Subgroup H) ⊓ K).subgroupOf K) := by
       have : IsPGroup p ((Q : Subgroup H).subgroupOf K) :=
-        Q.isPGroup'.comap_of_injective K.subtype (Subgroup.subtype_injective K)
+        Q.isPGroup.comap_of_injective K.subtype (Subgroup.subtype_injective K)
       refine this.to_le ?_
       intro x hx; rw [Subgroup.mem_subgroupOf] at hx ⊢; exact hx.1
-    have heq := Qk.is_maximal' hpg hle
+    have heq := Qk.maximal_isPGroup.eq_of_ge hpg hle
     rw [hQk', ← heq, Subgroup.subgroupOf_map_subtype, inf_assoc, inf_idem]
   have hRK : R ⊓ K = Qk' ⊔ Z := by rw [hR, sup_inf_of_normal _ _ _ hZK, hQK]
   -- the hypotheses of Lemma 2.3
@@ -115,7 +115,7 @@ theorem lemma_2_3_sylow [hZ : Z.Normal] (hχ : χ ∈ Irr H) (hθ : θ ∈ Irr Z
   have hpR : ¬ p ∣ R.index := fun h => Q.not_dvd_index (h.trans (Subgroup.index_dvd_of_le le_sup_left))
   have hmapZ : R.map (QuotientGroup.mk' Z) = (Q : Subgroup H).map (QuotientGroup.mk' Z) := by
     rw [hR, Subgroup.map_sup, QuotientGroup.map_mk'_self, sup_bot_eq]
-  obtain ⟨k, hk⟩ := (Q.isPGroup'.map (QuotientGroup.mk' Z)).exists_card_eq
+  obtain ⟨k, hk⟩ := (Q.isPGroup.map (QuotientGroup.mk' Z)).exists_card_eq
   have hRZ : Nat.card R = p ^ k * Nat.card Z := by
     rw [card_eq_card_map_mul R Z, hmapZ, hk, card_subgroupOf_of_le hZR]
   have hFrat : NN R K ⊔ K = ⊤ := by
@@ -236,7 +236,7 @@ theorem thm_2_5 [Z.Normal] (hχ : χ ∈ Irr H) (hθ : θ ∈ Irr Z) (hres : pul
     (P : Sylow p (H ⧸ K)) (hP : IsCyclic P) :
     ∃ M : Subgroup (H ⧸ K), M.index = Nat.card P := by
   obtain ⟨Qk⟩ := (inferInstance : Nonempty (Sylow p K))
-  have hQk : IsPGroup p ((Qk : Subgroup K).map K.subtype) := Qk.isPGroup'.map _
+  have hQk : IsPGroup p ((Qk : Subgroup K).map K.subtype) := Qk.isPGroup.map _
   obtain ⟨Q, hQ⟩ := hQk.exists_le_sylow
   set Qb := Q.mapSurjective (QuotientGroup.mk'_surjective K)
   have hQb : (Qb : Subgroup (H ⧸ K)) = (Q : Subgroup H).map (QuotientGroup.mk' K) :=
@@ -256,7 +256,7 @@ theorem thm_2_5_sq [Z.Normal] (hχ : χ ∈ Irr H) (hθ : θ ∈ Irr Z) (hres : 
     (P : Sylow p (H ⧸ K)) :
     ∃ b s : ℕ, 0 < b ∧ b ^ 2 * s = Nat.card P ∧ ∃ M : Subgroup (H ⧸ K), M.index = s := by
   obtain ⟨Qk⟩ := (inferInstance : Nonempty (Sylow p K))
-  have hQk : IsPGroup p ((Qk : Subgroup K).map K.subtype) := Qk.isPGroup'.map _
+  have hQk : IsPGroup p ((Qk : Subgroup K).map K.subtype) := Qk.isPGroup.map _
   obtain ⟨Q, hQ⟩ := hQk.exists_le_sylow
   set R : Subgroup H := (Q : Subgroup H) ⊔ Z with hR
   obtain ⟨σ, hσ, b, s, hb, hA, -, T, hKT, hTs⟩ := lemma_2_3_sylow hχ hθ hres he K hZK Qk Q hQ R hR
@@ -334,8 +334,8 @@ theorem thm_2_5_a [Z.Normal] (hχ : χ ∈ Irr H) (hθ : θ ∈ Irr Z) (hres : p
     (Q : Sylow q (H ⧸ K)) (hQ : IsCyclic Q) (hQ1 : Nat.card Q ≠ 1) : False := by
   obtain ⟨Mp, hMp⟩ := thm_2_5 hχ hθ hres he K hZK P hP
   obtain ⟨Mq, hMq⟩ := thm_2_5 hχ hθ hres he K hZK Q hQ
-  obtain ⟨a, ha⟩ := P.isPGroup'.exists_card_eq
-  obtain ⟨b, hb⟩ := Q.isPGroup'.exists_card_eq
+  obtain ⟨a, ha⟩ := P.isPGroup.exists_card_eq
+  obtain ⟨b, hb⟩ := Q.isPGroup.exists_card_eq
   have ha0 : 0 < a := Nat.pos_of_ne_zero (fun h => hP1 (by rw [ha, h, pow_zero]))
   have hb0 : 0 < b := Nat.pos_of_ne_zero (fun h => hQ1 (by rw [hb, h, pow_zero]))
   have hMpne : Mp ≠ ⊤ := by

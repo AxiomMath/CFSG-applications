@@ -37,7 +37,7 @@ lemma le_iSup_pCore_of_nilpotent {A : Type*} [Group A] [Finite A] (N : Subgroup 
           ⟨y, hy, rfl⟩
       exact ⟨_, hmem, by simp [MulAut.conjNormal_val]⟩
     have hpg : IsPGroup p ((P : Subgroup N).map N.subtype) :=
-      P.isPGroup'.of_equiv ((P : Subgroup N).equivMapOfInjective N.subtype N.subtype_injective)
+      P.isPGroup.of_equiv ((P : Subgroup N).equivMapOfInjective N.subtype N.subtype_injective)
     exact (le_sSup ⟨inferInstance, hpg⟩ :
         (P : Subgroup N).map N.subtype ≤ pCore p A).trans
       (le_iSup_of_le p (le_iSup_of_le hp le_rfl))
@@ -202,7 +202,7 @@ lemma exists_genFittingHeightLE : ∃ h, GenFittingHeightLE X h := by
   omega
 
 lemma genFittingHeightLE_genFittingHeight : GenFittingHeightLE X (genFittingHeight X) :=
-  Nat.sInf_mem exists_genFittingHeightLE
+  Nat.sInf_mem (s := {h | GenFittingHeightLE X h}) exists_genFittingHeightLE
 
 end FStar
 

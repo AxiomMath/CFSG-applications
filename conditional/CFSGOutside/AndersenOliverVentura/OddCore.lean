@@ -27,7 +27,7 @@ lemma realizedBy_quotient_oddCore {F : FusionSystem S} (hS : IsPGroup 2 S)
   haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   set N := goldschmidtOddCore G
   set π := QuotientGroup.mk' N
-  have hT : (T : Subgroup G) ⊓ N = ⊥ := inf_goldschmidtOddCore_eq_bot T.isPGroup'
+  have hT : (T : Subgroup G) ⊓ N = ⊥ := inf_goldschmidtOddCore_eq_bot T.isPGroup
   have hEN : ∀ x, π (E x) = 1 → E x = 1 := by
     intro x hx
     have h1 : E x ∈ N := (QuotientGroup.eq_one_iff _).1 hx

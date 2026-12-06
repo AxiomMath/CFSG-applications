@@ -38,13 +38,13 @@ private lemma eq_two_pow_mul_three_pow {n : ℕ} (hn : n ≠ 0) (h : ∀ r, r.Pr
   have hs : n.factorization.support ⊆ {2, 3} := fun r hr ↦ by
     rw [Nat.support_factorization] at hr
     simpa using h r (Nat.prime_of_mem_primeFactors hr) (Nat.dvd_of_mem_primeFactors hr)
-  conv_lhs => rw [← Nat.factorization_prod_pow_eq_self hn]
+  conv_lhs => rw [← Nat.prod_factorization_pow_eq_self hn]
   rw [Finsupp.prod_of_support_subset _ hs _ (fun _ _ ↦ pow_zero _), Finset.prod_pair (by norm_num)]
 
 /-- If the Sylow `p`-subgroups of `G` are metacyclic, so are those of every subgroup. -/
 theorem isMetacyclic_sylow_subgroup {p : ℕ} [Fact p.Prime] (h : ∀ P : Sylow p G, IsMetacyclic P)
     (H : Subgroup G) (P : Sylow p H) : IsMetacyclic P := by
-  obtain ⟨S, hS⟩ := (P.2.map H.subtype).exists_le_sylow
+  obtain ⟨S, hS⟩ := (P.isPGroup.map H.subtype).exists_le_sylow
   exact ((h S).of_injective (Subgroup.inclusion hS) (Subgroup.inclusion_injective hS)).of_mulEquiv
     (P.1.equivMapOfInjective H.subtype H.subtype_injective).symm
 

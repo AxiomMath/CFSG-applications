@@ -19,7 +19,7 @@ variable {G : Type u} [Group G] [Finite G] {p : ℕ} [Fact p.Prime] {S : Subgrou
 
 variable (p) in
 /-- `P ↦ β(P)`, `[g] ↦ [β(g)]`, as an element of `Aut(L)`. -/
-def mapAut (β : MulAut G) (hβ : S.map β.toMonoidHom = S) : LAut p S := mapIso p β hβ
+def mapAut (β : MulAut G) (hβ : S.map β.toMonoidHom = S) : LAut p S := .of (mapIso p β hβ)
 
 variable (p) in
 lemma mapAut_mem (β : MulAut G) (hβ : S.map β.toMonoidHom = S) : mapAut p β hβ ∈ autTypI p S :=
@@ -29,11 +29,11 @@ lemma mapAut_fn (β : MulAut G) (hβ : S.map β.toMonoidHom = S) :
     (mapAut p β hβ).fn = mapFunctor p β hβ := rfl
 
 lemma isEquivalence_laut (α : LAut p S) : α.fn.IsEquivalence :=
-  (Cat.equivOfIso α).isEquivalence_functor
+  (Cat.equivOfIso α.asIso).isEquivalence_functor
 
 /-- The class of `α ∈ Aut_typ^I` in `Out_typ`. -/
 def autClass {α : LAut p S} (hα : α ∈ autTypI p S) : OutTyp p S :=
-  (natIsoCon p S).mk' ⟨α.hom, isEquivalence_laut α, hα.1⟩
+  (natIsoCon p S).mk' ⟨End.of α.asIso.hom, isEquivalence_laut α, hα.1⟩
 
 lemma autClass_mul {α α' : LAut p S} (hα : α ∈ autTypI p S) (hα' : α' ∈ autTypI p S) :
     autClass (mul_mem hα hα') = autClass hα * autClass hα' := by

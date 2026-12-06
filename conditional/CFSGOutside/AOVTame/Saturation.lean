@@ -271,7 +271,7 @@ theorem saturated : F.Saturated p := by
       ?_, ?_, ?_⟩
     · rw [autS_eq_map hE hr hR, ← rho_range hE hr hR]; exact map_le_range _ _
     · rw [autS_eq_map hE hr hR]
-      exact ((T.isPGroup'.to_le inf_le_right).comap_subtype).map _
+      exact ((T.isPGroup.to_le inf_le_right).comap_subtype).map _
     · rw [autS_eq_map hE hr hR, ← rho_range hE hr hR]
       exact fun hd => hN'.2.2 (hd.trans (relIndex_map_range_dvd _ _))
   · obtain ⟨g, hg⟩ := (hR P ⊤ φ).1 hφ

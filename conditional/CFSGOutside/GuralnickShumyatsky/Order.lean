@@ -217,7 +217,7 @@ theorem theorem_3_6 [CFSGOutside.Corpus.Proposition116B.{0, 0}]
       exact Finset.prod_congr rfl fun B _ => (pow_mul' _ _ _).symm
     rw [e1] at h1
     have h2 := (Nat.pow_le_pow_iff_right hp.one_lt).1 h1
-    rw [Nat.factorization_prod hne, Finsupp.finset_sum_apply]
+    rw [Nat.factorization_prod hne, Finsupp.finsetSum_apply]
     refine h2.trans (le_of_eq (Finset.sum_congr rfl fun B _ => ?_))
     rw [Nat.factorization_pow]
     simp

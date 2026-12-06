@@ -249,7 +249,7 @@ lemma Hyp.ffun : α₁.fn ⋙ h.fusionHom_ν.fwd =
   rw [quot₂_mk]
 
 /-- Step 7: `κ_{G/G₂}[γ̄]` is the transport of `[α₁]` along `ν`. -/
-lemma Hyp.kappaElt_quot₂ (x : typEquivs 2 (h.SA : Subgroup (G₁ d E))) (ω : x.1.toFunctor ≅ α₁.fn) :
+lemma Hyp.kappaElt_quot₂ (x : typEquivs 2 (h.SA : Subgroup (G₁ d E))) (ω : x.1.asHom.toFunctor ≅ α₁.fn) :
     kappaElt 2 (quot₂ γ (h.gamma_G₂ hα₁ hγ hfun)) (quot₂_Tbar γ (h.gamma_G₂ hα₁ hγ hfun) hγ) =
       h.fusionHom_ν.typIso.outTyp ((natIsoCon 2 _).mk' x) := by
   rw [TypIso.outTyp_mk, kappaElt]

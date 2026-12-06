@@ -253,7 +253,7 @@ structure CertOK (c : Cert) (m : ℕ) (rels : List (List (Fin m × Bool))) (N : 
   gens : ∀ i < c.gens.length, ∀ x < c.n,
     invPt c.n (c.gens.getD i default).1 (c.gens.getD i default).2 x = true
   elems : ∀ k < c.elems.length, ∀ x < c.n, c.elemPt k x = true
-  rels : ∀ i < rels.length, ∀ x < c.n, c.relPt ((rels.getD i []).map code) x = true
+  rels : ∀ i < rels.length, ∀ x < c.n, c.relPt ((rels.getD i []).map PermKit.code) x = true
   trans : ∀ x < c.n, c.transPt m x = true
   levels : ∀ i < c.levels.length, ∀ x < c.n, c.levelPt i x = true
   counts : ∀ i < c.levels.length, c.countOK i = true
@@ -556,10 +556,10 @@ theorem permLabelling_of_certOK {P : TauCeti.GroupPresentation} [Finite P.Group]
   have hlk := lk_even hc
   set σs := c.sem with hσs
   have hgenlk : ∀ (l : Fin P.generatorCount × Bool) (x : Fin c.n),
-      lk c.tabs (code l) x = pk σs (code l) x := by
+      lk c.tabs (PermKit.code l) x = pk σs (PermKit.code l) x := by
     intro l x
     apply lk_sem hc _ _ rfl (Or.inl _) x
-    have : code l / 2 = l.1 := by unfold code; split_ifs <;> omega
+    have : PermKit.code l / 2 = l.1 := by unfold PermKit.code; split_ifs <;> omega
     rw [this, hm]; exact l.1.2
   -- the homomorphism
   have hrel : ∀ r ∈ P.relatorSet, FreeGroup.lift (genPermF c P.generatorCount) r = 1 := by
@@ -570,7 +570,7 @@ theorem permLabelling_of_certOK {P : TauCeti.GroupPresentation} [Finite P.Group]
     have hw' := hc.rels i hi
     rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi, Option.getD_some] at hw'
     have e : (P.relators[i].map fun x => bif x.2 then genPermF c P.generatorCount x.1
-        else (genPermF c P.generatorCount x.1)⁻¹) = (P.relators[i].map code).map (pk σs) := by
+        else (genPermF c P.generatorCount x.1)⁻¹) = (P.relators[i].map PermKit.code).map (pk σs) := by
       rw [List.map_map]
       exact List.map_congr_left fun l _ => pk_code σs l
     rw [e]

@@ -27,7 +27,7 @@ lemma oP_eq_ker_transferSylow (Z : Sylow p C) (hZ : (Z : Subgroup C) ≤ center 
   apply le_antisymm
   · apply sInf_le
     refine ⟨inferInstance, ?_⟩
-    obtain ⟨k, hk⟩ := Z.isPGroup'.exists_card_eq
+    obtain ⟨k, hk⟩ := Z.isPGroup.exists_card_eq
     exact ⟨k, hc.symm.index_eq_card.trans hk⟩
   · intro x hx
     rw [FusionSystem.oP, mem_sInf]

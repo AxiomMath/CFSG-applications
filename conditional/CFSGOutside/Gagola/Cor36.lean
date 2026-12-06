@@ -501,7 +501,7 @@ theorem exists_special_of_two (hχ : χ ∈ Irr H) (hθ : θ ∈ Irr Z)
       (fun r τ => ⟨⟨conjN K ((r : R) : H) τ.1, orbitF_conjN τ.2 _⟩, fun φ => by
         simp only [ht, hsmulR]
         rw [hconjDK]
-        congr 1
+        refine congrArg _ ?_
         conv_lhs => rw [show φ.1 = conjN D r (conjN D r⁻¹ φ.1) by
           rw [← conjN_mul, mul_inv_cancel, conjN_one]]
         exact mult_conjN_conjN _ _ _⟩)

@@ -277,8 +277,8 @@ theorem lemma_4_4 [YoshidaTransfer.{0}] [Order8Nonabelian] [ASevenOrExistsNormal
     have hcNc' : ((cN : NS) : X) = c := hcNc
     have hcP' : cN ∈ P' := by
       rw [Subgroup.mem_subgroupOf, hcNc']; exact hcS
-    set φ : P' →* Abelianization P' := Abelianization.of
-    have hV1 : φ.transfer cN = 1 := Abelianization.commutator_subset_ker _ hcNmem
+    set φ : P' →* Group.Abelianization P' := Group.Abelianization.of
+    have hV1 : φ.transfer cN = 1 := Group.Abelianization.commutator_le_ker _ hcNmem
     have hconj : ∀ n₀ : NS, φ ⟨n₀⁻¹ * cN * n₀, by
         simpa using ‹P'.Normal›.conj_mem cN hcP' n₀⁻¹⟩ = φ ⟨cN, hcP'⟩ := by
       intro n₀
@@ -357,7 +357,7 @@ theorem lemma_4_4 [YoshidaTransfer.{0}] [Order8Nonabelian] [ASevenOrExistsNormal
       have := (pow_gcd_eq_one (a := φ ⟨cN, hcP'⟩)).mpr ⟨h1, hV.symm⟩
       rwa [hcop.gcd_eq_one, pow_one] at this
     have hcomm : (⟨cN, hcP'⟩ : P') ∈ commutator P' := by
-      rw [← Abelianization.ker_of]; exact hφ1
+      rw [← Group.Abelianization.ker_of]; exact hφ1
     -- so `c` is central in `S`
     apply hcnc
     intro y hyS

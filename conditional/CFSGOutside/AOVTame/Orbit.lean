@@ -110,7 +110,7 @@ instance (P : Subgroup G) : CommGroup (zK P K) :=
 /-- `Z(P) ∩ H` inside `Z(P) ∩ K`. -/
 def zHK (P : Subgroup G) : Subgroup (zK P K) := (zK P H).subgroupOf (zK P K)
 
-instance (P : Subgroup G) : (zHK K H P).Normal := normal_of_comm _
+instance (P : Subgroup G) : (zHK K H P).Normal := Subgroup.normal_of_isMulCommutative _
 
 /-- `(Z(P) ∩ K) / (Z(P) ∩ H)`, as an abelian group. -/
 abbrev zQ (P : Subgroup G) : Type := Additive (zK P K ⧸ zHK K H P)

@@ -20,23 +20,23 @@ variable {G : Type u} [Group G] (p : ℕ) [Fact p.Prime] (S : Subgroup G)
 
 /-- The isotypical self-equivalences of `L^c_S(G)`. -/
 def typEquivs : Submonoid (End (Cat.of (Obj p S))) where
-  carrier := {F | F.toFunctor.IsEquivalence ∧ IsIsotypical p S F.toFunctor}
+  carrier := {F | F.asHom.toFunctor.IsEquivalence ∧ IsIsotypical p S F.asHom.toFunctor}
   one_mem' := ⟨(inferInstance : (𝟭 (Obj p S)).IsEquivalence), isIsotypical_id p S⟩
   mul_mem' := by
     rintro F F' ⟨h₁, h₂⟩ ⟨h₁', h₂'⟩
     refine ⟨?_, h₂'.comp p S h₂⟩
-    change (F'.toFunctor ⋙ F.toFunctor).IsEquivalence
+    change (F'.asHom.toFunctor ⋙ F.asHom.toFunctor).IsEquivalence
     exact inferInstance
 
 /-- Natural isomorphism of isotypical self-equivalences, as a monoid congruence. -/
 def natIsoCon : Con (typEquivs p S) where
-  r F F' := Nonempty (F.1.toFunctor ≅ F'.1.toFunctor)
+  r F F' := Nonempty (F.1.asHom.toFunctor ≅ F'.1.asHom.toFunctor)
   iseqv := ⟨fun _ => ⟨Iso.refl _⟩, fun ⟨e⟩ => ⟨e.symm⟩, fun ⟨e⟩ ⟨e'⟩ => ⟨e ≪≫ e'⟩⟩
   mul' := by
     intro w x y z hwx hyz
     obtain ⟨e⟩ := hwx
     obtain ⟨e'⟩ := hyz
-    exact ⟨Functor.isoWhiskerLeft y.1.toFunctor e ≪≫ Functor.isoWhiskerRight e' x.1.toFunctor⟩
+    exact ⟨Functor.isoWhiskerLeft y.1.asHom.toFunctor e ≪≫ Functor.isoWhiskerRight e' x.1.asHom.toFunctor⟩
 
 /-- `Out_typ(L^c_S(G))` (AOV Definition 1.13(c)): isotypical self-equivalences modulo natural
 isomorphism. -/
@@ -102,7 +102,7 @@ def conjNatIso (n : G) (hn : S.map (MulAut.conj n).toMonoidHom = S) :
 
 /-- The class in `Out_typ(L)` of `P ↦ β(P)`, `[g] ↦ [β(g)]`, for `β ∈ Aut(G,S)`. -/
 def kappaElt (β : MulAut G) (hβ : S.map β.toMonoidHom = S) : OutTyp p S :=
-  (natIsoCon p S).mk' ⟨(mapFunctor p β hβ).toCatHom,
+  (natIsoCon p S).mk' ⟨End.of (mapFunctor p β hβ).toCatHom,
     isEquivalence_mapFunctor p β hβ, isIsotypical_mapFunctor p β hβ⟩
 
 lemma kappaElt_mul (β β' : MulAut G) (hβ : S.map β.toMonoidHom = S)
@@ -111,6 +111,7 @@ lemma kappaElt_mul (β β' : MulAut G) (hβ : S.map β.toMonoidHom = S)
   rw [kappaElt, kappaElt, kappaElt, ← map_mul]
   congr 1
   apply Subtype.ext
+  apply End.ext
   apply Cat.ext
   exact mapFunctor_mul p β β' hβ hβ' h
 
@@ -122,6 +123,7 @@ lemma kappaElt_one (h : S.map (1 : MulAut G).toMonoidHom = S) : kappaElt p 1 h =
   rw [kappaElt, ← map_one ((natIsoCon p S).mk')]
   congr 1
   apply Subtype.ext
+  apply End.ext
   apply Cat.ext
   exact mapFunctor_refl p h
 

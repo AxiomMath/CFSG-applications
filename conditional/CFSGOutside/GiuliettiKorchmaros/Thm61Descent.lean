@@ -29,7 +29,7 @@ theorem sl23_sq_eq_one : ∀ x : SL(2, ZMod 3), x ^ 2 = 1 → x = 1 ∨ x = -1 :
   have := key _ _ _ _ hd h
   rcases this with h1 | h1
   · left; ext i j; rw [hx']; rw [h1]; simp
-  · right; apply Subtype.ext; rw [hx', h1]; simp [Matrix.SpecialLinearGroup.coe_neg]; rfl
+  · right; apply Subtype.ext; rw [hx', h1]; simp [Matrix.SpecialLinearGroup.coe_neg]
 
 /-- (2) A subgroup isomorphic to `SL(2,3)` has at most one involution. -/
 theorem involution_unique_of_sl23 {J : Subgroup G} (e : J ≃* SL(2, ZMod 3)) {x y : G} (hx : x ∈ J)
@@ -59,7 +59,7 @@ theorem normal_of_sl23_index_two (M J : Subgroup G) [M.Normal] (hJM : J ≤ M)
     set K : Subgroup G := J.map (MulAut.conj g).toMonoidHom with hK
     have hKM : K ≤ M := by
       rintro _ ⟨j, hj, rfl⟩
-      exact Subgroup.Normal.conj_mem inferInstance j (hJM hj) g
+      exact Subgroup.Normal.conj_mem j (hJM hj) g
     have hKcard : Nat.card K = Nat.card J :=
       Subgroup.card_map_of_injective (MulAut.conj g).injective
     set K' : Subgroup M := K.subgroupOf M with hK'

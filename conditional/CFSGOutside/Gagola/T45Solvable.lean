@@ -50,7 +50,7 @@ theorem sylowAb_sub (hS : SylowAb (H ⧸ Z)) (hZK : Z ≤ K) :
     have h1 := Subgroup.card_subgroup_dvd_card (subIota Z K hZK).range
     rwa [← Nat.card_congr (MonoidHom.ofInjective hinj).toEquiv] at h1
   have hpg : IsPGroup p (P'.map (subIota Z K hZK)) :=
-    P'.isPGroup'.map _
+    P'.isPGroup.map _
   obtain ⟨Q, hQ⟩ := IsPGroup.exists_le_sylow hpg
   have hQc := hS p hp hd Q
   haveI : IsMulCommutative (P'.map (subIota Z K hZK)) := by

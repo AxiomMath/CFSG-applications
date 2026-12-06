@@ -87,14 +87,14 @@ lemma mem_sup_normal_right {A N : Subgroup G} [N.Normal] {x : G} :
 end Basic
 
 /-- `G^(∞)`, the limit of the derived series. -/
-def derivedLimit (G : Type*) [Group G] : Subgroup G := ⨅ n, derivedSeries G n
+def derivedLimit (G : Type*) [Group G] : Subgroup G := ⨅ n, Subgroup.derivedSeries G n
 
 instance derivedLimit_normal (G : Type*) [Group G] : (derivedLimit G).Normal := by
   constructor
   intro x hx g
   rw [derivedLimit, mem_iInf] at hx ⊢
   intro i
-  exact (derivedSeries_normal G i).conj_mem x (hx i) g
+  exact (Subgroup.derivedSeries_normal G i).conj_mem x (hx i) g
 
 section Followup
 

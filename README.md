@@ -2,11 +2,11 @@
 
 # Beyond the classification
 
-Published theorems from outside the classification of finite simple groups, formalized in Lean 4 on top of the [CFSG corpus](https://github.com/AxiomMath/CFSG/tree/69cb972f587a3ecc035e092253167ff2e303c962) (AxiomMath/CFSG at commit 69cb972).
+Published theorems from outside the classification of finite simple groups, formalized in Lean 4 on top of the [CFSG corpus](https://github.com/AxiomMath/CFSG/tree/b74053fde8c09f763d5537cedc5270ef8a8676b0) (AxiomMath/CFSG at commit b74053f).
 
-Every result is in two forms. [`conditional/`](conditional) proves it with the corpus theorems it uses taken as hypotheses, so it builds without the corpus proofs. [`unconditional/`](unconditional) supplies those hypotheses from the corpus, so the theorem depends on no assumption beyond Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Both build against the corpus at commit 69cb972. The Lean docstring of each headline theorem repeats its statement and source.
+Every result is in two forms. [`conditional/`](conditional) proves it with the corpus theorems it uses taken as hypotheses, so it builds without the corpus proofs. [`unconditional/`](unconditional) supplies those hypotheses from the corpus, so the theorem depends on no assumption beyond Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Both build against the corpus at commit b74053f. The Lean docstring of each headline theorem repeats its statement and source.
 
-**Versions.** Lean `v4.35.0-rc3` (`lean-toolchain`), Mathlib `b63f6e8`, Tau Ceti `6e0c6ac` and the CFSG corpus at AxiomMath/CFSG `69cb972`, as pinned in `conditional/lakefile.toml` and `unconditional/lakefile.toml`.
+**Versions.** Lean `v4.36.0` (`lean-toolchain`), Mathlib `fc4f59e`, Tau Ceti `d91980b` and the CFSG corpus at AxiomMath/CFSG `b74053f`, as pinned in `conditional/lakefile.toml` and `unconditional/lakefile.toml`.
 
 ## Results
 

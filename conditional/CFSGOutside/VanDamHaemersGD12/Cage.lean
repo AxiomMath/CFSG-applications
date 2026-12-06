@@ -29,7 +29,7 @@ lemma adjMatrix_pow_apply (k : ℕ) (i v : Fin 126) :
     (cage.adjMatrix ℝ ^ k) i v = (walks k v i : ℝ) := by
   induction k generalizing i with
   | zero =>
-    simp only [pow_zero, one_apply, walks, Fin.ext_iff]
+    simp only [pow_zero, Matrix.one_apply, walks, Fin.ext_iff]
     split_ifs <;> simp
   | succ k ih =>
     obtain ⟨-, -, -, h1, h2, h3⟩ := distinct i

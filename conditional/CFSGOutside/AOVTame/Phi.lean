@@ -310,7 +310,7 @@ include hα in
 lemma phiFunctor_map_surjective {P Q : Obj p ((prodSylow SA SB : Sylow p (A × B)) : Subgroup (A × B))}
     (m : (phiFunctor SB hα).obj P ⟶ (phiFunctor SB hα).obj Q) :
     ∃ f : P ⟶ Q, (phiFunctor SB hα).map f = m := by
-  haveI : α.fn.Full := (Cat.equivOfIso α).full_functor
+  haveI : α.fn.Full := (Cat.equivOfIso α.asIso).full_functor
   obtain ⟨⟨k, hk⟩, rfl⟩ := Quotient.exists_rep
     (m : Mor p (phiObj SB hα P).val (phiObj SB hα Q).val)
   have hk' : k ∈ transporter (phiObj SB hα P).val (phiObj SB hα Q).val := hk

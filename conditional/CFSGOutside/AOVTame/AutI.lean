@@ -32,7 +32,7 @@ lemma eq_one_of_mul_mem_opCent {R : Subgroup G} (hR : IsCentric (T : Subgroup G)
     (hx : x ∈ R) (hc : c ∈ opCent p R) {k : ℕ} (hk : (x * c) ^ (p ^ k) = 1) : c = 1 := by
   have hxc : Commute x c :=
     (mem_centralizer_iff.1 (opCent_le_centralizer p R hc) x hx)
-  obtain ⟨m, hm⟩ := (IsPGroup.iff_orderOf.1 (T.isPGroup'.to_le hR.1)) ⟨x, hx⟩
+  obtain ⟨m, hm⟩ := (IsPGroup.iff_orderOf.1 (T.isPGroup.to_le hR.1)) ⟨x, hx⟩
   rw [orderOf_mk] at hm
   have hx1 : x ^ (p ^ (k + m)) = 1 := by
     rw [pow_add, pow_mul', ← hm, pow_orderOf_eq_one, one_pow]
@@ -76,7 +76,7 @@ lemma autTypI_obj_top {α : LAut p (T : Subgroup G)} (hα : α ∈ autTypI p (T 
 
 lemma LAut.map_injective (α : LAut p (T : Subgroup G)) {P Q : Obj p (T : Subgroup G)}
     {f f' : P ⟶ Q} (h : α.fn.map f = α.fn.map f') : f = f' := by
-  haveI : α.fn.Faithful := (Cat.equivOfIso α).faithful_functor
+  haveI : α.fn.Faithful := (Cat.equivOfIso α.asIso).faithful_functor
   exact α.fn.map_injective h
 
 section
@@ -272,7 +272,7 @@ lemma map_mk_conj {α : LAut p (T : Subgroup G)} (hα : α ∈ autTypI p (T : Su
   have hc : b⁻¹ * (h⁻¹ * b' * h) ∈ opCent p (α.fn.obj P).val := by
     have : (h * b)⁻¹ * (b' * h) = b⁻¹ * (h⁻¹ * b' * h) := by group
     rw [← this]; exact h1
-  obtain ⟨k, hk⟩ := (IsPGroup.iff_orderOf.1 T.isPGroup')
+  obtain ⟨k, hk⟩ := (IsPGroup.iff_orderOf.1 T.isPGroup)
     (betaFun hα ⟨g * x * g⁻¹, Q.2.1 hgx⟩)
   rw [orderOf_mk] at hk
   have hpe : (b * (b⁻¹ * (h⁻¹ * b' * h))) ^ (p ^ k) = 1 := by

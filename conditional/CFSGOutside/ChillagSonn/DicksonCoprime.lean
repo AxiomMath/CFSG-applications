@@ -45,7 +45,7 @@ theorem orderOf_unip {K : Type} [Field K] (p : ℕ) [Fact p.Prime] [CharP K p] :
   refine orderOf_eq_prime ?_ ?_
   · rw [← QuotientGroup.mk_pow]
     have hm : ((unipSLOne K ^ p : Matrix.SpecialLinearGroup (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) = 1 := by
-      rw [Matrix.SpecialLinearGroup.coe_pow, unipSLOne, Matrix.SpecialLinearGroup.coe_mk, unip_pow, CharP.cast_eq_zero]
+      rw [Matrix.SpecialLinearGroup.coe_pow, unipSLOne, Subtype.coe_mk, unip_pow, CharP.cast_eq_zero]
       ext i j; fin_cases i <;> fin_cases j <;> simp
     have : unipSLOne K ^ p = 1 := Matrix.SpecialLinearGroup.ext _ _ fun i j => by rw [hm]; rfl
     rw [this, QuotientGroup.mk_one]

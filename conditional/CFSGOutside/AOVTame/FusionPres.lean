@@ -26,7 +26,7 @@ lemma isCentric_of_isAlperin {Q : Subgroup G} (hQ : IsAlperinSubgroup p (T : Sub
     IsCentric (T : Subgroup G) Q := by
   obtain ⟨hQT, hidx, hcen, -⟩ := hQ
   have hN : IsSylowIn p (normalizer (Q : Set G) ⊓ T) (normalizer (Q : Set G)) := by
-    refine ⟨inf_le_left, T.isPGroup'.to_le inf_le_right, fun h => ?_⟩
+    refine ⟨inf_le_left, T.isPGroup.to_le inf_le_right, fun h => ?_⟩
     rw [inf_comm] at h
     exact (Nat.Prime.coprime_iff_not_dvd (Fact.out)).1 hidx h
   have hC := isSylowIn_centralizer_of_normalizer T hN

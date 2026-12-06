@@ -235,7 +235,7 @@ theorem PSL_two_stabilizer_no_involution (hK : ¬ IsSquare (-1 : K))
   have e00 := hsq 0 0
   have e01 := hsq 0 1
   have e11 := hsq 1 1
-  simp only [sq, mul_apply, Fin.sum_univ_two, scalar_apply, diagonal_apply_eq,
+  simp only [sq, Matrix.mul_apply, Fin.sum_univ_two, scalar_apply, diagonal_apply_eq,
     diagonal_apply_ne _ (by decide : (0 : Fin 2) ≠ 1), hc] at e00 e01 e11
   -- e00 : a * a + b * 0 = r, e01 : a * b + b * d = 0, e11 : 0 * b + d * d = r
   have ha2 : a * a = r := by simpa using e00

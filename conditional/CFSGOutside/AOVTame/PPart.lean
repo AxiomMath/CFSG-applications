@@ -90,7 +90,7 @@ lemma exists_adjust (T : Sylow p G) {P P' : Subgroup G} (hP : P ≤ T) {x : G}
   set R := conjSub x (normalizer (P : Set G) ⊓ T)
   have hRN : R ≤ normalizer (P' : Set G) := by
     rw [← hx]; exact conjSub_le_normalizer inf_le_left
-  have hR : IsPGroup p R := ((T.isPGroup'.to_le inf_le_right).map _)
+  have hR : IsPGroup p R := ((T.isPGroup.to_le inf_le_right).map _)
   obtain ⟨n, hn, hnr⟩ := exists_conj_le_of_le_sup_rel (M := normalizer (P' : Set G))
     (N := normalizer (P' : Set G)) le_rfl hfn.1 hRN (by rw [subgroupOf_self]; infer_instance)
     hfn.2.1 hR hfn.2.2 (hRN.trans le_sup_right)
@@ -125,12 +125,12 @@ lemma isCentric_mono {S P R : Subgroup G} (hP : IsCentric S P) (hPR : P ≤ R) (
 /-- A proper subgroup of a finite `p`-group grows under its normalizer. -/
 lemma card_lt_normalizer_inf (T : Sylow p G) {P : Subgroup G} (hP : P ≤ T) (hne : P ≠ T) :
     Nat.card P < Nat.card (normalizer (P : Set G) ⊓ T : Subgroup G) := by
-  have hnil : Group.IsNilpotent (T : Subgroup G) := T.isPGroup'.isNilpotent
+  have hnil : Group.IsNilpotent (T : Subgroup G) := T.isPGroup.isNilpotent
   have hlt : P.subgroupOf T < ⊤ := by
     refine lt_top_iff_ne_top.2 fun h => hne (le_antisymm hP fun x hx => ?_)
     have : (⟨x, hx⟩ : (T : Subgroup G)) ∈ P.subgroupOf T := h ▸ mem_top _
     exact this
-  have h2 := normalizerCondition_of_isNilpotent (G := (T : Subgroup G)) _ hlt
+  have h2 := Group.normalizerCondition_of_isNilpotent (G := (T : Subgroup G)) _ hlt
   obtain ⟨y, hyN, hyP⟩ := SetLike.exists_of_lt h2
   have hcardP : Nat.card P = Nat.card (P.subgroupOf T) :=
     Nat.card_congr (subgroupOfEquivOfLe hP).toEquiv.symm

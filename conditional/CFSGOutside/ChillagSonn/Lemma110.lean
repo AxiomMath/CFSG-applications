@@ -126,11 +126,11 @@ theorem minimalNormal_elem {R : Subgroup G} [hRn : R.Normal] (hR1 : R ≠ ⊥)
       have hc : commutator R = ⊤ := by
         apply map_injective R.subtype_injective
         rw [commutator_def, map_commutator, ← MonoidHom.range_eq_map, range_subtype, h]
-      have hD : ∀ k, derivedSeries R k = ⊤ := by
+      have hD : ∀ k, Subgroup.derivedSeries R k = ⊤ := by
         intro k
         induction k with
         | zero => rfl
-        | succ k ih => rw [derivedSeries_succ, ih, ← commutator_def, hc]
+        | succ k ih => rw [Subgroup.derivedSeries_succ, ih, ← commutator_def, hc]
       obtain ⟨k, hk⟩ := (Group.isSolvable_def R).mp hRs
       rw [hD k] at hk
       apply hR1
@@ -185,7 +185,7 @@ theorem exists_compl_of_index_two [Gaschutz.{0}] {r : ℕ} [Fact r.Prime] (hr : 
     rcases (Nat.Prime.dvd_mul Fact.out).1 h with h | h
     · exact P₁.not_dvd_index h
     · exact hr ((Nat.prime_dvd_prime_iff_eq Fact.out Nat.prime_two).1 h)
-  refine (Gaschutz.gaschutz hVp ((P₁.2.map G₁.subtype).toSylow hidx)).2 ⟨K.map G₁.subtype, ?_, ?_, ?_⟩
+  refine (Gaschutz.gaschutz hVp ((P₁.isPGroup.map G₁.subtype).toSylow hidx)).2 ⟨K.map G₁.subtype, ?_, ?_, ?_⟩
   · rw [IsPGroup.toSylow_coe]; exact map_mono hKP
   · have := congrArg (map G₁.subtype) hK1
     rwa [map_inf_eq _ _ _ G₁.subtype_injective, subgroupOf_map_subtype, inf_of_le_left hVG, Subgroup.map_bot] at this

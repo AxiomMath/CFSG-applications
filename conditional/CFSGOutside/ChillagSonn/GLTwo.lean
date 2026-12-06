@@ -82,7 +82,7 @@ theorem eq_one_or_eq_neg_one_of_sq_eq_one {K : Type} [Field K] (hK : ringChar K 
 theorem det_eq_one_of_perfect {n : Type} [Fintype n] [DecidableEq n] {K : Type} [Field K]
     (H : Subgroup (GL n K)) (hH : commutator H = ⊤) (g : GL n K) (hg : g ∈ H) :
     (g : Matrix n n K).det = 1 := by
-  have := Abelianization.commutator_subset_ker
+  have := Group.Abelianization.commutator_le_ker
     ((Matrix.GeneralLinearGroup.det : GL n K →* Kˣ).comp H.subtype)
     (hH.symm ▸ Subgroup.mem_top (⟨g, hg⟩ : H))
   simpa [Units.ext_iff] using this

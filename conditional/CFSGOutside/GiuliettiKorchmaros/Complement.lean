@@ -67,7 +67,7 @@ lemma isPGroup_of_normalizer_le {G : Type*} [Group G] [Finite G] (hO : OddCoreFr
   have hcard := hc.card_mul
   rw [hK] at hcard
   rw [IsPGroup.iff_card]
-  obtain ⟨n, hn⟩ := (P.2).exists_card_eq
+  obtain ⟨n, hn⟩ := P.isPGroup.exists_card_eq
   refine ⟨n, ?_⟩
   rw [← hcard, hn]
   simp
@@ -146,7 +146,7 @@ theorem le_center_of_card_two {G : Type*} [Group G] {N : Subgroup G} [N.Normal]
   · subst h1; simp
   obtain ⟨y, _, hy⟩ := (Nat.card_eq_two_iff' (1 : N)).mp h
   have e1 : (⟨n, hn⟩ : N) = y := hy _ (fun e => h1 (congrArg Subtype.val e))
-  have hc : g * n * g⁻¹ ∈ N := Subgroup.Normal.conj_mem inferInstance n hn g
+  have hc : g * n * g⁻¹ ∈ N := Subgroup.Normal.conj_mem n hn g
   have hc1 : g * n * g⁻¹ ≠ 1 := by
     intro e
     apply h1
@@ -284,7 +284,7 @@ theorem isPGroup_of_abelian_sylow_of_central {G : Type*} [Group G] [Finite G]
       show (g : G) * z * (g : G)⁻¹ = z
       rw [(Subgroup.mem_center_iff.mp hz) g, mul_inv_cancel_right]
     refine mulAut_eq_one_of_fix_involutions (A := (P : Subgroup G)) ?_ (f g) hord ?_
-    · exact P.2
+    · exact P.isPGroup
     · exact fix_inv_of_few _ hz1 hzsq hfew (f g) hord hfz
   intro g hg
   have : (⟨g, hg⟩ : normalizer (P : Set G)) ∈ f.ker := by rw [hker1]; trivial

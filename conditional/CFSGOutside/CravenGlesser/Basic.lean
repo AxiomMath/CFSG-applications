@@ -61,7 +61,7 @@ variable {G : Type*} [Group G] [Finite G]
 
 theorem normal_of_isCoatom (hG : IsPGroup 2 G) {M : Subgroup G} (hM : IsCoatom M) : M.Normal :=
   haveI := hG.isNilpotent
-  NormalizerCondition.normal_of_coatom M normalizerCondition_of_isNilpotent hM
+  NormalizerCondition.normal_of_coatom M Group.normalizerCondition_of_isNilpotent hM
 
 /-- The quotient by a maximal subgroup of a finite 2-group has order 2. -/
 theorem card_quotient_of_isCoatom (hG : IsPGroup 2 G) {M : Subgroup G} (hM : IsCoatom M) :

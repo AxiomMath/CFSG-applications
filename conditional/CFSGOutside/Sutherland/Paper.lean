@@ -192,7 +192,7 @@ theorem exists_C (G : Subgroup (GL (Fin 2) (ZMod ℓ))) (C₀ : Subgroup G)
 
 /-- The companion matrix `!![t, -1; 1, 0]` in `SL₂`. -/
 def companion (t : ZMod ℓ) : Matrix.SpecialLinearGroup (Fin 2) (ZMod ℓ) :=
-  ⟨!![t, -1; 1, 0], by rw [Matrix.det_fin_two_of]; simp; exact neg_neg _⟩
+  ⟨!![t, -1; 1, 0], by rw [Matrix.det_fin_two_of]; simp⟩
 
 @[simp] theorem companion_coe (t : ZMod ℓ) :
     ((companion t : Matrix.SpecialLinearGroup (Fin 2) (ZMod ℓ)) :

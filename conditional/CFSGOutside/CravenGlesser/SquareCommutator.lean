@@ -92,7 +92,7 @@ theorem sqComm_central {d : G} (hd : d ∈ sqCommSubgroup G) (g : G) : g * d = d
     rintro _ ⟨x, rfl⟩
     rw [SetLike.mem_coe, mem_centralizer_iff]
     rintro h rfl
-    have hconj : x * h * x⁻¹ ∈ sqCommSubgroup G := Normal.conj_mem inferInstance h hd x
+    have hconj : x * h * x⁻¹ ∈ sqCommSubgroup G := Normal.conj_mem h hd x
     have heq := hfix _ hconj
     rw [map_mul, map_mul, map_inv, hfix h hd] at heq
     have h1 : ψ x * h = x * h * x⁻¹ * ψ x := by rw [← heq]; group

@@ -324,17 +324,25 @@ noncomputable def levelChk (D : DempData) (l : Nat) : Bool :=
       (Nat.beq (vecB D.rm (D.bvL l) (D.S g)) (D.bvL l)) (Nat.ble (D.frL (Nat.succ l)) g)))))))))))
   (D.oszL l)
 
-/-- Corpus: `CFSG.KC.ThDemp.resChk`, Certificates/Data/Kernel/ThDemp/Defs.lean:131. -/
+/-- Corpus: `CFSG.KC.ThDemp.resEnt`, Certificates/Data/Kernel/ThDemp/Defs.lean:131 (AxiomMath/CFSG @ b74053f). -/
+noncomputable def resEnt (D : DempData) (l i g : Nat) : Bool :=
+  (fun e => (fun z => andB (Nat.blt z (D.oszL l))
+      (andB (allBelow (Nat.sub (Nat.sub D.L l) (nat_lit 1)) (nat_lit 1) (fun q =>
+          Nat.blt (bitsN e (Nat.mul (nat_lit 8) (Nat.succ q)) (nat_lit 8))
+            (D.oszL (Nat.add (Nat.add l (nat_lit 1)) q))))
+        (Nat.beq (D.mul (D.T l i) (D.S g)) (D.sift l e (D.T l z)))))
+      (Nat.land e (nat_lit 255)))
+    (lget (lgetL D.res l) (Nat.add (Nat.mul i (Nat.sub D.npr (D.frL l))) (Nat.sub g (D.frL l))))
+
+/-- Corpus: `CFSG.KC.ThDemp.resChkR`, Certificates/Data/Kernel/ThDemp/Defs.lean:140 (AxiomMath/CFSG @ b74053f). -/
+noncomputable def resChkR (D : DempData) (l g0 m : Nat) : Bool :=
+  allBelow (Nat.mul (D.oszL l) m)
+    (Nat.add (Nat.shiftRight (Nat.mul (D.oszL l) m) (nat_lit 6)) (nat_lit 1))
+    (fun p => resEnt D l (Nat.div p m) (Nat.add g0 (Nat.mod p m)))
+
+/-- Corpus: `CFSG.KC.ThDemp.resChk`, Certificates/Data/Kernel/ThDemp/Defs.lean:145 (AxiomMath/CFSG @ b74053f). -/
 noncomputable def resChk (D : DempData) (l : Nat) : Bool :=
-  (fun n m => allBelow (Nat.mul n m) (Nat.add (Nat.shiftRight (Nat.mul n m) (nat_lit 6)) (nat_lit 1))
-    (fun p => (fun i g e => (fun z => andB (Nat.blt z n)
-        (andB (allBelow (Nat.sub (Nat.sub D.L l) (nat_lit 1)) (nat_lit 1) (fun q =>
-            Nat.blt (bitsN e (Nat.mul (nat_lit 8) (Nat.succ q)) (nat_lit 8))
-              (D.oszL (Nat.add (Nat.add l (nat_lit 1)) q))))
-          (Nat.beq (D.mul (D.T l i) (D.S g)) (D.sift l e (D.T l z)))))
-        (Nat.land e (nat_lit 255)))
-      (Nat.div p m) (Nat.add (D.frL l) (Nat.mod p m)) (lget (lgetL D.res l) p)))
-  (D.oszL l) (Nat.sub D.npr (D.frL l))
+  resChkR D l (D.frL l) (Nat.sub D.npr (D.frL l))
 
 /-- Corpus: `CFSG.KC.ThDemp.shapeChk`, Certificates/Data/Kernel/ThDemp/Defs.lean:142. -/
 noncomputable def shapeChk (D : DempData) : Bool :=
@@ -348,10 +356,10 @@ noncomputable def levelsChk (D : DempData) : Bool :=
   andB (levelChk D 0) (andB (levelChk D 1) (andB (levelChk D 2) (andB (levelChk D 3)
     (andB (levelChk D 4) (levelChk D 5)))))
 
-/-- Corpus: `CFSG.KC.ThDemp.dempChk`, Certificates/Data/Kernel/ThDemp/Defs.lean:152. -/
+/-- Corpus: `CFSG.KC.ThDemp.dempChk`, Certificates/Data/Kernel/ThDemp/Defs.lean:158 (AxiomMath/CFSG @ b74053f). -/
 noncomputable def dempChk (D : DempData) : Bool :=
   andB (slpChk D) (andB (shapeChk D) (andB (levelsChk D)
-  (andB (resChk D 0) (andB (resChk D 1) (andB (resChk D 2) (andB (resChk D 3)
+  (andB (resChkR D 0 (nat_lit 0) (nat_lit 2)) (andB (resChk D 1) (andB (resChk D 2) (andB (resChk D 3)
     (andB (resChk D 4) (resChk D 5))))))))
 
 end CFSGOutside.Corpus.Th.KC.ThDemp
@@ -547,32 +555,67 @@ noncomputable def invChk : Bool :=
     (fun l ih => andB (allBelow (D.oszL l) (nat_lit 1) (fun i =>
       Nat.beq (D.mul (D.T l i) (O.TI l i)) D.ONE)) ih) (nat_lit 3)
 
-/-- Corpus: `CFSG.KC.ThDemp.xS4`, Certificates/Data/Kernel/ThDemp/Orb.lean:163. -/
-noncomputable def xS4 (P : Nat) : Nat :=
-  strictN (stackN (nat_lit 1280) (nat_lit 32) (fun y5 => mulB (cR (nat_lit 5)) D.rm P (D.T 5 y5))) fun S5 =>
-    stackN (nat_lit 40960) (nat_lit 16) (fun y4 => mulB (cR (nat_lit 160)) D.rm S5 (D.T 4 y4))
+/-- Corpus: `CFSG.KC.ThDemp.mulCol`, Certificates/Data/Kernel/ThDemp/Orb.lean:163 (AxiomMath/CFSG @ b74053f). -/
+noncomputable def mulCol (c rm A B : Nat) : Nat :=
+  Nat.rec (motive := fun _ => Nat) (nat_lit 0)
+    (fun k acc => Nat.xor acc (Nat.mul (Nat.land (Nat.shiftRight A k) c)
+      (Nat.land (Nat.shiftRight B (Nat.mul k (nat_lit 256))) rm))) (nat_lit 248)
 
-/-- Corpus: `CFSG.KC.ThDemp.xBat`, Certificates/Data/Kernel/ThDemp/Orb.lean:167. -/
+/-- Corpus: `CFSG.KC.ThDemp.xS4`, Certificates/Data/Kernel/ThDemp/Orb.lean:168 (AxiomMath/CFSG @ b74053f). -/
+noncomputable def xS4 (P : Nat) : Nat :=
+  strictN (stackN (nat_lit 1280) (nat_lit 32) (fun y5 => mulCol (cR (nat_lit 5)) D.rm P (D.T 5 y5))) fun S5 =>
+    stackN (nat_lit 40960) (nat_lit 16) (fun y4 => mulCol (cR (nat_lit 160)) D.rm S5 (D.T 4 y4))
+
+/-- Corpus: `CFSG.KC.ThDemp.xBat`, Certificates/Data/Kernel/ThDemp/Orb.lean:172 (AxiomMath/CFSG @ b74053f). -/
 noncomputable def xBat (P : Nat) : List Nat :=
   strictL (cR (nat_lit 2560)) fun c2560 => strictL (xS4 D P) fun S4 =>
-    (List.range (nat_lit 24)).map (fun y3 => mulB c2560 D.rm S4 (D.T 3 y3))
+    (List.range (nat_lit 24)).map (fun y3 => mulCol c2560 D.rm S4 (D.T 3 y3))
 
-/-- Corpus: `CFSG.KC.ThDemp.yBat`, Certificates/Data/Kernel/ThDemp/Orb.lean:171. -/
+/-- Corpus: `CFSG.KC.ThDemp.yBat`, Certificates/Data/Kernel/ThDemp/Orb.lean:176 (AxiomMath/CFSG @ b74053f). -/
 noncomputable def yBat (P : Nat) : List Nat :=
   strictL (cR (nat_lit 5)) fun c5 => strictL (cR (nat_lit 155)) fun c155 =>
   strictL (cR (nat_lit 4650)) fun c4650 =>
-    strictL (stackN (nat_lit 1280) (nat_lit 31) (fun y0 => mulB c5 D.rm P (O.TI 0 y0))) fun S0 =>
-    strictL (stackN (nat_lit 39680) (nat_lit 30) (fun y1 => mulB c155 D.rm S0 (O.TI 1 y1))) fun S1 =>
-    (List.range (nat_lit 28)).map (fun y2 => mulB c4650 D.rm S1 (O.TI 2 y2))
+    strictL (stackN (nat_lit 1280) (nat_lit 31) (fun y0 => mulCol c5 D.rm P (O.TI 0 y0))) fun S0 =>
+    strictL (stackN (nat_lit 39680) (nat_lit 30) (fun y1 => mulCol c155 D.rm S0 (O.TI 1 y1))) fun S1 =>
+    (List.range (nat_lit 28)).map (fun y2 => mulCol c4650 D.rm S1 (O.TI 2 y2))
 
-/-- Corpus: `CFSG.KC.ThDemp.yKeys`, Certificates/Data/Kernel/ThDemp/Orb.lean:178. -/
-noncomputable def yKeys (W : List Nat) : Nat :=
-  strictN (repN D.rm (nat_lit 1280) (nat_lit 10) (nat_lit 930)) fun L248 =>
-  strictN (repN m63 (nat_lit 1280) (nat_lit 10) (nat_lit 930)) fun L63 =>
-  stackN (nat_lit 59520) (nat_lit 28) (fun y2 => packD (nat_lit 10) (keyB L248 L63 (lget W y2)))
+/-- Corpus: `CFSG.KC.ThDemp.yS1`, Certificates/Data/Kernel/ThDemp/Orb.lean:183 (AxiomMath/CFSG @ b74053f). -/
+noncomputable def yS1 (P : Nat) : Nat :=
+  strictN (stackN (nat_lit 1280) (nat_lit 31) (fun y0 => mulCol (cR (nat_lit 5)) D.rm P (O.TI 0 y0))) fun Q =>
+  strictN (stackN (nat_lit 256) (nat_lit 155) (fun j =>
+    Nat.land (Nat.shiftRight Q (Nat.add (Nat.mul (nat_lit 1280) (Nat.mod j (nat_lit 31)))
+      (Nat.mul (nat_lit 256) (Nat.div j (nat_lit 31))))) D.rm)) fun S0 =>
+  stackN (nat_lit 39680) (nat_lit 30) (fun y1 => mulCol (cR (nat_lit 155)) D.rm S0 (O.TI 1 y1))
 
-/-- Corpus: `CFSG.KC.ThDemp.kyChk`, Certificates/Data/Kernel/ThDemp/Orb.lean:183. -/
-noncomputable def kyChk (i : Nat) : Bool := Nat.beq (yKeys D (yBat D O (pt D O i))) (lget O.ky i)
+/-- Corpus: `CFSG.KC.ThDemp.yRowK`, Certificates/Data/Kernel/ThDemp/Orb.lean:190 (AxiomMath/CFSG @ b74053f). -/
+noncomputable def yRowK (P k : Nat) : Nat :=
+  strictN (yS1 D O P) fun S =>
+  strictN (Nat.sub (Nat.shiftLeft (nat_lit 1) (nat_lit 7936)) (nat_lit 1)) fun M =>
+  stackN (nat_lit 7936) (nat_lit 30) (fun y1 =>
+    Nat.land (Nat.shiftRight S (Nat.add (Nat.mul (nat_lit 39680) y1) (Nat.mul (nat_lit 7936) k))) M)
+
+/-- Corpus: `CFSG.KC.ThDemp.packE`, Certificates/Data/Kernel/ThDemp/Orb.lean:196 (AxiomMath/CFSG @ b74053f). -/
+noncomputable def packE (d : Nat) : Nat → Nat :=
+  Nat.rec (motive := fun _ => Nat → Nat) (fun Z => Nat.land Z m64)
+    (fun k ih Z => (fun h => Nat.lor (ih (Nat.land Z (Nat.sub (Nat.shiftLeft (nat_lit 1) (Nat.mul (nat_lit 256) h)) (nat_lit 1))))
+      (Nat.shiftLeft (ih (Nat.shiftRight Z (Nat.mul (nat_lit 256) h))) (Nat.mul (nat_lit 64) h)))
+      (Nat.shiftLeft (nat_lit 1) k)) d
+
+/-- Corpus: `CFSG.KC.ThDemp.yKeysD`, Certificates/Data/Kernel/ThDemp/Orb.lean:202 (AxiomMath/CFSG @ b74053f). -/
+noncomputable def yKeysD (P : Nat) : Nat :=
+  strictN (cR (nat_lit 930)) fun c930 =>
+  strictN (repN m63 (nat_lit 256) (nat_lit 10) (nat_lit 930)) fun L63 =>
+  strictN (yRowK D O P (nat_lit 0)) fun R0 => strictN (yRowK D O P (nat_lit 1)) fun R1 =>
+  strictN (yRowK D O P (nat_lit 2)) fun R2 => strictN (yRowK D O P (nat_lit 3)) fun R3 =>
+  strictN (yRowK D O P (nat_lit 4)) fun R4 =>
+  stackN (nat_lit 59520) (nat_lit 28) (fun y2 => strictN (O.TI 2 y2) fun T =>
+    strictN (mulCol c930 D.rm R0 T) fun b0 => strictN (mulCol c930 D.rm R1 T) fun b1 =>
+    strictN (mulCol c930 D.rm R2 T) fun b2 => strictN (mulCol c930 D.rm R3 T) fun b3 =>
+    strictN (mulCol c930 D.rm R4 T) fun b4 =>
+    packE (nat_lit 10) (fold64 L63 (subX [b0, b1, b2, b3, b4] (nat_lit 0))))
+
+/-- Corpus: `CFSG.KC.ThDemp.kyChk`, Certificates/Data/Kernel/ThDemp/Orb.lean:214 (AxiomMath/CFSG @ b74053f). -/
+noncomputable def kyChk (i : Nat) : Bool := Nat.beq (yKeysD D O (pt D O i)) (lget O.ky i)
 
 /-- Corpus: `CFSG.KC.ThDemp.xKeys`, Certificates/Data/Kernel/ThDemp/Orb.lean:185. -/
 noncomputable def xKeys (P y3 : Nat) : Nat :=
@@ -617,27 +660,60 @@ noncomputable def xPt (Z : List Nat) (x : Nat) : Nat :=
 noncomputable def yPt (W : List Nat) (y : Nat) : Nat :=
   ptAt (lget W (Nat.div y (nat_lit 930))) (Nat.mod y (nat_lit 930))
 
-/-- Corpus: `CFSG.KC.ThDemp.pairOK`, Certificates/Data/Kernel/ThDemp/Orb.lean:221. -/
-noncomputable def pairOK (Z W : List Nat) (x e : Nat) : Bool :=
+/-- Corpus: `CFSG.KC.ThDemp.mul5L`, Certificates/Data/Kernel/ThDemp/Orb.lean:252 (AxiomMath/CFSG @ b74053f). -/
+noncomputable def mul5L (A B : Nat) : Nat := strictN B fun B' => mulCol (cR (nat_lit 5)) D.rm A B'
+
+/-- Corpus: `CFSG.KC.ThDemp.xD1`, Certificates/Data/Kernel/ThDemp/Orb.lean:254 (AxiomMath/CFSG @ b74053f). -/
+noncomputable def xD1 (P a : Nat) : Nat := mul5L D P (D.T 5 a)
+
+/-- Corpus: `CFSG.KC.ThDemp.xD2`, Certificates/Data/Kernel/ThDemp/Orb.lean:256 (AxiomMath/CFSG @ b74053f). -/
+noncomputable def xD2 (P a b : Nat) : Nat := strictN (xD1 D P a) fun Q => mul5L D Q (D.T 4 b)
+
+/-- Corpus: `CFSG.KC.ThDemp.xD3`, Certificates/Data/Kernel/ThDemp/Orb.lean:258 (AxiomMath/CFSG @ b74053f). -/
+noncomputable def xD3 (P a b c : Nat) : Nat := strictN (xD2 D P a b) fun Q => mul5L D Q (D.T 3 c)
+
+/-- Corpus: `CFSG.KC.ThDemp.xD`, Certificates/Data/Kernel/ThDemp/Orb.lean:260 (AxiomMath/CFSG @ b74053f). -/
+noncomputable def xD (P x : Nat) : Nat :=
+  strictN (Nat.mod (Nat.mod x (nat_lit 512)) (nat_lit 32)) fun a =>
+  strictN (Nat.div (Nat.mod x (nat_lit 512)) (nat_lit 32)) fun b =>
+  strictN (Nat.div x (nat_lit 512)) fun c => xD3 D P a b c
+
+/-- Corpus: `CFSG.KC.ThDemp.yD1`, Certificates/Data/Kernel/ThDemp/Orb.lean:265 (AxiomMath/CFSG @ b74053f). -/
+noncomputable def yD1 (P a : Nat) : Nat := mul5L D P (O.TI 0 a)
+
+/-- Corpus: `CFSG.KC.ThDemp.yD2`, Certificates/Data/Kernel/ThDemp/Orb.lean:267 (AxiomMath/CFSG @ b74053f). -/
+noncomputable def yD2 (P a b : Nat) : Nat := strictN (yD1 D O P a) fun Q => mul5L D Q (O.TI 1 b)
+
+/-- Corpus: `CFSG.KC.ThDemp.yD3`, Certificates/Data/Kernel/ThDemp/Orb.lean:269 (AxiomMath/CFSG @ b74053f). -/
+noncomputable def yD3 (P a b c : Nat) : Nat := strictN (yD2 D O P a b) fun Q => mul5L D Q (O.TI 2 c)
+
+/-- Corpus: `CFSG.KC.ThDemp.yD`, Certificates/Data/Kernel/ThDemp/Orb.lean:271 (AxiomMath/CFSG @ b74053f). -/
+noncomputable def yD (P y : Nat) : Nat :=
+  strictN (Nat.mod (Nat.mod y (nat_lit 930)) (nat_lit 31)) fun a =>
+  strictN (Nat.div (Nat.mod y (nat_lit 930)) (nat_lit 31)) fun b =>
+  strictN (Nat.div y (nat_lit 930)) fun c => yD3 D O P a b c
+
+/-- Corpus: `CFSG.KC.ThDemp.pairOK`, Certificates/Data/Kernel/ThDemp/Orb.lean:276 (AxiomMath/CFSG @ b74053f). -/
+noncomputable def pairOK (Z W : Nat → Nat) (x e : Nat) : Bool :=
   (fun y G => andB (Nat.blt x (nat_lit 12288)) (andB (Nat.blt y (nat_lit 26040))
-      (combChk D.rm (xPt Z x) (yPt W y) G)))
+      (combChk D.rm (Z x) (W y) G)))
     (Nat.shiftRight e (nat_lit 25)) (bitsN e (nat_lit 0) (nat_lit 25))
 
-/-- Corpus: `CFSG.KC.ThDemp.groupRun`, Certificates/Data/Kernel/ThDemp/Orb.lean:226. -/
-noncomputable def groupRun (Z W : List Nat) (x : Nat) (es : List Nat) : Nat → Nat :=
+/-- Corpus: `CFSG.KC.ThDemp.groupRun`, Certificates/Data/Kernel/ThDemp/Orb.lean:281 (AxiomMath/CFSG @ b74053f). -/
+noncomputable def groupRun (Z W : Nat → Nat) (x : Nat) (es : List Nat) : Nat → Nat :=
   List.rec (motive := fun _ => Nat → Nat) (fun prev => prev)
     (fun e _ ih prev => (fun c => Bool.rec (motive := fun _ => Nat) (nat_lit 0) (ih c)
       (andB (Nat.blt prev c) (pairOK D Z W x e)))
       (Nat.succ (Nat.add (Nat.shiftRight e (nat_lit 25)) (Nat.mul (nat_lit 32768) x)))) es
 
-/-- Corpus: `CFSG.KC.ThDemp.groupsRun`, Certificates/Data/Kernel/ThDemp/Orb.lean:232. -/
-noncomputable def groupsRun (Z W : List Nat) (gs : List (List Nat)) : Nat → Nat :=
+/-- Corpus: `CFSG.KC.ThDemp.groupsRun`, Certificates/Data/Kernel/ThDemp/Orb.lean:287 (AxiomMath/CFSG @ b74053f). -/
+noncomputable def groupsRun (Z W : Nat → Nat) (gs : List (List Nat)) : Nat → Nat :=
   List.rec (motive := fun _ => Nat → Nat) (fun prev => prev)
     (fun g _ ih prev => (fun r => Bool.rec (motive := fun _ => Nat) (nat_lit 0) (ih r) (Nat.blt (nat_lit 0) r))
       (groupRun D Z W (lget g 0) g.tail prev)) gs
 
-/-- Corpus: `CFSG.KC.ThDemp.batchesRun`, Certificates/Data/Kernel/ThDemp/Orb.lean:237. -/
-noncomputable def batchesRun (Z W : List Nat) (bs : List (List (List Nat))) : Nat → Nat :=
+/-- Corpus: `CFSG.KC.ThDemp.batchesRun`, Certificates/Data/Kernel/ThDemp/Orb.lean:292 (AxiomMath/CFSG @ b74053f). -/
+noncomputable def batchesRun (Z W : Nat → Nat) (bs : List (List (List Nat))) : Nat → Nat :=
   List.rec (motive := fun _ => Nat → Nat) (fun prev => prev)
     (fun gs _ ih prev => (fun r => Bool.rec (motive := fun _ => Nat) (nat_lit 0) (ih r) (Nat.blt (nat_lit 0) r))
       (groupsRun D Z W gs prev)) bs
@@ -648,10 +724,13 @@ noncomputable def pairsLen (bs : List (List (List Nat))) : Nat :=
     (fun gs _ ih => Nat.add (List.rec (motive := fun _ => Nat) (nat_lit 0)
       (fun g _ ih2 => Nat.add g.tail.length ih2) gs) ih) bs
 
-/-- Corpus: `CFSG.KC.ThDemp.lowChk`, Certificates/Data/Kernel/ThDemp/Orb.lean:247. -/
+/-- Corpus: `CFSG.KC.ThDemp.lowChk`, Certificates/Data/Kernel/ThDemp/Orb.lean:302 (AxiomMath/CFSG @ b74053f). -/
 noncomputable def lowChk (i : Nat) : Bool :=
   (fun bs => andB (Nat.beq (pairsLen bs) (lget O.sb i))
-    (strictB (pt D O i) fun P => Nat.blt (nat_lit 0) (batchesRun D (xBat D P) (yBat D O P) bs (nat_lit 0))))
+    (strictB (pt D O i) fun P => Nat.blt (nat_lit 0) (Bool.rec (motive := fun _ => Nat)
+      (batchesRun D (xD D P) (yD D O P) bs (nat_lit 0))
+      (batchesRun D (xPt (xBat D P)) (yD D O P) bs (nat_lit 0))
+      (Nat.blt (nat_lit 1000) (lget O.sb i)))))
   (lgetL3 O.grp i)
 
 /-- Corpus: `CFSG.KC.ThDemp.gen`, Certificates/Data/Kernel/ThDemp/Orb.lean:252. -/

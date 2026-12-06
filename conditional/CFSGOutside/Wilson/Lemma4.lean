@@ -36,7 +36,7 @@ theorem isSylowOf_inf_of_isSubnormal (S : Sylow p G) {H : Subgroup G} (hH : H.Is
   induction hH with
   | top =>
     rw [inf_top_eq, ABGLocalTools.isSylowOf_iff]
-    exact ⟨le_top, S.isPGroup', by rw [Subgroup.relIndex_top_right]; exact S.not_dvd_index⟩
+    exact ⟨le_top, S.isPGroup, by rw [Subgroup.relIndex_top_right]; exact S.not_dvd_index⟩
   | step H K hHK hK hN ih =>
     have h := ih.inf_of_le_normalizer hHK
       ((Subgroup.normal_subgroupOf_iff_le_normalizer hHK).mp hN)
@@ -246,7 +246,7 @@ theorem lemma4 [Schreier] (hCFSG : TauCeti.ClassificationStatement.{0}) {H : Typ
   have hYsol : Group.IsSolvable (Y ⧸ layer Y) := by
     rw [isSolvable_def]
     refine ⟨k, ?_⟩
-    rw [← map_derivedSeries_eq (QuotientGroup.mk'_surjective (layer Y)) k, eq_bot_iff]
+    rw [← Subgroup.map_derivedSeries_eq (QuotientGroup.mk'_surjective (layer Y)) k, eq_bot_iff]
     rintro _ ⟨z, hz, rfl⟩
     exact (QuotientGroup.eq_one_iff z).mpr (hk hz)
   -- the subgroups `K₁ = R` and `K₂ = preimage of E(Y)`

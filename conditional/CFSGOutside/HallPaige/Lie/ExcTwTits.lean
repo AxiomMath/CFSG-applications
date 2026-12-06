@@ -543,9 +543,9 @@ noncomputable def titsGF : TauCeti.TitsSystem (GF t K σ) where
       funext a
       exact (hΦ a).symm
     change Subgroup.closure (Set.range fun a => θ t K σ hp (t.orbitReflection a)) = ⊤
-    rw [this, ← MonoidHom.map_closure, CoxeterSystem.subgroup_closure_range_simple,
+    rw [this, ← MonoidHom.map_closure, CoxeterSystem.subgroupClosure_range_simple,
       Subgroup.map_top_of_surjective _ Φ.surjective]
-  exists_simpleRep_sq_mem := by
+  exists_simpleRep_mul_self_mem := by
     rintro _ ⟨a, rfl⟩
     have ha := orbitReflection_mem' t a
     refine ⟨nrep (σ := σ) ha, (θ_of_mem ha).symm, ?_⟩

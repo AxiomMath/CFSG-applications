@@ -71,6 +71,7 @@ theorem exists_equiv_quotient_common_rep [Finite K] (A B : Subgroup K)
     have := Nat.card_mono (Set.toFinite _) hsub
     rw [card_preimage_mk_eq, card_preimage_mk_eq, Nat.card_eq_card_toFinset, Nat.card_eq_card_toFinset,
       hAB] at this
+    simp only [Finset.toFinset_coe] at this
     simpa using Nat.le_of_mul_le_mul_left this hpos
   have hcard : Nat.card (K ⧸ A) = Nat.card (K ⧸ B) := by
     have h1 := Subgroup.card_eq_card_quotient_mul_card_subgroup A

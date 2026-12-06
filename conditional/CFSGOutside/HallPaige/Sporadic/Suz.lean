@@ -49,106 +49,106 @@ theorem ok_elem_12 : cert.elemOK 12 = true := by decide +kernel
 
 theorem ok_elem_13 : cert.elemOK 13 = true := by decide +kernel
 
-theorem ok_rel_0 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 0 []).map code) = true := by
+theorem ok_rel_0 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 0 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_1 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 1 []).map code) = true := by
+theorem ok_rel_1 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 1 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_2 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 2 []).map code) = true := by
+theorem ok_rel_2 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 2 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_3 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 3 []).map code) = true := by
+theorem ok_rel_3 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 3 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_4 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 4 []).map code) = true := by
+theorem ok_rel_4 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 4 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_5 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 5 []).map code) = true := by
+theorem ok_rel_5 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 5 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_6 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 6 []).map code) = true := by
+theorem ok_rel_6 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 6 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_7 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 7 []).map code) = true := by
+theorem ok_rel_7 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 7 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_8 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 8 []).map code) = true := by
+theorem ok_rel_8 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 8 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_9 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 9 []).map code) = true := by
+theorem ok_rel_9 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 9 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_10 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 10 []).map code) = true := by
+theorem ok_rel_10 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 10 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_11 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 11 []).map code) = true := by
+theorem ok_rel_11 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 11 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_12 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 12 []).map code) = true := by
+theorem ok_rel_12 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 12 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_13 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 13 []).map code) = true := by
+theorem ok_rel_13 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 13 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_14 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 14 []).map code) = true := by
+theorem ok_rel_14 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 14 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_15 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 15 []).map code) = true := by
+theorem ok_rel_15 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 15 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_16 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 16 []).map code) = true := by
+theorem ok_rel_16 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 16 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_17 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 17 []).map code) = true := by
+theorem ok_rel_17 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 17 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_18 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 18 []).map code) = true := by
+theorem ok_rel_18 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 18 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_19 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 19 []).map code) = true := by
+theorem ok_rel_19 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 19 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_20 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 20 []).map code) = true := by
+theorem ok_rel_20 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 20 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_21 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 21 []).map code) = true := by
+theorem ok_rel_21 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 21 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_22 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 22 []).map code) = true := by
+theorem ok_rel_22 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 22 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_23 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 23 []).map code) = true := by
+theorem ok_rel_23 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 23 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_24 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 24 []).map code) = true := by
+theorem ok_rel_24 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 24 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_25 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 25 []).map code) = true := by
+theorem ok_rel_25 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 25 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_26 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 26 []).map code) = true := by
+theorem ok_rel_26 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 26 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_27 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 27 []).map code) = true := by
+theorem ok_rel_27 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 27 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_28 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 28 []).map code) = true := by
+theorem ok_rel_28 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 28 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_29 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 29 []).map code) = true := by
+theorem ok_rel_29 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 29 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_30 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 30 []).map code) = true := by
+theorem ok_rel_30 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 30 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_31 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 31 []).map code) = true := by
+theorem ok_rel_31 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 31 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_32 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 32 []).map code) = true := by
+theorem ok_rel_32 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 32 []).map PermKit.code) = true := by
   decide +kernel
 
-theorem ok_rel_33 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 33 []).map code) = true := by
+theorem ok_rel_33 : cert.relOK ((TauCeti.SporadicName.Suz.presentation.relators.getD 33 []).map PermKit.code) = true := by
   decide +kernel
 
 theorem ok_trans : cert.transOK TauCeti.SporadicName.Suz.presentation.generatorCount = true := by decide +kernel

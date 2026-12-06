@@ -75,7 +75,7 @@ theorem coxeterMatrix_perm (i j : Fin t.tag.rank) :
     (coxeterMatrix (isFiniteType_cartan t.tag)).M (t.perm i)
         (t.perm j) =
       (coxeterMatrix (isFiniteType_cartan t.tag)).M i j := by
-  simp only [coxeterMatrix, TauCeti.coxeterMatrixOfCartanMatrix_apply,
+  simp only [coxeterMatrix, coxeterMatrixOfCartanMatrix_apply,
     cartan_mul_cartan_perm]
 
 section

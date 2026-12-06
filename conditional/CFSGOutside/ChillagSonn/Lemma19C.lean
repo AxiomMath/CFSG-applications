@@ -124,7 +124,7 @@ theorem exists_sylow_sup [FrattiniElementaryQuotient.{0}] (hG : SylowMetacyclic 
   have hq2 : q ≠ 2 := fun h => by
     rw [h] at hqN
     exact Nat.not_even_iff_odd.mpr hodd (even_iff_two_dvd.mpr hqN)
-  have hR'p : IsPGroup q ((R : Subgroup A).map A.subtype) := R.isPGroup'.map _
+  have hR'p : IsPGroup q ((R : Subgroup A).map A.subtype) := R.isPGroup.map _
   obtain ⟨P, hRP⟩ := hR'p.exists_le_sylow
   obtain ⟨Q₀, hQ₀⟩ := exists_sylow_map_eq_inf P N
   have hNpos : Nat.card N ≠ 0 := Nat.card_pos.ne'
@@ -163,7 +163,7 @@ theorem exists_sylow_sup [FrattiniElementaryQuotient.{0}] (hG : SylowMetacyclic 
     omega
   have h₁ : P₁ ≠ ⊥ := fun h => hpow_ne _ hNpos hqN (by rw [← hcard₁, h, Subgroup.card_bot])
   have h₂ : P₂ ≠ ⊥ := fun h => hpow_ne _ hApos hqA (by rw [← hcard₂, h, Subgroup.card_bot])
-  have hPp : IsPGroup q (P : Subgroup G) := P.isPGroup'
+  have hPp : IsPGroup q (P : Subgroup G) := P.isPGroup
   have hPm : IsMetacyclic (P : Subgroup G) := hG.isMetacyclic_of_isPGroup P hPp
   have hs : P₁ ⊔ P₂ = ⊤ := by rw [sup_comm]; exact hsup₁₂
   have hi : P₁ ⊓ P₂ = ⊥ := by rw [inf_comm]; exact hinf₁₂
@@ -224,7 +224,7 @@ theorem sylow_claims [FrattiniElementaryQuotient.{0}] (hG : SylowMetacyclic G) (
       · exact N.mul_mem ((inferInstance : N.Normal).conj_mem x hx.2 a) (N.inv_mem hx.2)
       · obtain ⟨a', ha', rfl⟩ := ha
         refine htriv _ a'.2 ?_ x hx.2
-        obtain ⟨k, hk⟩ := R.isPGroup' ⟨a', ha'⟩
+        obtain ⟨k, hk⟩ := R.isPGroup ⟨a', ha'⟩
         exact ⟨k, by simpa using congrArg Subtype.val (congrArg Subtype.val hk)⟩
     rw [hcop, Subgroup.mem_bot] at hc
     calc a * x = (a * x * a⁻¹ * x⁻¹) * (x * a) := by group

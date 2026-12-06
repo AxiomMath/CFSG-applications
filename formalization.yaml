@@ -4,7 +4,7 @@ version: "v0.4"
 project:
   name: "Beyond the classification"
   description: >-
-    Published theorems from outside the classification of finite simple groups, formalized in Lean 4 on top of the CFSG corpus (AxiomMath/CFSG at commit 69cb972). Each result is given conditionally on the corpus theorems it uses and unconditionally against the corpus.
+    Published theorems from outside the classification of finite simple groups, formalized in Lean 4 on top of the CFSG corpus (AxiomMath/CFSG at commit b74053f). Each result is given conditionally on the corpus theorems it uses and unconditionally against the corpus.
   authors:
     - "Axiom Math"
   responsible_maintainers:
@@ -114,7 +114,7 @@ sources:
     relationship: formalizes
 
 related_formalizations:
-  - id: "https://github.com/AxiomMath/CFSG/tree/69cb972f587a3ecc035e092253167ff2e303c962"
+  - id: "https://github.com/AxiomMath/CFSG/tree/b74053fde8c09f763d5537cedc5270ef8a8676b0"
     relationship: builds-on
     note: "The conditional versions take corpus theorems as hypotheses; their statements are copied verbatim into conditional/CFSGOutside/Corpus."
 

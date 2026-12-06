@@ -29,7 +29,7 @@ noncomputable def piSylow : Sylow p (ι → H) :=
     (by
       intro x
       have hx : ∀ i, ∃ k : ℕ, (x : ι → H) i ^ (p ^ k) = 1 := fun i => by
-        obtain ⟨k, hk⟩ := S.isPGroup' ⟨(x : ι → H) i, (mem_piSub ι S).1 x.2 i⟩
+        obtain ⟨k, hk⟩ := S.isPGroup ⟨(x : ι → H) i, (mem_piSub ι S).1 x.2 i⟩
         exact ⟨k, congrArg Subtype.val hk⟩
       choose k hk using hx
       refine ⟨∑ i, k i, Subtype.ext (funext fun i => ?_)⟩
@@ -41,7 +41,7 @@ noncomputable def piSylow : Sylow p (ι → H) :=
     (by
       rw [piSub, index_pi]
       intro h
-      obtain ⟨i, -, hi⟩ := (Prime.dvd_finset_prod_iff (Nat.Prime.prime hp.out) _).1 h
+      obtain ⟨i, -, hi⟩ := (Prime.dvd_finsetProd_iff (Nat.Prime.prime hp.out) _).1 h
       exact S.not_dvd_index hi)
 
 @[simp] lemma coe_piSylow : (piSylow ι S : Subgroup (ι → H)) = piSub ι S := rfl

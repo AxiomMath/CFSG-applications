@@ -5,16 +5,16 @@ defaultTargets = ["CFSGOutside"]
 autoImplicit = false
 relaxedAutoImplicit = false
 
-# Same Mathlib and TauCeti revisions as AxiomMath/CFSG at 69cb972, so that `unconditional/` can import both.
+# Same Mathlib and TauCeti revisions as AxiomMath/CFSG at b74053f, so that `unconditional/` can import both.
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "b63f6e8a68d220e3b3bc4f3792bb53650d375f24"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 [[require]]
 name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
-rev = "6e0c6acab5f4c6f42e5f5bab9bd5e4e84f74c380"
+rev = "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
 
 [[lean_lib]]
 name = "CFSGOutside"

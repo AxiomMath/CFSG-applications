@@ -21,8 +21,8 @@ variable (SA : Sylow p A) (SB : Sylow p B)
 noncomputable def prodSylow : Sylow p (A × B) :=
   IsPGroup.toSylow (P := (SA : Subgroup A).prod SB) (by
       rintro ⟨⟨a, b⟩, ha, hb⟩
-      obtain ⟨i, hi⟩ := SA.isPGroup' ⟨a, ha⟩
-      obtain ⟨j, hj⟩ := SB.isPGroup' ⟨b, hb⟩
+      obtain ⟨i, hi⟩ := SA.isPGroup ⟨a, ha⟩
+      obtain ⟨j, hj⟩ := SB.isPGroup ⟨b, hb⟩
       refine ⟨i + j, Subtype.ext (Prod.ext ?_ ?_)⟩
       · have := congrArg Subtype.val hi
         simp only [SubmonoidClass.coe_pow, OneMemClass.coe_one] at this ⊢

@@ -437,7 +437,7 @@ lemma exists_char_not_npc [ThompsonElementaryNormalPComplement.{0}] (hp2 : p ≠
           rw [hcomm, Subgroup.map_map]
       _ = J := by rw [he]
   have hZne : Z ≠ ⊥ := by
-    haveI := IsPGroup.center_nontrivial P.isPGroup'
+    haveI := IsPGroup.center_nontrivial P.isPGroup
     intro h
     obtain ⟨z, hz⟩ := exists_ne (1 : center (P : Subgroup A))
     have : ((z : (P : Subgroup A)) : A) ∈ Z := ⟨z, z.2, rfl⟩
@@ -445,7 +445,7 @@ lemma exists_char_not_npc [ThompsonElementaryNormalPComplement.{0}] (hp2 : p ≠
     exact hz (Subtype.ext (Subtype.ext this))
   have hJne : J ≠ ⊥ := by
     intro h
-    apply elemThompson_ne_bot (R := (P : Subgroup A)) P.isPGroup'
+    apply elemThompson_ne_bot (R := (P : Subgroup A)) P.isPGroup
     rw [hJ, Subgroup.map_eq_bot_iff_of_injective _ (P : Subgroup A).subtype_injective] at h
     exact h
   by_cases hC : HasNormalPComplement p (centralizer (Z : Set A))
@@ -491,7 +491,7 @@ theorem exists_pSoluble_not_npc [ThompsonElementaryNormalPComplement.{0}] (hp2 :
       have h1 : 1 < Nat.card C := (Subgroup.one_lt_card_iff_ne_bot C).2 hCne
       have h2 : 0 < Nat.card Q := Nat.card_pos
       nlinarith
-    have hCp : IsPGroup p C := P.isPGroup'.to_le hCP
+    have hCp : IsPGroup p C := P.isPGroup.to_le hCP
     have hQ : ¬ NPC p (⊤ : Subgroup Q) := by
       intro hQ
       apply hs
@@ -630,7 +630,7 @@ lemma pSoluble_inf_normalizer_of_isSylowOf {N T : Subgroup G}
     rw [pGen, closure_le]
     rintro x ⟨hx, hpx⟩
     exact mem_of_isPElt_of_coprime_relIndex hTX inf_le_right hcopX hx hpx
-  exact (pSoluble_of_isPGroup (Q.isPGroup'.map N.subtype)).trans hsec
+  exact (pSoluble_of_isPGroup (Q.isPGroup.map N.subtype)).trans hsec
 
 /-- Frattini argument, inside a subgroup `M` containing a normal subgroup `V`. -/
 lemma le_sup_inf_normalizer {V M : Subgroup G} [V.Normal] (hVM : V ≤ M) (Q : Sylow p V) :
@@ -1055,7 +1055,7 @@ theorem pLength_quotient_kernel [ThompsonElementaryNormalPComplement.{0}] [Schre
       exact ⟨q, hq, rfl⟩
     refine ⟨q, hqP.1, fun h => hq1 (Subtype.ext (Subtype.ext h))⟩
   have hzp : IsPElt p z := by
-    obtain ⟨k, hk⟩ := (P₀.isPGroup'.map V.subtype) ⟨z, hzP⟩
+    obtain ⟨k, hk⟩ := (P₀.isPGroup.map V.subtype) ⟨z, hzP⟩
     exact ⟨k, congrArg Subtype.val hk⟩
   have hXh := hX X hXs
   rcases h with _ | k

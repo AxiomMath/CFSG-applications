@@ -528,7 +528,7 @@ def titsRee : TauCeti.TitsSystem (RG K a) where
     have : m = n := Subtype.ext (Subtype.ext hmn)
     subst this
     exact hm
-  exists_simpleRep_sq_mem := by
+  exists_simpleRep_mul_self_mem := by
     rintro _ ⟨j, rfl⟩
     have hj := Corpus.Ree.ReeTag.FixedOrbits.fixedOrbitElement_mem (t := F4) j
     refine ⟨nR hj, rfl, Subgroup.mem_subgroupOf.2 ((mem_RB_iff _).2 ?_)⟩
@@ -669,7 +669,7 @@ theorem wilcoxCriterion_reeGamma (hG : IsGood (RG K a)) : WilcoxCriterion (RG K 
   have hw₀ : s₁ ∉ Subgroup.closure ({s₀} : Set T.WeylGroup) := by
     rw [Subgroup.mem_closure_singleton]
     rintro ⟨k, hk⟩
-    have hsq := T.simple_sq_eq_one hs₀
+    have hsq := T.simple_mul_simple_self hs₀
     rcases Int.even_or_odd' k with ⟨m, rfl | rfl⟩
     · rw [zpow_mul, zpow_two, hsq, one_zpow] at hk
       exact T.simple_ne_one hs₁ hk.symm
@@ -684,7 +684,7 @@ theorem wilcoxCriterion_reeGamma (hG : IsGood (RG K a)) : WilcoxCriterion (RG K 
     exact Corpus.Ree.ReeTag.FixedOrbits.not_dvd_index_reeFixedPosUnipotent (t := F4) (K := K) (a := a)
       (h.trans (Subgroup.index_dvd_of_le (hU.trans (subgroupB_le_parabolic T _ _ _ rfl))))
   · intro w
-    rcases sq_or_mul_sq_of_mem_closure (T.simple_sq_eq_one hs₀) (T.simple_sq_eq_one hs₁)
+    rcases sq_or_mul_sq_of_mem_closure (T.simple_mul_simple_self hs₀) (T.simple_mul_simple_self hs₁)
         (hcl ▸ Subgroup.mem_top w) with h | h
     · exact ⟨1, one_mem _, 1, one_mem _, by simpa using h⟩
     · exact ⟨s₀, Subgroup.subset_closure rfl, 1, one_mem _, by simpa using h⟩

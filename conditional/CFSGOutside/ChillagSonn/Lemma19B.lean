@@ -53,7 +53,7 @@ theorem isCyclic_of_dvd_card [FrattiniElementaryQuotient.{0}] {G : Type} [Group 
     (hr2 : r ≠ 2) (hN : IsPGroup r N) (hrA : r ∣ Nat.card A) : IsCyclic N := by
   obtain ⟨R⟩ : Nonempty (Sylow r A) := inferInstance
   set R' : Subgroup G := (R : Subgroup A).map A.subtype
-  have hR'p : IsPGroup r R' := R.isPGroup'.map _
+  have hR'p : IsPGroup r R' := R.isPGroup.map _
   have hR'1 : R' ≠ ⊥ := by
     intro h
     have hc : Nat.card (R : Subgroup A) = 1 := by

@@ -101,7 +101,7 @@ theorem lab_last_iff (y : TwoA) : lab y = Fin.last 4 ↔ y.1 = tau := by
 
 theorem stabilizer_eq : stabilizer 𝔹 x₀ = Subgroup.centralizer ({tau} : Set 𝔹) := by
   ext g
-  rw [mem_stabilizer_iff, Subgroup.mem_centralizer_singleton_iff, Subtype.ext_iff, smul_val]
+  rw [mem_stabilizer_iff, Subgroup.mem_centralizer_singleton_iff, commute_iff_eq, Subtype.ext_iff, smul_val]
   change g * tau * g⁻¹ = tau ↔ _
   rw [mul_inv_eq_iff_eq_mul]
 
@@ -266,10 +266,10 @@ theorem flow_witness (j l : Fin 5) (hF : 0 < flow j l) :
     refine ⟨1, 1, ?_, ?_, ?_⟩ <;> exact (lab_last_iff _).2 (by simp [smul_val, x₀])
 
 theorem tau_mem : tau ∈ stabilizer 𝔹 x₀ := by
-  rw [stabilizer_eq, Subgroup.mem_centralizer_singleton_iff]
+  rw [stabilizer_eq, Subgroup.mem_centralizer_singleton_iff, commute_iff_eq]
 
 theorem alpha_mem : alpha ∈ stabilizer 𝔹 x₀ := by
-  rw [stabilizer_eq, Subgroup.mem_centralizer_singleton_iff]
+  rw [stabilizer_eq, Subgroup.mem_centralizer_singleton_iff, commute_iff_eq]
   exact tau_comm_alpha.symm
 
 theorem isGood_stabilizer : IsGood (stabilizer 𝔹 x₀) := by

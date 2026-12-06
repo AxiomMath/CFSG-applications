@@ -103,7 +103,7 @@ theorem bruhatCell_subset_mul_self {w : T.WeylGroup} (hw : w * w = 1) :
     · -- `w = w' s = s w'` with `w' = s w` an involution.
       obtain ⟨w', hw'⟩ : ∃ w', w' = s * w := ⟨_, rfl⟩
       have hsw' : s * w' = w := by rw [hw', T.simple_mul_simple_cancel_left hs]
-      have hw's : w' * s = w := by rw [hw', hc, mul_assoc, T.simple_sq_eq_one hs, mul_one]
+      have hw's : w' * s = w := by rw [hw', hc, mul_assoc, T.simple_mul_simple_self hs, mul_one]
       have hw'2 : w' * w' = 1 := by
         have : w' * w' = w' * s * w := by rw [mul_assoc, ← hw']
         rw [this, hw's, hw]
@@ -128,14 +128,14 @@ theorem bruhatCell_subset_mul_self {w : T.WeylGroup} (hw : w * w = 1) :
       have hw'2 : w' * w' = 1 := by
         rw [hw']
         calc s * w * s * (s * w * s) = s * w * (s * s) * w * s := by simp only [mul_assoc]
-          _ = 1 := by rw [T.simple_sq_eq_one hs, mul_one, mul_assoc s w w, hw, mul_one,
-                T.simple_sq_eq_one hs]
+          _ = 1 := by rw [T.simple_mul_simple_self hs, mul_one, mul_assoc s w w, hw, mul_one,
+                T.simple_mul_simple_self hs]
       have hlen : ℓ w' < ℓ w := by omega
       have ih' := ih (ℓ w') (hn ▸ hlen) hw'2 rfl
       have hsw' : s * w' = w * s := by
-        rw [hw', ← mul_assoc, ← mul_assoc, T.simple_sq_eq_one hs, one_mul]
+        rw [hw', ← mul_assoc, ← mul_assoc, T.simple_mul_simple_self hs, one_mul]
       have hsws : s * w' * s = w := by
-        rw [hsw', mul_assoc, T.simple_sq_eq_one hs, mul_one]
+        rw [hsw', mul_assoc, T.simple_mul_simple_self hs, mul_one]
       have hlws : ℓ (w * s) + 1 = ℓ w := by
         have h := T.wordLength_mul_simple_eq_wordLength_simple_mul_inv w hs
         rw [inv_eq_of_mul_eq_one_right hw] at h

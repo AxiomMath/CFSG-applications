@@ -103,7 +103,7 @@ theorem sylow_equiv_map (P : Sylow 2 Y) :
     have hx' : (x : Y) ∈ oddCore Y := by
       have : QuotientGroup.mk' (oddCore Y) (x : Y) = 1 := hx
       exact (QuotientGroup.eq_one_iff _).mp this
-    obtain ⟨k, hk⟩ := P.isPGroup' x
+    obtain ⟨k, hk⟩ := P.isPGroup x
     have h1 : orderOf x ∣ 2 ^ k := orderOf_dvd_of_pow_eq_one hk
     have h2 : orderOf (x : Y) ∣ Nat.card (oddCore Y) := Subgroup.orderOf_dvd_natCard _ hx'
     have h3 : orderOf x = orderOf (x : Y) := (Subgroup.orderOf_coe x).symm

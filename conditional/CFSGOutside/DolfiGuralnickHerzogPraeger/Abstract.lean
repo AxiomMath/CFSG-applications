@@ -161,7 +161,7 @@ theorem Good.not_dvd {p q : ℕ} [Fact p.Prime] [Fact q.Prime] :
     obtain ⟨g, hgo⟩ := exists_prime_orderOf_dvd_card' p hpN
     have hgN : (g : H) ∈ Subgroup.normalizer (Q' : Set H) := g.2
     have hgo' : orderOf (g : H) = p := by rw [Subgroup.orderOf_coe]; exact hgo
-    have hQ'p : IsPGroup q Q' := Q.isPGroup'.map _
+    have hQ'p : IsPGroup q Q' := Q.isPGroup.map _
     haveI : IsCyclic Q' := hg.cyc Q' hQ'p
     have hcardQ : Nat.card Q' = Nat.card Q.toSubgroup :=
       Nat.card_congr (Subgroup.equivMapOfInjective _ D.subtype D.subtype_injective).toEquiv.symm
@@ -237,7 +237,7 @@ theorem Good.not_dvd {p q : ℕ} [Fact p.Prime] [Fact q.Prime] :
       rw [h2] at h1
       have h3 : D.relIndex K = D.relIndex S.toSubgroup := Subgroup.relIndex_sup_left _ D
       have h4 := Subgroup.relIndex_dvd_card D S.toSubgroup
-      obtain ⟨k, hk⟩ := S.isPGroup'.exists_card_eq
+      obtain ⟨k, hk⟩ := S.isPGroup.exists_card_eq
       rw [← h1] at hdvd
       rcases (Nat.Prime.dvd_mul hq).1 hdvd with h | h
       · have := h.trans (h3 ▸ h4)
@@ -254,7 +254,7 @@ theorem Good.not_dvd {p q : ℕ} [Fact p.Prime] [Fact q.Prime] :
       rcases (Nat.Prime.dvd_mul hq).1 this with h | h
       · exact h
       · exact absurd (h.trans hidx) hKq
-    exact hg.bt S.toSubgroup (Sylow.ne_bot_of_dvd_card S hpH) S.isPGroup' hqN
+    exact hg.bt S.toSubgroup (Sylow.ne_bot_of_dvd_card S hpH) S.isPGroup hqN
 
 /-- The abstract form of Lemma 4.3. -/
 theorem not_isSolvable_closure {p q : ℕ} [Fact p.Prime] [Fact q.Prime] {G : Type} [Group G]

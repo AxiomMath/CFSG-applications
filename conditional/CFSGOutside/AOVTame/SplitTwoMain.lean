@@ -37,7 +37,7 @@ lemma mapAut_prodCongr {γA : MulAut A} {γB : MulAut B} (hA : (SA : Subgroup A)
 noncomputable def repAutMulIso {G : Type u} [Group G] [Finite G] {T : Sylow p G}
     (x y : typEquivs p (T : Subgroup G)) : (repAut (x * y)).fn ≅ (repAut x * repAut y).fn :=
   (Classical.choice (repAut_iso (x * y))).symm ≪≫
-    Functor.isoWhiskerLeft y.1.toFunctor (Classical.choice (repAut_iso x)) ≪≫
+    Functor.isoWhiskerLeft y.1.asHom.toFunctor (Classical.choice (repAut_iso x)) ≪≫
       Functor.isoWhiskerRight (Classical.choice (repAut_iso y)) (repAut x).fn
 
 section

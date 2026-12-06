@@ -55,7 +55,7 @@ theorem semiConj_injective (g : GL (Fin 2) F) (τ : F ≃+* F) : Function.Inject
   rw [toGL_semiConj, map_one, mul_inv_eq_one, mul_eq_left] at h
   ext i j
   have := congrArg (fun A : GL (Fin 2) F => (A : Matrix (Fin 2) (Fin 2) F) i j) h
-  simpa [one_apply, apply_ite] using this
+  simpa [Matrix.one_apply, apply_ite] using this
 
 /-- `semiConj g τ` is surjective. -/
 theorem semiConj_surjective [Finite F] (g : GL (Fin 2) F) (τ : F ≃+* F) :

@@ -117,7 +117,7 @@ theorem card_centralizer_le_two (hP : CyclicIndexTwo G) (hO : OddCoreFree G) (Y 
   let R' : Subgroup G := (R : Subgroup C).map C.subtype
   have hRcard : Nat.card R' = Nat.card (R : Subgroup C) :=
     Subgroup.card_map_of_injective C.subtype_injective
-  have hR'p : IsPGroup 2 R' := R.isPGroup'.map C.subtype
+  have hR'p : IsPGroup 2 R' := R.isPGroup.map C.subtype
   have hcomm : ∀ q ∈ Q, ∀ r ∈ R', q * r = r * q := by
     intro q hq r hr
     obtain ⟨c, _, rfl⟩ := hr
@@ -133,7 +133,7 @@ theorem card_centralizer_le_two (hP : CyclicIndexTwo G) (hO : OddCoreFree G) (Y 
   have hR2 : Nat.card (R : Subgroup C) ≤ 2 := by
     rw [← hRcard]; exact card_le_two_of_commute hP hQ hR'p hcomm hint hQ8 hexpQ
   have hcyc : IsCyclic (R : Subgroup C) := by
-    obtain ⟨n, hn⟩ := IsPGroup.iff_card.mp R.isPGroup'
+    obtain ⟨n, hn⟩ := IsPGroup.iff_card.mp R.isPGroup
     have hn1 : n = 0 ∨ n = 1 := by
       by_contra hcon
       have : 2 ≤ n := by omega

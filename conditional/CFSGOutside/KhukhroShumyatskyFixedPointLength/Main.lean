@@ -103,24 +103,24 @@ lemma exists_normal_index_prime {A : Type*} [Group A] [Finite A] [Group.IsSolvab
   have hne : commutator A ≠ ⊤ := by
     intro h
     obtain ⟨n, hn⟩ := Group.IsSolvable.solvable (G := A)
-    have : ∀ k, derivedSeries A k = ⊤ := by
+    have : ∀ k, Subgroup.derivedSeries A k = ⊤ := by
       intro k
       induction k with
       | zero => rfl
-      | succ k ih => rw [derivedSeries_succ, ih, ← commutator_def, h]
+      | succ k ih => rw [Subgroup.derivedSeries_succ, ih, ← commutator_def, h]
     exact bot_ne_top (hn.symm.trans (this n))
-  have hsurj : Function.Surjective (Abelianization.of (G := A)) := QuotientGroup.mk_surjective
-  haveI : Nontrivial (Abelianization A) := by
+  have hsurj : Function.Surjective (Group.Abelianization.of (G := A)) := QuotientGroup.mk_surjective
+  haveI : Nontrivial (Group.Abelianization A) := by
     by_contra hcon
     rw [not_nontrivial_iff_subsingleton] at hcon
     apply hne
     rw [eq_top_iff]
     intro x _
-    have : (Abelianization.of x : Abelianization A) = 1 := Subsingleton.elim _ _
+    have : (Group.Abelianization.of x : Group.Abelianization A) = 1 := Subsingleton.elim _ _
     exact (QuotientGroup.eq_one_iff x).1 this
-  obtain ⟨q, hq, hqd⟩ := Nat.exists_prime_and_dvd (Finite.one_lt_card (α := Abelianization A)).ne'
+  obtain ⟨q, hq, hqd⟩ := Nat.exists_prime_and_dvd (Finite.one_lt_card (α := Group.Abelianization A)).ne'
   obtain ⟨K, hKi, hKn⟩ := Group.IsNilpotent.exists_normal_index_eq_of_dvd_card hqd
-  refine ⟨K.comap Abelianization.of, inferInstance, ?_⟩
+  refine ⟨K.comap Group.Abelianization.of, inferInstance, ?_⟩
   rw [index_comap_of_surjective _ hsurj, hKi]
   exact hq
 
@@ -232,7 +232,7 @@ open ArithmeticFunction
 
 lemma nonsolubleLengthLE_nonsolubleLength {X : Type} [Group X] [Finite X] :
     NonsolubleLengthLE X (nonsolubleLength X) :=
-  Nat.sInf_mem (let ⟨l, hl⟩ := exists_upperSeries_eq_top (X := X)
+  Nat.sInf_mem (s := {h | NonsolubleLengthLE X h}) (let ⟨l, hl⟩ := exists_upperSeries_eq_top (X := X)
     ⟨l, nonsolubleLengthLE_iff_upperSeries.2 hl⟩)
 
 variable [hodd : OddOrder.{0}] [hsch : Schreier] (hCFSG : TauCeti.ClassificationStatement.{0})

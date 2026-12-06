@@ -70,7 +70,7 @@ noncomputable def titsOfIsSplitBNPair (h : IsSplitBNPair p B N) : TauCeti.TitsSy
       have : m = n := Subtype.ext hmn
       subst this
       exact hm
-    exists_simpleRep_sq_mem := by
+    exists_simpleRep_mul_self_mem := by
       rintro _ ⟨s, hs, rfl⟩
       refine ⟨s, rfl, ?_⟩
       rw [Subgroup.mem_subgroupOf, Subgroup.coe_mul, ← pow_two]

@@ -24,7 +24,7 @@ theorem isMulCommutative_of_surjective {K L : Type*} [Group K] [Group L] (f : K 
 theorem sylowTwoAbelian_subgroup {G : Type*} [Group G] [Finite G] (h : SylowTwoAbelian G)
     (H : Subgroup G) : SylowTwoAbelian H := by
   intro Q
-  obtain ⟨P, hle⟩ := ((Q.isPGroup').map H.subtype).exists_le_sylow
+  obtain ⟨P, hle⟩ := ((Q.isPGroup).map H.subtype).exists_le_sylow
   refine ⟨⟨fun a b => ?_⟩⟩
   have ha : ((a : H) : G) ∈ (P : Subgroup G) := hle ⟨a, a.2, rfl⟩
   have hb : ((b : H) : G) ∈ (P : Subgroup G) := hle ⟨b, b.2, rfl⟩
